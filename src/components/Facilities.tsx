@@ -8,7 +8,7 @@ import {
   Leaf,
   Users,
   MapPin,
-  BriefcaseBusiness,
+  Briefcase,
 } from 'lucide-react';
 
 interface FacilityItem {
@@ -40,7 +40,7 @@ export default function Facilities() {
             'Choose from 17 hotel rooms at Hotel Green Garden for your stay in Ludhiana.',
         },
         {
-          icon: <BriefcaseBusiness className="w-5 h-5" />,
+          icon: <Briefcase className="w-5 h-5" />,
           title: 'Luxury Rooms',
           description:
             'Explore our luxury room options for a comfortable stay on Tajpur Road, Ludhiana.',
@@ -100,7 +100,7 @@ export default function Facilities() {
       color: 'slate',
       items: [
         {
-          icon: <BriefcaseBusiness className="w-5 h-5" />,
+          icon: <Briefcase className="w-5 h-5" />,
           title: 'Conference Room in Ludhiana',
           description:
             'Our conference room provides a venue option for business meetings and professional gatherings at Hotel Green Garden.',
