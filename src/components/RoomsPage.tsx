@@ -41,7 +41,7 @@ export default function RoomsPage() {
           '/image copy.png'
         ],
         description:
-          'Enjoy a comfortable and affordable hotel room in Ludhiana with essential facilities for a pleasant stay.',
+          'Book a comfortable Standard Hotel Room in Ludhiana at Hotel Green Garden. A practical accommodation option for up to 2 guests, located on Tajpur Road, Ludhiana.',
         maxGuests: 2,
         available: true
       },
@@ -58,7 +58,7 @@ export default function RoomsPage() {
           '/de4.jpeg'
         ],
         description:
-          'Experience a spacious deluxe hotel room with comfortable accommodation and attractive interiors in Ludhiana.',
+          'Explore our Deluxe Hotel Rooms in Ludhiana, featuring comfortable accommodation and attractive interiors for up to 2 guests. Enjoy a welcoming stay at Hotel Green Garden, Tajpur Road.',
         maxGuests: 2,
         available: true
       },
@@ -70,7 +70,7 @@ export default function RoomsPage() {
         image: '/de1.jpeg',
         galleryImages: ['/de1.jpeg'],
         description:
-          'Explore the luxury room option at Hotel Green Garden, Ludhiana, for a comfortable and welcoming stay.',
+          'Choose a Luxury Hotel Room at Hotel Green Garden, Ludhiana. Our luxury accommodation option is suitable for up to 3 guests and offers a comfortable stay on Tajpur Road.',
         maxGuests: 3,
         available: true
       }
@@ -107,19 +107,20 @@ export default function RoomsPage() {
       {/* PAGE INTRODUCTION */}
       <header className="max-w-5xl mx-auto text-center mb-12">
         <p className="text-emerald-700 font-semibold uppercase tracking-wider text-sm mb-3">
-          Hotel Green Garden, Tajpur Road, Ludhiana
+          Hotel Green Garden, Tajpur Road, Ludhiana, Punjab
         </p>
 
         <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-5">
-          Hotel Rooms in Ludhiana – Hotel Green Garden
+          Hotel Rooms in Ludhiana at Hotel Green Garden
         </h1>
 
         <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-3xl mx-auto">
-          Explore 17 comfortable hotel rooms at Hotel Green Garden,
-          Ludhiana. Our property offers Standard, Deluxe and Luxury
-          room options, along with garden view accommodation.
-          Choose a suitable room for your stay on Tajpur Road,
-          Ludhiana, Punjab.
+          Looking for comfortable hotel rooms in Ludhiana?
+          Hotel Green Garden, located on Tajpur Road opposite
+          HDFC Bank, offers 17 rooms with Standard, Deluxe and
+          Luxury accommodation options. Explore our garden
+          view rooms and choose a suitable stay for your visit
+          to Ludhiana, Punjab.
         </p>
       </header>
 
@@ -130,9 +131,11 @@ export default function RoomsPage() {
       >
         <div className="bg-white rounded-xl p-6 text-center shadow-sm">
           <Hotel className="w-8 h-8 text-emerald-700 mx-auto mb-3" />
-          <h2 className="font-bold text-gray-900 text-lg">17 Rooms</h2>
+          <h2 className="font-bold text-gray-900 text-lg">
+            17 Hotel Rooms
+          </h2>
           <p className="text-sm text-gray-600 mt-1">
-            Hotel accommodation in Ludhiana
+            Accommodation in Ludhiana
           </p>
         </div>
 
@@ -152,7 +155,7 @@ export default function RoomsPage() {
             Luxury Rooms
           </h2>
           <p className="text-sm text-gray-600 mt-1">
-            Luxury room options
+            Luxury accommodation options
           </p>
         </div>
       </section>
@@ -167,11 +170,11 @@ export default function RoomsPage() {
             id="available-rooms-heading"
             className="text-2xl md:text-3xl font-bold text-gray-900 mb-3"
           >
-            Explore Our Hotel Room Categories
+            Explore Standard, Deluxe and Luxury Hotel Rooms
           </h2>
 
           <p className="text-gray-600">
-            View room details, guest capacity and booking options.
+            Compare room prices, guest capacity and accommodation options at Hotel Green Garden, Ludhiana.
           </p>
         </div>
 
@@ -191,7 +194,7 @@ export default function RoomsPage() {
                   <div className="relative h-64 md:h-full min-h-64">
                     <img
                       src={room.image}
-                      alt={`${room.name} at Hotel Green Garden, Tajpur Road, Ludhiana`}
+                      alt={`${room.name} at Hotel Green Garden, hotel in Ludhiana on Tajpur Road`}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
@@ -289,13 +292,15 @@ export default function RoomsPage() {
         <MapPin className="w-8 h-8 text-emerald-700 mx-auto mb-3" />
 
         <h2 className="text-2xl font-bold text-gray-900 mb-3">
-          Book a Hotel Room on Tajpur Road, Ludhiana
+          Hotel on Tajpur Road, Ludhiana – Hotel Green Garden
         </h2>
 
         <p className="text-gray-600 leading-relaxed mb-5">
           Hotel Green Garden is located opposite HDFC Bank,
-          Tajpur Road, Ludhiana, Punjab, India. Explore our
-          hotel rooms and choose a suitable accommodation option.
+          Tajpur Road, Guru Ram Das Nagar, Bhamian Khurd,
+          Ludhiana, Punjab, India. Explore our 17 hotel rooms,
+          including Standard, Deluxe and Luxury accommodation
+          options, and choose a suitable room for your stay.
         </p>
 
         <a
