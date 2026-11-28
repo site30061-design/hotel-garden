@@ -1,164 +1,308 @@
-import { Leaf, Award, Users, Heart, Clock, Shield } from 'lucide-react';
 
-export default function About() {
-  const features = [
-    {
-      icon: <Leaf className="w-6 h-6" />,
-      title: 'Green Paradise',
-      description: 'Surrounded by lush gardens and natural beauty, creating a serene escape in the heart of the city.',
-      color: 'emerald',
-    },
-    {
-      icon: <Award className="w-6 h-6" />,
-      title: 'Premium Quality',
-      description: 'Exceptional hospitality standards with attention to every detail for an unforgettable experience.',
-      color: 'amber',
-    },
-    {
-      icon: <Users className="w-6 h-6" />,
-      title: 'Professional Service',
-      description: 'Dedicated team committed to making your stay comfortable and memorable.',
-      color: 'sky',
-    },
-    {
-      icon: <Heart className="w-6 h-6" />,
-      title: 'Guest-Focused',
-      description: 'Your comfort and satisfaction are our top priorities, every moment of your stay.',
-      color: 'rose',
-    },
-    {
-      icon: <Clock className="w-6 h-6" />,
-      title: 'Convenient Location',
-      description: 'Perfect blend of tranquility and accessibility in the capital city.',
-      color: 'violet',
-    },
-    {
-      icon: <Shield className="w-6 h-6" />,
-      title: 'Safe & Secure',
-      description: 'Modern safety measures and secure environment for peace of mind.',
-      color: 'slate',
-    },
-  ];
+import React from 'react';
+import {
+  Leaf,
+  Award,
+  Users,
+  Heart,
+  MapPin,
+  Shield,
+  Hotel,
+  Utensils,
+  CalendarDays,
+  Waves,
+  Eye,
+  Sparkles,
+} from 'lucide-react';
 
-  const getColorClasses = (color: string) => {
-    const colors: { [key: string]: { bg: string; text: string; iconBg: string; border: string } } = {
-      emerald: {
-        bg: 'bg-emerald-50/50',
-        text: 'text-emerald-700',
-        iconBg: 'bg-emerald-100',
-        border: 'hover:border-emerald-200',
-      },
-      amber: {
-        bg: 'bg-amber-50/50',
-        text: 'text-amber-700',
-        iconBg: 'bg-amber-100',
-        border: 'hover:border-amber-200',
-      },
-      sky: {
-        bg: 'bg-sky-50/50',
-        text: 'text-sky-700',
-        iconBg: 'bg-sky-100',
-        border: 'hover:border-sky-200',
-      },
-      rose: {
-        bg: 'bg-rose-50/50',
-        text: 'text-rose-700',
-        iconBg: 'bg-rose-100',
-        border: 'hover:border-rose-200',
-      },
-      violet: {
-        bg: 'bg-violet-50/50',
-        text: 'text-violet-700',
-        iconBg: 'bg-violet-100',
-        border: 'hover:border-violet-200',
-      },
-      slate: {
-        bg: 'bg-slate-50/50',
-        text: 'text-slate-700',
-        iconBg: 'bg-slate-100',
-        border: 'hover:border-slate-200',
-      },
-    };
-    return colors[color];
-  };
+const features = [
+  {
+    icon: <Hotel className="w-7 h-7" />,
+    title: '17 Comfortable Hotel Rooms',
+    description:
+      'Choose from 17 hotel rooms designed to provide a comfortable stay in Ludhiana.',
+  },
+  {
+    icon: <Award className="w-7 h-7" />,
+    title: 'Luxury Room Options',
+    description:
+      'Enjoy our luxury room options with a welcoming atmosphere and comfortable accommodation.',
+  },
+  {
+    icon: <Leaf className="w-7 h-7" />,
+    title: 'Garden View Rooms',
+    description:
+      'Select garden view room options and enjoy a pleasant view during your stay.',
+  },
+  {
+    icon: <Utensils className="w-7 h-7" />,
+    title: 'Restaurant Facility',
+    description:
+      'Enjoy food and dining at the restaurant at Hotel Green Garden, Ludhiana.',
+  },
+  {
+    icon: <CalendarDays className="w-7 h-7" />,
+    title: 'Banquet and Conference Facilities',
+    description:
+      'Our banquet hall and conference room are available for events, functions and business meetings.',
+  },
+  {
+    icon: <Waves className="w-7 h-7" />,
+    title: 'Pool Area',
+    description:
+      'Enjoy access to our pool area. Pool access is available at an additional charge.',
+  },
+];
 
+const reasons = [
+  {
+    icon: <Users className="w-6 h-6" />,
+    title: 'Suitable for Different Guests',
+    description:
+      'A stay option for families, couples and business travellers visiting Ludhiana.',
+  },
+  {
+    icon: <Heart className="w-6 h-6" />,
+    title: 'Comfortable Hospitality',
+    description:
+      'We aim to make every guest feel welcome with a comfortable and pleasant stay.',
+  },
+  {
+    icon: <MapPin className="w-6 h-6" />,
+    title: 'Tajpur Road Location',
+    description:
+      'Find us opposite HDFC Bank on Tajpur Road, Ludhiana, Punjab.',
+  },
+  {
+    icon: <Shield className="w-6 h-6" />,
+    title: 'Guest-Focused Service',
+    description:
+      'Our focus is on providing a convenient and welcoming hotel experience.',
+  },
+];
+
+function About() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="text-center mb-12">
-        <h1 className="text-5xl font-bold text-slate-900 mb-4">About Hotel Green Garden</h1>
-        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-          Your serene escape in the heart of the capital city, where nature meets modern luxury
-        </p>
-      </div>
+    <main className="bg-white">
+      {/* Hero Section */}
+      <section className="relative bg-emerald-950 text-white py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+          <p className="text-emerald-300 uppercase tracking-widest text-sm font-semibold mb-4">
+            Welcome to Hotel Green Garden
+          </p>
 
-      <div className="bg-gradient-to-br from-emerald-50 via-white to-sky-50 rounded-2xl p-8 md:p-12 mb-12 shadow-sm border border-emerald-100">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-slate-900 mb-6">Our Story</h2>
-          <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
-            <p>
-              Welcome to Hotel Green Garden, your serene escape in the heart of the capital city.
-              We are dedicated to providing exceptional hospitality experiences in our beautiful green paradise.
+          <h1 className="text-3xl md:text-5xl font-bold mb-6">
+            About Hotel Green Garden, Ludhiana
+          </h1>
+
+          <p className="max-w-3xl mx-auto text-base md:text-lg text-emerald-100 leading-relaxed">
+            Discover comfortable hotel accommodation in Ludhiana with
+            17 rooms, luxury room options, garden views, restaurant,
+            banquet hall and conference facilities on Tajpur Road.
+          </p>
+        </div>
+      </section>
+
+      {/* About Story */}
+      <section className="py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <p className="text-emerald-700 font-semibold uppercase tracking-wider text-sm mb-3">
+              Our Story
             </p>
-            <p>
-              Surrounded by lush gardens and modern amenities, we ensure that every stay is memorable.
-              Our property features comfortable accommodations, stunning garden views, and impeccable service.
+
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+              A Comfortable Hotel Stay in Ludhiana
+            </h2>
+
+            <p className="text-gray-600 leading-8 mb-5">
+              Hotel Green Garden is a hotel located on Tajpur Road,
+              opposite HDFC Bank, in Ludhiana, Punjab. We offer
+              comfortable accommodation for guests visiting the city
+              for leisure, family visits or business purposes.
             </p>
-            <p>
-              Whether you're traveling for business or leisure, Hotel Green Garden offers the perfect blend of
-              comfort, nature, and convenience. Experience tranquility and hospitality at its finest.
+
+            <p className="text-gray-600 leading-8 mb-5">
+              Our property features 17 hotel rooms, including luxury
+              room options and garden view rooms. Guests can also
+              enjoy our restaurant, banquet hall, conference room
+              and pool area facilities.
+            </p>
+
+            <p className="text-gray-600 leading-8">
+              Whether you are looking for a hotel room in Ludhiana,
+              a garden view stay, a place for a family function or
+              a venue for a business meeting, Hotel Green Garden
+              offers a range of facilities under one roof.
             </p>
           </div>
-        </div>
-      </div>
 
-      <div className="mb-12">
-        <h2 className="text-3xl font-bold text-slate-900 text-center mb-8">Why Choose Us</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((feature, index) => {
-            const colorClasses = getColorClasses(feature.color);
-            return (
+          <div className="bg-emerald-50 rounded-2xl p-8 md:p-10">
+            <div className="grid grid-cols-2 gap-6">
+              <div className="bg-white rounded-xl p-6 text-center shadow-sm">
+                <Hotel className="w-9 h-9 text-emerald-700 mx-auto mb-3" />
+                <div className="text-3xl font-bold text-gray-900">17</div>
+                <p className="text-gray-600 text-sm mt-2">Hotel Rooms</p>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 text-center shadow-sm">
+                <Sparkles className="w-9 h-9 text-emerald-700 mx-auto mb-3" />
+                <div className="text-lg font-bold text-gray-900 mt-2">
+                  Luxury
+                </div>
+                <p className="text-gray-600 text-sm mt-2">Room Options</p>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 text-center shadow-sm">
+                <Eye className="w-9 h-9 text-emerald-700 mx-auto mb-3" />
+                <div className="text-lg font-bold text-gray-900 mt-2">
+                  Garden
+                </div>
+                <p className="text-gray-600 text-sm mt-2">View Rooms</p>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 text-center shadow-sm">
+                <Utensils className="w-9 h-9 text-emerald-700 mx-auto mb-3" />
+                <div className="text-lg font-bold text-gray-900 mt-2">
+                  Restaurant
+                </div>
+                <p className="text-gray-600 text-sm mt-2">Dining Facility</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Facilities Section */}
+      <section className="bg-gray-50 py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <p className="text-emerald-700 font-semibold uppercase tracking-wider text-sm mb-3">
+              Our Facilities
+            </p>
+
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Hotel Facilities at Green Garden, Ludhiana
+            </h2>
+
+            <p className="text-gray-600 leading-relaxed">
+              Explore our accommodation, dining and event facilities
+              for your stay and gatherings in Ludhiana.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {features.map((feature, index) => (
               <div
                 key={index}
-                className={`${colorClasses.bg} bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-250 hover:-translate-y-1 ${colorClasses.border}`}
+                className="bg-white rounded-xl p-7 shadow-sm hover:shadow-md transition-shadow"
               >
-                <div className={`${colorClasses.iconBg} ${colorClasses.text} p-3 rounded-xl w-fit mb-4`}>
+                <div className="text-emerald-700 mb-5">
                   {feature.icon}
                 </div>
-                <h3 className={`text-xl font-bold ${colorClasses.text} mb-3`}>
+
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">
                   {feature.title}
                 </h3>
-                <p className="text-gray-700 leading-relaxed">
+
+                <p className="text-gray-600 leading-relaxed">
                   {feature.description}
                 </p>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div className="bg-gradient-to-r from-slate-900 to-emerald-900 rounded-2xl p-8 md:p-12 text-white text-center shadow-xl">
-        <h3 className="text-3xl font-bold mb-4">
-          Experience the Difference
-        </h3>
-        <p className="text-lg text-emerald-100 max-w-2xl mx-auto mb-6">
-          At Hotel Green Garden, we don't just provide rooms – we create experiences.
-          From our verdant gardens to our attentive service, every aspect is designed to make your stay exceptional.
-        </p>
-        <div className="flex flex-wrap justify-center gap-8 mt-8">
-          <div className="text-center">
-            <div className="text-4xl font-bold text-emerald-300 mb-2">50+</div>
-            <div className="text-emerald-100">Comfortable Rooms</div>
+      {/* Why Choose Us */}
+      <section className="py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <p className="text-emerald-700 font-semibold uppercase tracking-wider text-sm mb-3">
+              Why Choose Us
+            </p>
+
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Why Stay at Hotel Green Garden Ludhiana?
+            </h2>
+
+            <p className="text-gray-600 leading-relaxed">
+              Explore our rooms and facilities for a comfortable
+              hotel stay on Tajpur Road, Ludhiana.
+            </p>
           </div>
-          <div className="text-center">
-            <div className="text-4xl font-bold text-emerald-300 mb-2">10+</div>
-            <div className="text-emerald-100">Years of Service</div>
-          </div>
-          <div className="text-center">
-            <div className="text-4xl font-bold text-emerald-300 mb-2">1000+</div>
-            <div className="text-emerald-100">Happy Guests</div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {reasons.map((reason, index) => (
+              <div
+                key={index}
+                className="border border-gray-200 rounded-xl p-6 hover:border-emerald-300 transition-colors"
+              >
+                <div className="text-emerald-700 mb-4">
+                  {reason.icon}
+                </div>
+
+                <h3 className="text-lg font-semibold text-gray-900 mb-3">
+                  {reason.title}
+                </h3>
+
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  {reason.description}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      {/* Location Section */}
+      <section className="bg-emerald-50 py-14">
+        <div className="max-w-5xl mx-auto px-4 text-center">
+          <MapPin className="w-9 h-9 text-emerald-700 mx-auto mb-4" />
+
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+            Find Hotel Green Garden on Tajpur Road, Ludhiana
+          </h2>
+
+          <p className="text-gray-600 leading-relaxed mb-6">
+            Hotel Green Garden, Opposite HDFC Bank,
+            Tajpur Road, Ludhiana, Punjab, India.
+          </p>
+
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Hotel+Green+Garden+Tajpur+Road+Ludhiana"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center bg-emerald-800 hover:bg-emerald-900 text-white font-semibold px-7 py-3 rounded-lg transition-colors"
+          >
+            View Location on Google Maps
+          </a>
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="bg-emerald-950 text-white py-16">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-5">
+            Plan Your Stay at Hotel Green Garden
+          </h2>
+
+          <p className="text-emerald-100 text-base md:text-lg leading-relaxed mb-8">
+            Looking for a comfortable hotel in Ludhiana?
+            Explore our 17 rooms, luxury room options and
+            garden view accommodation.
+          </p>
+
+          <a
+            href="/"
+            className="inline-flex items-center justify-center bg-white text-emerald-900 hover:bg-emerald-100 font-semibold px-8 py-3 rounded-lg transition-colors"
+          >
+            Explore Our Hotel
+          </a>
+        </div>
+      </section>
+    </main>
   );
 }
+
+export default About;
