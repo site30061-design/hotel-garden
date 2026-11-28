@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from 'react';
-import { Users, Hotel, Leaf, MapPin } from 'lucide-react';
+import { Users, Hotel, Leaf, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
 import BookingModal from './BookingModal';
 import RoomDetailsModal from './RoomDetailsModal';
 
@@ -26,6 +26,11 @@ export default function RoomsPage() {
     [roomId: number]: boolean;
   }>({});
 
+  // Selected photo for each room gallery
+  const [activeImages, setActiveImages] = useState<{
+    [roomId: number]: string;
+  }>({});
+
   useEffect(() => {
     const data: Room[] = [
       {
@@ -38,10 +43,10 @@ export default function RoomsPage() {
           '/10.jpg',
           '/9.jpg',
           '/standard2.png',
-          '/image copy.png'
+          '/image%20copy.png'
         ],
         description:
-          'Book a comfortable Standard Hotel Room in Ludhiana at Hotel Green Garden. A practical accommodation option for up to 2 guests, located on Tajpur Road, Ludhiana.',
+          'Enjoy a comfortable Standard Hotel Room in Ludhiana at Hotel Green Garden. Suitable for up to 2 guests, with accommodation on Tajpur Road.',
         maxGuests: 2,
         available: true
       },
@@ -58,7 +63,7 @@ export default function RoomsPage() {
           '/de4.jpeg'
         ],
         description:
-          'Explore our Deluxe Hotel Rooms in Ludhiana, featuring comfortable accommodation and attractive interiors for up to 2 guests. Enjoy a welcoming stay at Hotel Green Garden, Tajpur Road.',
+          'Explore our Deluxe Hotel Rooms in Ludhiana, featuring comfortable accommodation and attractive interiors for up to 2 guests.',
         maxGuests: 2,
         available: true
       },
@@ -68,9 +73,11 @@ export default function RoomsPage() {
         basePrice: 2500,
         duration: '24 hours',
         image: '/de1.jpeg',
-        galleryImages: ['/de1.jpeg'],
+        galleryImages: [
+          '/de1.jpeg'
+        ],
         description:
-          'Choose a Luxury Hotel Room at Hotel Green Garden, Ludhiana. Our luxury accommodation option is suitable for up to 3 guests and offers a comfortable stay on Tajpur Road.',
+          'Choose a Luxury Hotel Room at Hotel Green Garden, Ludhiana. This accommodation option is suitable for up to 3 guests.',
         maxGuests: 3,
         available: true
       }
@@ -101,6 +108,29 @@ export default function RoomsPage() {
     setShowBookingModal(true);
   };
 
+  const changeRoomImage = (roomId: number, image: string) => {
+    setActiveImages(prev => ({
+      ...prev,
+      [roomId]: image
+    }));
+  };
+
+  const changeGalleryImage = (
+    room: Room,
+    direction: 'next' | 'previous'
+  ) => {
+    const images = room.galleryImages;
+    const currentImage = activeImages[room.id] || room.image;
+    const currentIndex = images.indexOf(currentImage);
+
+    const nextIndex =
+      direction === 'next'
+        ? (currentIndex + 1) % images.length
+        : (currentIndex - 1 + images.length) % images.length;
+
+    changeRoomImage(room.id, images[nextIndex]);
+  };
+
   return (
     <main className="min-h-screen bg-gray-50 py-12 px-4">
 
@@ -124,7 +154,7 @@ export default function RoomsPage() {
         </p>
       </header>
 
-      {/* HOTEL ROOM INFORMATION */}
+      {/* HOTEL ROOM HIGHLIGHTS */}
       <section
         className="max-w-5xl mx-auto mb-12 grid sm:grid-cols-3 gap-5"
         aria-label="Hotel Green Garden room highlights"
@@ -160,7 +190,7 @@ export default function RoomsPage() {
         </div>
       </section>
 
-      {/* ROOM LIST */}
+      {/* ROOM GALLERIES */}
       <section
         className="max-w-6xl mx-auto"
         aria-labelledby="available-rooms-heading"
@@ -170,57 +200,111 @@ export default function RoomsPage() {
             id="available-rooms-heading"
             className="text-2xl md:text-3xl font-bold text-gray-900 mb-3"
           >
-            Explore Standard, Deluxe and Luxury Hotel Rooms
+            Explore Our Standard, Deluxe and Luxury Rooms
           </h2>
 
           <p className="text-gray-600">
-            Compare room prices, guest capacity and accommodation options at Hotel Green Garden, Ludhiana.
+            View room photos, compare prices and explore accommodation options.
           </p>
         </div>
 
-        <div className="space-y-8">
+        <div className="space-y-10">
           {rooms.map((room) => {
             const price =
               room.basePrice + (breakfast[room.id] ? 200 : 0);
 
+            const currentImage =
+              activeImages[room.id] || room.image;
+
             return (
               <article
                 key={room.id}
-                className="bg-white rounded-2xl shadow overflow-hidden"
+                className="bg-white rounded-2xl shadow-md overflow-hidden"
               >
                 <div className="grid md:grid-cols-3">
 
-                  {/* ROOM IMAGE */}
-                  <div className="relative h-64 md:h-full min-h-64">
-                    <img
-                      src={room.image}
-                      alt={`${room.name} at Hotel Green Garden, hotel in Ludhiana on Tajpur Road`}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
+                  {/* ROOM PHOTO GALLERY */}
+                  <div className="p-3 bg-gray-100">
 
-                    {!room.available && (
-                      <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-                        <span className="bg-red-500 text-white px-4 py-2 rounded-full font-semibold">
-                          Under Maintenance
-                        </span>
-                      </div>
-                    )}
+                    {/* MAIN PHOTO */}
+                    <div className="relative h-64 md:h-72 rounded-xl overflow-hidden bg-gray-200">
+                      <img
+                        src={currentImage}
+                        alt={`${room.name} at Hotel Green Garden, Tajpur Road, Ludhiana`}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+
+                      {room.galleryImages.length > 1 && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => changeGalleryImage(room, 'previous')}
+                            aria-label={`Previous ${room.name} photo`}
+                            className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 text-white p-2 rounded-full hover:bg-black/80"
+                          >
+                            <ChevronLeft size={22} />
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => changeGalleryImage(room, 'next')}
+                            aria-label={`Next ${room.name} photo`}
+                            className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 text-white p-2 rounded-full hover:bg-black/80"
+                          >
+                            <ChevronRight size={22} />
+                          </button>
+                        </>
+                      )}
+
+                      <span className="absolute bottom-2 right-2 bg-black/65 text-white text-xs px-3 py-1 rounded-full">
+                        {room.galleryImages.indexOf(currentImage) + 1} / {room.galleryImages.length}
+                      </span>
+                    </div>
+
+                    {/* THUMBNAIL PHOTOS */}
+                    <div className="flex gap-2 mt-3 overflow-x-auto pb-2">
+                      {room.galleryImages.map((image, index) => (
+                        <button
+                          key={`${room.id}-${image}`}
+                          type="button"
+                          onClick={() => changeRoomImage(room.id, image)}
+                          aria-label={`View ${room.name} photo ${index + 1}`}
+                          aria-pressed={currentImage === image}
+                          className={`flex-shrink-0 w-20 h-16 rounded-lg overflow-hidden border-2 transition ${
+                            currentImage === image
+                              ? 'border-emerald-600'
+                              : 'border-transparent hover:border-emerald-400'
+                          }`}
+                        >
+                          <img
+                            src={image}
+                            alt={`${room.name} photo ${index + 1} at Hotel Green Garden`}
+                            className="w-full h-full object-cover"
+                            loading="lazy"
+                          />
+                        </button>
+                      ))}
+                    </div>
+
+                    <p className="text-xs text-gray-500 text-center mt-1">
+                      Select a photo to view
+                    </p>
                   </div>
 
                   {/* ROOM DETAILS */}
                   <div className="md:col-span-2 p-6 flex flex-col justify-between">
 
                     <div>
-                      <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                      <h3 className="text-2xl font-bold text-gray-900 mb-3">
                         {room.name} in Ludhiana
                       </h3>
 
-                      <p className="text-gray-600 mb-4 leading-relaxed">
+                      <p className="text-gray-600 mb-5 leading-relaxed">
                         {room.description}
                       </p>
 
-                      <div className="flex items-center gap-2 text-gray-600 mb-4">
+                      <div className="flex items-center gap-2 text-gray-600 mb-5">
                         <Users size={18} />
                         <span>Up to {room.maxGuests} guests</span>
                       </div>
