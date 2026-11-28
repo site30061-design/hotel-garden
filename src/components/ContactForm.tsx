@@ -47,7 +47,6 @@ export default function ContactForm() {
     <main className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-16 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Contact Page Heading */}
         <header className="text-center mb-16">
           <p className="text-emerald-700 uppercase tracking-widest text-sm font-semibold mb-4">
             Hotel Green Garden, Ludhiana
@@ -82,9 +81,9 @@ export default function ContactForm() {
             </h2>
 
             <p className="text-gray-600 leading-relaxed mb-8">
-              Contact our team for information about hotel rooms,
-              luxury room options, garden view rooms, restaurant
-              dining and event facilities in Ludhiana.
+              Contact our team for information about our 17 hotel rooms,
+              luxury room options, garden view rooms, restaurant dining,
+              banquet hall and conference facilities in Ludhiana.
             </p>
 
             <div className="space-y-7">
@@ -176,7 +175,7 @@ export default function ContactForm() {
               <p className="text-gray-600 leading-relaxed">
                 Hotel Green Garden is located opposite HDFC Bank
                 on Tajpur Road, Ludhiana, Punjab. Contact us for
-                directions and hotel booking information.
+                directions, room reservations and hotel booking information.
               </p>
             </div>
           </section>
