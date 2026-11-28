@@ -1,21 +1,7 @@
 
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
     <loc>https://hotelgreengarden.in/</loc>
   </url>
-
-  <url>
-    <loc>https://hotelgreengarden.in/rooms</loc>
-  </url>
-
-  <url>
-    <loc>https://hotelgreengarden.in/about</loc>
-  </url>
-
-  <url>
-    <loc>https://hotelgreengarden.in/contact</loc>
-  </url>
-
 </urlset>
