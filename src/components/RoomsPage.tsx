@@ -72,7 +72,7 @@ export default function RoomsPage() {
         description:
           'Explore the luxury room option at Hotel Green Garden, Ludhiana, for a comfortable and welcoming stay.',
         maxGuests: 3,
-        available: false
+        available: true
       }
     ];
 
