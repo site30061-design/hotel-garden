@@ -150,7 +150,6 @@ export default function Facilities() {
 
   return (
     <main className="bg-white">
-      {/* Hero Section */}
       <section className="bg-emerald-950 text-white py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <p className="text-emerald-300 uppercase tracking-widest text-sm font-semibold mb-4">
@@ -171,7 +170,6 @@ export default function Facilities() {
         </div>
       </section>
 
-      {/* Facilities Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="text-center mb-12">
           <p className="text-emerald-700 font-semibold uppercase tracking-wider text-sm mb-3">
@@ -245,7 +243,6 @@ export default function Facilities() {
         </div>
       </section>
 
-      {/* Location Section */}
       <section className="bg-emerald-50 py-14">
         <div className="max-w-5xl mx-auto px-4 text-center">
           <MapPin className="w-9 h-9 text-emerald-700 mx-auto mb-4" />
@@ -272,7 +269,6 @@ export default function Facilities() {
         </div>
       </section>
 
-      {/* Call to Action */}
       <section className="bg-emerald-950 text-white py-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-5">
