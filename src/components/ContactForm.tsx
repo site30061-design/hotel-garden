@@ -120,7 +120,7 @@ export default function ContactForm() {
                 </div>
               </div>
 
-              {/* Phone */}
+              {/* Correct Phone Number */}
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
                   <Phone className="text-emerald-700" size={24} />
@@ -133,9 +133,9 @@ export default function ContactForm() {
 
                   <a
                     href="tel:+917814391779"
-                    className="text-gray-600 hover:text-emerald-700"
+                    className="text-gray-600 hover:text-emerald-700 font-medium"
                   >
-                    +91 78143 91779
+                    78143-91779
                   </a>
 
                   <p className="text-gray-500 text-sm mt-1">
