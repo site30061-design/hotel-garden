@@ -42,59 +42,77 @@ const images = [
   },
 ];
 
+const getLocalDate = (date: Date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+};
+
+const getTomorrow = () => {
+  const date = new Date();
+  date.setDate(date.getDate() + 1);
+  return getLocalDate(date);
+};
+
 export default function Hero({ onSearch }: HeroProps) {
-  const [filters, setFilters] = useState<SearchFilters>({
+  const [filters, setFilters] = useState<SearchFilters>(() => ({
     location: '',
-    checkIn: '',
-    checkOut: '',
+    checkIn: getLocalDate(new Date()),
+    checkOut: getTomorrow(),
     guests: 1,
-  });
+  }));
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [previousImageIndex, setPreviousImageIndex] = useState<number | null>(null);
 
-  // Load only the next slide, instead of downloading all photos together.
+  const today = getLocalDate(new Date());
+
+  // Load the next photo only when it is needed.
   useEffect(() => {
     let cancelled = false;
-    let clearPreviousTimer: ReturnType<typeof setTimeout> | undefined;
 
-    const switchTimer = setTimeout(() => {
+    const timer = setTimeout(() => {
       const nextIndex = (currentImageIndex + 1) % images.length;
       const nextImage = new Image();
 
-      nextImage.onload = () => {
-        if (cancelled) return;
-
-        setPreviousImageIndex(currentImageIndex);
-        setCurrentImageIndex(nextIndex);
-
-        clearPreviousTimer = setTimeout(() => {
-          setPreviousImageIndex(null);
-        }, 1000);
-      };
-
-      nextImage.onerror = () => {
+      const showNextImage = () => {
         if (!cancelled) {
           setCurrentImageIndex(nextIndex);
         }
       };
 
+      nextImage.onload = showNextImage;
+      nextImage.onerror = showNextImage;
       nextImage.src = images[nextIndex].src;
     }, 5000);
 
     return () => {
       cancelled = true;
-      clearTimeout(switchTimer);
-      if (clearPreviousTimer) clearTimeout(clearPreviousTimer);
+      clearTimeout(timer);
     };
   }, [currentImageIndex]);
 
+  const handleCheckInChange = (value: string) => {
+    const nextDate = new Date(value + 'T00:00:00');
+    nextDate.setDate(nextDate.getDate() + 1);
+    const followingDay = getLocalDate(nextDate);
+
+    setFilters((prev) => ({
+      ...prev,
+      checkIn: value,
+      checkOut:
+        prev.checkOut <= value ? followingDay : prev.checkOut,
+    }));
+  };
+
   const handleSearch = () => {
-    if (
-      filters.checkIn &&
-      filters.checkOut &&
-      filters.checkOut <= filters.checkIn
-    ) {
+    if (!filters.checkIn || !filters.checkOut) {
+      alert('Please select check-in and check-out dates.');
+      return;
+    }
+
+    if (filters.checkOut <= filters.checkIn) {
       alert('Check-out date must be after the check-in date.');
       return;
     }
@@ -116,8 +134,6 @@ export default function Hero({ onSearch }: HeroProps) {
     }));
   };
 
-  const today = new Date().toLocaleDateString('en-CA');
-
   const formatDisplayDate = (dateString: string) => {
     if (!dateString) {
       return { day: '--', month: '---', year: '' };
@@ -127,7 +143,9 @@ export default function Hero({ onSearch }: HeroProps) {
 
     return {
       day: date.getDate().toString().padStart(2, '0'),
-      month: date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
+      month: date.toLocaleDateString('en-US', {
+        month: 'short',
+      }).toUpperCase(),
       year: date.getFullYear().toString(),
     };
   };
@@ -155,14 +173,33 @@ export default function Hero({ onSearch }: HeroProps) {
           className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10"
         />
 
-        <div className={`bg-white/10 ${mobile ? 'rounded-xl p-4' : 'backdrop-blur-md rounded-2xl p-5'} border ${mobile ? 'border-white/30' : 'border-2 border-white/30 group-hover:border-white'} transition-all cursor-pointer shadow-2xl`}>
+        <div
+          className={`bg-white/10 ${
+            mobile
+              ? 'rounded-xl p-4'
+              : 'backdrop-blur-md rounded-2xl p-5'
+          } border ${
+            mobile
+              ? 'border-white/30'
+              : 'border-2 border-white/30 group-hover:border-white'
+          } transition-all cursor-pointer shadow-2xl`}
+        >
           <div className="flex items-baseline gap-2">
-            <span className={`${mobile ? 'text-3xl' : 'text-5xl'} font-bold text-white`}>
+            <span
+              className={`${
+                mobile ? 'text-3xl' : 'text-5xl'
+              } font-bold text-white`}
+            >
               {date.day}
             </span>
+
             <div className="flex flex-col">
-              <span className="text-sm font-bold text-white">{date.month}</span>
-              <span className="text-xs text-white/80">{date.year}</span>
+              <span className="text-sm font-bold text-white">
+                {date.month}
+              </span>
+              <span className="text-xs text-white/80">
+                {date.year}
+              </span>
             </div>
           </div>
         </div>
@@ -178,7 +215,6 @@ export default function Hero({ onSearch }: HeroProps) {
       {/* HERO IMAGE SLIDER */}
       <div className="relative h-[420px] sm:h-[500px] md:h-[700px] overflow-hidden bg-slate-900">
 
-        {/* Current photo */}
         <img
           key={images[currentImageIndex].src}
           src={images[currentImageIndex].src}
@@ -188,27 +224,13 @@ export default function Hero({ onSearch }: HeroProps) {
           decoding="async"
           width="1600"
           height="900"
-          className="absolute inset-0 w-full h-full object-cover z-[1] animate-[fadeIn_1s_ease-in-out]"
+          className="absolute inset-0 w-full h-full object-cover"
         />
 
-        {/* Previous photo fades out */}
-        {previousImageIndex !== null && (
-          <img
-            src={images[previousImageIndex].src}
-            alt=""
-            aria-hidden="true"
-            loading="eager"
-            decoding="async"
-            width="1600"
-            height="900"
-            className="absolute inset-0 w-full h-full object-cover z-[2] opacity-0 transition-opacity duration-1000"
-          />
-        )}
-
-        <div className="absolute inset-0 z-[3] bg-gradient-to-b from-black/40 via-black/30 to-black/60 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/60 pointer-events-none" />
 
         {/* HERO TEXT */}
-        <div className="absolute inset-0 z-[4] flex items-center justify-center px-4 pointer-events-none">
+        <div className="absolute inset-0 flex items-center justify-center px-4 pointer-events-none">
           <div className="text-center text-white max-w-5xl -mt-4 md:-mt-20">
             <p className="text-emerald-200 uppercase tracking-widest text-xs sm:text-sm md:text-base font-semibold mb-3 md:mb-4">
               Hotel Green Garden | Tajpur Road, Ludhiana
@@ -233,7 +255,7 @@ export default function Hero({ onSearch }: HeroProps) {
         </div>
 
         {/* DESKTOP BOOKING SEARCH */}
-        <div className="hidden md:flex absolute bottom-0 left-0 right-0 z-[5] pb-12 justify-center px-4">
+        <div className="hidden md:flex absolute bottom-0 left-0 right-0 pb-12 justify-center px-4">
           <div className="p-4 md:p-8 max-w-5xl w-full">
             <div className="grid grid-cols-4 gap-6">
 
@@ -247,15 +269,7 @@ export default function Hero({ onSearch }: HeroProps) {
                   filters.checkIn,
                   today,
                   'check-in',
-                  (value) =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      checkIn: value,
-                      checkOut:
-                        prev.checkOut && prev.checkOut <= value
-                          ? ''
-                          : prev.checkOut,
-                    }))
+                  handleCheckInChange
                 )}
               </div>
 
@@ -346,15 +360,7 @@ export default function Hero({ onSearch }: HeroProps) {
               filters.checkIn,
               today,
               'check-in',
-              (value) =>
-                setFilters((prev) => ({
-                  ...prev,
-                  checkIn: value,
-                  checkOut:
-                    prev.checkOut && prev.checkOut <= value
-                      ? ''
-                      : prev.checkOut,
-                })),
+              handleCheckInChange,
               true
             )}
           </div>
