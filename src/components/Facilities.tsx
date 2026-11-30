@@ -9,6 +9,9 @@ import {
   Users,
   MapPin,
   Briefcase,
+  ArrowRight,
+  Sparkles,
+  CheckCircle2,
 } from 'lucide-react';
 
 interface FacilityItem {
@@ -21,7 +24,6 @@ interface FacilitySection {
   title: string;
   subtitle: string;
   icon: React.ReactNode;
-  color: string;
   items: FacilityItem[];
 }
 
@@ -30,23 +32,22 @@ export default function Facilities() {
     {
       title: 'Hotel Rooms in Ludhiana',
       subtitle: 'Accommodation at Hotel Green Garden, Tajpur Road',
-      icon: <Hotel className="w-6 h-6" />,
-      color: 'emerald',
+      icon: <Hotel className="h-6 w-6" />,
       items: [
         {
-          icon: <Hotel className="w-5 h-5" />,
+          icon: <Hotel className="h-5 w-5" />,
           title: '17 Hotel Rooms in Ludhiana',
           description:
             'Choose from 17 hotel rooms at Hotel Green Garden for your stay in Ludhiana.',
         },
         {
-          icon: <Briefcase className="w-5 h-5" />,
+          icon: <Briefcase className="h-5 w-5" />,
           title: 'Luxury Rooms',
           description:
             'Explore our luxury room options for a comfortable stay on Tajpur Road, Ludhiana.',
         },
         {
-          icon: <Leaf className="w-5 h-5" />,
+          icon: <Leaf className="h-5 w-5" />,
           title: 'Garden View Rooms',
           description:
             'Enjoy garden view room options at Hotel Green Garden in Ludhiana.',
@@ -56,17 +57,16 @@ export default function Facilities() {
     {
       title: 'Restaurant in Ludhiana',
       subtitle: 'In-house dining at Hotel Green Garden',
-      icon: <Utensils className="w-6 h-6" />,
-      color: 'orange',
+      icon: <Utensils className="h-6 w-6" />,
       items: [
         {
-          icon: <Utensils className="w-5 h-5" />,
+          icon: <Utensils className="h-5 w-5" />,
           title: 'In-House Restaurant',
           description:
             'Enjoy dining at the in-house restaurant located within Hotel Green Garden, Tajpur Road, Ludhiana.',
         },
         {
-          icon: <Users className="w-5 h-5" />,
+          icon: <Users className="h-5 w-5" />,
           title: 'Dining for Guests and Visitors',
           description:
             'Restaurant dining is available for hotel guests and visitors at our Ludhiana property.',
@@ -76,17 +76,16 @@ export default function Facilities() {
     {
       title: 'Banquet Hall in Ludhiana',
       subtitle: 'A venue for family functions and celebrations',
-      icon: <CalendarDays className="w-6 h-6" />,
-      color: 'blue',
+      icon: <CalendarDays className="h-6 w-6" />,
       items: [
         {
-          icon: <CalendarDays className="w-5 h-5" />,
+          icon: <CalendarDays className="h-5 w-5" />,
           title: 'Banquet Hall for Events',
           description:
             'Explore the banquet hall at Hotel Green Garden for family functions, celebrations and special occasions in Ludhiana.',
         },
         {
-          icon: <Users className="w-5 h-5" />,
+          icon: <Users className="h-5 w-5" />,
           title: 'Family Functions and Gatherings',
           description:
             'Contact our team to enquire about hosting family gatherings and events at our Tajpur Road property.',
@@ -96,17 +95,16 @@ export default function Facilities() {
     {
       title: 'Conference Room and Pool Area',
       subtitle: 'Additional facilities at our Ludhiana hotel',
-      icon: <Waves className="w-6 h-6" />,
-      color: 'slate',
+      icon: <Waves className="h-6 w-6" />,
       items: [
         {
-          icon: <Briefcase className="w-5 h-5" />,
+          icon: <Briefcase className="h-5 w-5" />,
           title: 'Conference Room in Ludhiana',
           description:
             'Our conference room provides a venue option for business meetings and professional gatherings at Hotel Green Garden.',
         },
         {
-          icon: <Waves className="w-5 h-5" />,
+          icon: <Waves className="h-5 w-5" />,
           title: 'Hotel Pool Area',
           description:
             'Hotel Green Garden features a pool area. Pool access is available at an additional charge.',
@@ -115,146 +113,187 @@ export default function Facilities() {
     },
   ];
 
-  const getColorClasses = (color: string) => {
-    const colors: {
-      [key: string]: {
-        text: string;
-        iconBg: string;
-        border: string;
-      };
-    } = {
-      emerald: {
-        text: 'text-emerald-700',
-        iconBg: 'bg-emerald-100',
-        border: 'hover:border-emerald-200',
-      },
-      orange: {
-        text: 'text-orange-700',
-        iconBg: 'bg-orange-100',
-        border: 'hover:border-orange-200',
-      },
-      blue: {
-        text: 'text-blue-700',
-        iconBg: 'bg-blue-100',
-        border: 'hover:border-blue-200',
-      },
-      slate: {
-        text: 'text-slate-700',
-        iconBg: 'bg-slate-100',
-        border: 'hover:border-slate-200',
-      },
-    };
-
-    return colors[color] || colors.emerald;
-  };
-
   return (
-    <main className="bg-white">
-      <section className="bg-emerald-950 text-white py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <p className="text-emerald-300 uppercase tracking-widest text-sm font-semibold mb-4">
-            Hotel Green Garden, Ludhiana
-          </p>
+    <main className="overflow-hidden bg-[#f8f6f0] text-[#24372f]">
 
-          <h1 className="text-3xl md:text-5xl font-bold mb-6">
-            Hotel Facilities in Ludhiana
+      {/* PREMIUM HERO */}
+      <section className="relative isolate overflow-hidden bg-[#12372d] py-24 text-white md:py-32">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(197,166,107,0.2),transparent_55%)]" />
+        <div className="absolute -left-28 top-10 -z-10 h-80 w-80 rounded-full border border-[#c5a66b]/20" />
+        <div className="absolute -right-24 bottom-0 -z-10 h-96 w-96 rounded-full border border-[#c5a66b]/20" />
+
+        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#c5a66b]/50 bg-white/5 px-5 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#e4cb99]">
+            <Sparkles size={15} />
+            Hotel Green Garden, Ludhiana
+          </div>
+
+          <h1 className="mx-auto mb-7 max-w-4xl font-serif text-4xl font-semibold leading-tight md:text-6xl">
+            Hotel Facilities
+            <span className="mt-2 block text-[#d5b779]">in Ludhiana</span>
           </h1>
 
-          <p className="max-w-3xl mx-auto text-base md:text-lg text-emerald-100 leading-relaxed">
-            Discover the facilities at Hotel Green Garden on
-            Tajpur Road, Ludhiana. Our property features 17 hotel
-            rooms, luxury room options, garden view rooms, an
-            in-house restaurant, banquet hall, conference room
-            and pool area.
+          <div className="mx-auto mb-7 h-1 w-20 rounded-full bg-[#c5a66b]" />
+
+          <p className="mx-auto max-w-3xl text-base leading-8 text-[#e1e9e3] md:text-lg">
+            Discover the facilities at Hotel Green Garden on Tajpur Road,
+            Ludhiana. Our property features 17 hotel rooms, luxury room
+            options, garden view rooms, an in-house restaurant, banquet
+            hall, conference room and pool area.
           </p>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4 text-sm text-[#e5d4b0]">
+            <span className="flex items-center gap-2">
+              <Hotel size={17} /> Hotel Rooms
+            </span>
+            <span className="hidden text-[#c5a66b] sm:inline">✦</span>
+            <span className="flex items-center gap-2">
+              <Utensils size={17} /> Restaurant
+            </span>
+            <span className="hidden text-[#c5a66b] sm:inline">✦</span>
+            <span className="flex items-center gap-2">
+              <CalendarDays size={17} /> Event Facilities
+            </span>
+          </div>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="text-center mb-12">
-          <p className="text-emerald-700 font-semibold uppercase tracking-wider text-sm mb-3">
-            Explore Our Property
-          </p>
+      {/* FACILITIES INTRODUCTION */}
+      <section className="bg-[#f8f6f0] py-20 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-14 max-w-3xl text-center">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-[#a8874f]">
+              Explore Our Property
+            </p>
 
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-            Facilities at Hotel Green Garden, Tajpur Road
-          </h2>
+            <h2 className="mb-5 font-serif text-3xl font-semibold leading-tight text-[#173d32] md:text-5xl">
+              Facilities at Hotel Green Garden, Tajpur Road
+            </h2>
 
-          <p className="text-gray-600 text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
-            Looking for hotel accommodation, a restaurant,
-            banquet hall or conference room in Ludhiana?
-            Explore the facilities available at Hotel Green Garden.
-          </p>
-        </div>
+            <div className="mx-auto mb-6 h-1 w-20 rounded-full bg-[#c5a66b]" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {facilities.map((section, index) => {
-            const colorClasses = getColorClasses(section.color);
+            <p className="text-base leading-8 text-[#686b63] md:text-lg">
+              Looking for hotel accommodation, a restaurant, banquet hall
+              or conference room in Ludhiana? Explore the facilities
+              available at Hotel Green Garden.
+            </p>
+          </div>
 
-            return (
+          {/* FACILITY CARDS */}
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:gap-8">
+            {facilities.map((section, index) => (
               <section
                 key={index}
-                className={`bg-white border border-gray-100 rounded-2xl p-7 md:p-8 shadow-sm hover:shadow-lg transition-all duration-300 ${colorClasses.border}`}
+                className="group rounded-2xl border border-[#e3ddcf] bg-[#fbfaf6] p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#c5a66b]/70 hover:shadow-xl md:p-9"
               >
-                <div className="flex items-center gap-4 mb-3">
-                  <div
-                    className={`${colorClasses.iconBg} ${colorClasses.text} p-3 rounded-xl`}
-                  >
+                <div className="mb-4 flex items-center gap-4">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#173d32] text-[#d5b779] transition-colors duration-300 group-hover:bg-[#c5a66b] group-hover:text-[#173d32]">
                     {section.icon}
                   </div>
 
-                  <h2 className={`text-xl md:text-2xl font-bold ${colorClasses.text}`}>
+                  <h2 className="font-serif text-xl font-semibold leading-snug text-[#173d32] md:text-2xl">
                     {section.title}
                   </h2>
                 </div>
 
-                <p className="text-gray-500 text-sm mb-6">
+                <p className="mb-7 text-sm leading-6 text-[#a8874f]">
                   {section.subtitle}
                 </p>
 
-                <div className="space-y-5">
+                <div className="space-y-6">
                   {section.items.map((item, itemIndex) => (
                     <div key={itemIndex}>
-                      <div className="flex items-start gap-3">
-                        <div className={`${colorClasses.text} mt-1`}>
+                      <div className="flex items-start gap-4">
+                        <div className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#efe8d8] text-[#8d7040]">
                           {item.icon}
                         </div>
 
                         <div>
-                          <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                          <h3 className="mb-2 font-serif text-lg font-semibold text-[#173d32]">
                             {item.title}
                           </h3>
 
-                          <p className="text-gray-600 leading-relaxed">
+                          <p className="text-sm leading-7 text-[#70736c]">
                             {item.description}
                           </p>
                         </div>
                       </div>
 
                       {itemIndex < section.items.length - 1 && (
-                        <div className="h-px bg-gray-100 mt-5" />
+                        <div className="mt-6 h-px bg-[#e9e3d7]" />
                       )}
                     </div>
                   ))}
                 </div>
+
+                <div className="mt-7 h-px w-14 bg-[#c5a66b] transition-all duration-300 group-hover:w-24" />
               </section>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="bg-emerald-50 py-14">
-        <div className="max-w-5xl mx-auto px-4 text-center">
-          <MapPin className="w-9 h-9 text-emerald-700 mx-auto mb-4" />
+      {/* PROPERTY HIGHLIGHTS */}
+      <section className="bg-[#173d32] py-16 text-white md:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-12 text-center">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-[#d5b779]">
+              At a Glance
+            </p>
 
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+            <h2 className="font-serif text-3xl font-semibold md:text-4xl">
+              One Property, Multiple Facilities
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+            {[
+              { icon: <Hotel size={27} />, title: '17 Rooms', text: 'Hotel Accommodation' },
+              { icon: <Utensils size={27} />, title: 'Restaurant', text: 'In-house Dining' },
+              { icon: <CalendarDays size={27} />, title: 'Banquet Hall', text: 'Family Functions' },
+              { icon: <Briefcase size={27} />, title: 'Conference', text: 'Meeting Facility' },
+            ].map((item, index) => (
+              <div
+                key={index}
+                className="rounded-2xl border border-white/10 bg-white/5 p-5 text-center transition-colors hover:bg-white/10 md:p-7"
+              >
+                <div className="mb-4 flex justify-center text-[#d5b779]">
+                  {item.icon}
+                </div>
+                <h3 className="font-serif text-lg font-semibold text-white md:text-xl">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-xs leading-5 text-[#d9e3dc] md:text-sm">
+                  {item.text}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-8 text-center text-sm leading-6 text-[#d9e3dc]">
+            Pool access is available at an additional charge.
+          </p>
+        </div>
+      </section>
+
+      {/* LOCATION */}
+      <section className="relative overflow-hidden bg-[#efede5] py-20 md:py-24">
+        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
+          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-[#c5a66b]/50 bg-white text-[#a8874f] shadow-sm">
+            <MapPin className="h-8 w-8" />
+          </div>
+
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-[#a8874f]">
+            Visit Us
+          </p>
+
+          <h2 className="mb-6 font-serif text-3xl font-semibold text-[#173d32] md:text-4xl">
             Hotel on Tajpur Road, Ludhiana
           </h2>
 
-          <p className="text-gray-600 leading-relaxed mb-6">
-            Visit Hotel Green Garden, opposite HDFC Bank,
-            Tajpur Road, Guru Ram Das Nagar, Bhamian Khurd,
-            Ludhiana, Punjab, India.
+          <p className="mx-auto mb-8 max-w-2xl text-base leading-8 text-[#686b63]">
+            Visit Hotel Green Garden, opposite HDFC Bank, Tajpur Road,
+            Guru Ram Das Nagar, Bhamian Khurd, Ludhiana, Punjab, India.
           </p>
 
           <a
@@ -262,30 +301,37 @@ export default function Facilities() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Find Hotel Green Garden on Google Maps"
-            className="inline-flex items-center justify-center bg-emerald-800 hover:bg-emerald-900 text-white font-semibold px-7 py-3 rounded-lg transition-colors"
+            className="inline-flex items-center justify-center gap-3 rounded-lg bg-[#173d32] px-7 py-4 font-semibold text-white transition-all duration-300 hover:bg-[#245746] hover:shadow-lg"
           >
             View Location on Google Maps
+            <ArrowRight size={18} />
           </a>
         </div>
       </section>
 
-      <section className="bg-emerald-950 text-white py-16">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-5">
+      {/* CALL TO ACTION */}
+      <section className="bg-[#12372d] px-4 py-20 text-white md:py-24">
+        <div className="mx-auto max-w-4xl text-center">
+          <div className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-[#d5b779]">
+            <Sparkles size={16} />
+            Hotel Green Garden
+          </div>
+
+          <h2 className="mb-6 font-serif text-3xl font-semibold leading-tight md:text-5xl">
             Contact Hotel Green Garden, Ludhiana
           </h2>
 
-          <p className="text-emerald-100 text-base md:text-lg leading-relaxed mb-8">
-            Enquire about our 17 hotel rooms, restaurant,
-            banquet hall, conference room and pool area
-            on Tajpur Road, Ludhiana.
+          <p className="mx-auto mb-9 max-w-2xl text-base leading-8 text-[#d9e3dc] md:text-lg">
+            Enquire about our 17 hotel rooms, restaurant, banquet hall,
+            conference room and pool area on Tajpur Road, Ludhiana.
           </p>
 
           <a
             href="/"
-            className="inline-flex items-center justify-center bg-white text-emerald-900 hover:bg-emerald-100 font-semibold px-8 py-3 rounded-lg transition-colors"
+            className="inline-flex items-center justify-center gap-3 rounded-lg bg-[#c5a66b] px-8 py-4 font-semibold text-[#173d32] transition-all duration-300 hover:bg-[#dfc58f] hover:shadow-lg"
           >
             Explore Our Hotel
+            <ArrowRight size={18} />
           </a>
         </div>
       </section>
