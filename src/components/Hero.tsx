@@ -27,7 +27,29 @@ export default function Hero({ onSearch }: HeroProps) {
     guests: 1,
   });
 
-  const images = ['/45.jpg', '/20.jpg', '/29.jpg'];
+  const images = [
+    {
+      src: '/banquet-hall-ludhiana.webp',
+      alt: 'Banquet hall at Hotel Green Garden Ludhiana',
+    },
+    {
+      src: '/STANDARD%20ROOM%20(1).webp',
+      alt: 'Standard hotel room at Hotel Green Garden Ludhiana',
+    },
+    {
+      src: '/PROPERTY%20PHOTO.webp',
+      alt: 'Hotel Green Garden property in Ludhiana',
+    },
+    {
+      src: '/LAWN.webp',
+      alt: 'Garden lawn at Hotel Green Garden Ludhiana',
+    },
+    {
+      src: '/360%20VIEW.webp',
+      alt: '360 degree view of Hotel Green Garden Ludhiana',
+    },
+  ];
+
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
@@ -38,7 +60,14 @@ export default function Hero({ onSearch }: HeroProps) {
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [images.length]);
+  }, []);
+
+  useEffect(() => {
+    images.slice(1).forEach((image) => {
+      const img = new Image();
+      img.src = image.src;
+    });
+  }, []);
 
   const handleSearch = () => {
     if (
@@ -93,20 +122,18 @@ export default function Hero({ onSearch }: HeroProps) {
       className="relative"
       aria-label="Hotel Green Garden, Ludhiana"
     >
-      <div className="relative h-[600px] md:h-[700px]">
+      <div className="relative h-[600px] md:h-[700px] overflow-hidden">
+
         {images.map((image, index) => (
           <img
-            key={image}
-            src={image}
-            alt={
-              index === 0
-                ? 'Hotel Green Garden Ludhiana - hotel property and accommodation'
-                : index === 1
-                  ? 'Hotel Green Garden - comfortable hotel rooms in Ludhiana'
-                  : 'Hotel Green Garden Tajpur Road Ludhiana - hotel facilities'
-            }
+            key={image.src}
+            src={image.src}
+            alt={image.alt}
             loading={index === 0 ? 'eager' : 'lazy'}
             fetchPriority={index === 0 ? 'high' : 'auto'}
+            decoding="async"
+            width="1600"
+            height="900"
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
               index === currentImageIndex
                 ? 'opacity-100'
@@ -199,9 +226,7 @@ export default function Hero({ onSearch }: HeroProps) {
                   <input
                     type="date"
                     value={filters.checkOut}
-                    min={filters.checkIn
-                      ? filters.checkIn
-                      : today}
+                    min={filters.checkIn || today}
                     aria-label="Select check-out date"
                     onChange={(e) =>
                       setFilters({
