@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from 'react';
-import { Users, Hotel, Leaf, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Users, Hotel, Leaf, MapPin } from 'lucide-react';
 import BookingModal from './BookingModal';
 import RoomDetailsModal from './RoomDetailsModal';
 
@@ -26,7 +26,7 @@ const roomData: Room[] = [
     duration: '24 hours',
     image: '/ROOM%20NO%20201.JPG',
     galleryImages: ['/ROOM%20NO%20201.JPG'],
-    description: 'Comfortable Standard Room at Hotel Green Garden, Ludhiana, suitable for up to 2 guests.',
+    description: 'Comfortable Standard Room at Hotel Green Garden, Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -48,7 +48,7 @@ const roomData: Room[] = [
     duration: '24 hours',
     image: placeholderImage,
     galleryImages: [placeholderImage],
-    description: 'Standard accommodation at Hotel Green Garden, Tajpur Road, Ludhiana.',
+    description: 'Standard accommodation at Hotel Green Garden, Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -59,7 +59,7 @@ const roomData: Room[] = [
     duration: '24 hours',
     image: placeholderImage,
     galleryImages: [placeholderImage],
-    description: 'Standard accommodation at Hotel Green Garden, Tajpur Road, Ludhiana.',
+    description: 'Standard accommodation at Hotel Green Garden, Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -131,6 +131,7 @@ const roomData: Room[] = [
   },
   ...Array.from({ length: 7 }, (_, index): Room => {
     const roomNumber = 211 + index;
+
     return {
       id: roomNumber,
       name: `Luxury Room - Room ${roomNumber}`,
@@ -151,8 +152,9 @@ export default function RoomsPage() {
   const [showBookingModal, setShowBookingModal] = useState(false);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
 
-  const [breakfast, setBreakfast] = useState<{ [roomId: number]: boolean }>({});
-  const [activeImages, setActiveImages] = useState<{ [roomId: number]: string }>({});
+  const [breakfast, setBreakfast] = useState<{
+    [roomId: number]: boolean;
+  }>({});
 
   useEffect(() => {
     setRooms(roomData);
@@ -166,7 +168,8 @@ export default function RoomsPage() {
   };
 
   const handleBookNow = (room: Room) => {
-    const finalPrice = room.basePrice + (breakfast[room.id] ? 200 : 0);
+    const finalPrice =
+      room.basePrice + (breakfast[room.id] ? 200 : 0);
 
     setSelectedRoom({
       ...room,
@@ -179,27 +182,9 @@ export default function RoomsPage() {
     setShowBookingModal(true);
   };
 
-  const changeRoomImage = (roomId: number, image: string) => {
-    setActiveImages(prev => ({
-      ...prev,
-      [roomId]: image
-    }));
-  };
-
-  const changeGalleryImage = (room: Room, direction: 'next' | 'previous') => {
-    const images = room.galleryImages;
-    const currentImage = activeImages[room.id] || room.image;
-    const currentIndex = images.indexOf(currentImage);
-
-    const nextIndex = direction === 'next'
-      ? (currentIndex + 1) % images.length
-      : (currentIndex - 1 + images.length) % images.length;
-
-    changeRoomImage(room.id, images[nextIndex]);
-  };
-
   return (
     <main className="min-h-screen bg-gray-50 py-12 px-4">
+
       <header className="max-w-5xl mx-auto text-center mb-12">
         <p className="text-emerald-700 font-semibold uppercase tracking-wider text-sm mb-3">
           Hotel Green Garden, Tajpur Road, Ludhiana, Punjab
@@ -220,7 +205,7 @@ export default function RoomsPage() {
         <div className="bg-white rounded-xl p-6 text-center shadow-sm">
           <Hotel className="w-8 h-8 text-emerald-700 mx-auto mb-3" />
           <h2 className="font-bold text-gray-900 text-lg">17 Hotel Rooms</h2>
-          <p className="text-sm text-gray-600 mt-1">201 to 217</p>
+          <p className="text-sm text-gray-600 mt-1">Rooms 201 to 217</p>
         </div>
 
         <div className="bg-white rounded-xl p-6 text-center shadow-sm">
@@ -236,127 +221,102 @@ export default function RoomsPage() {
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto" aria-labelledby="available-rooms-heading">
+      <section className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
-          <h2 id="available-rooms-heading" className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
-            Standard, Deluxe and Luxury Hotel Rooms
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+            Explore Our Standard, Deluxe and Luxury Rooms
           </h2>
+
           <p className="text-gray-600">
-            Explore all 17 rooms, view available photos and compare prices.
+            View room photos, compare prices and explore accommodation options.
           </p>
         </div>
 
-        <div className="space-y-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {rooms.map(room => {
-            const price = room.basePrice + (breakfast[room.id] ? 200 : 0);
-            const currentImage = activeImages[room.id] || room.image;
+            const price =
+              room.basePrice + (breakfast[room.id] ? 200 : 0);
 
             return (
-              <article key={room.id} className="bg-white rounded-2xl shadow-md overflow-hidden">
-                <div className="grid md:grid-cols-3">
-                  <div className="p-3 bg-gray-100">
-                    <div className="relative h-64 md:h-72 rounded-xl overflow-hidden bg-gray-200">
-                      <img
-                        src={currentImage}
-                        alt={`${room.name} at Hotel Green Garden, Ludhiana`}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
+              <article
+                key={room.id}
+                className="bg-white rounded-2xl shadow-md overflow-hidden flex flex-col"
+              >
+                <div className="relative h-56 bg-gray-200">
+                  <img
+                    src={room.image}
+                    alt={`${room.name} at Hotel Green Garden Ludhiana`}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
 
-                      {room.galleryImages.length > 1 && (
-                        <>
-                          <button
-                            type="button"
-                            onClick={() => changeGalleryImage(room, 'previous')}
-                            aria-label={`Previous ${room.name} photo`}
-                            className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 text-white p-2 rounded-full"
-                          >
-                            <ChevronLeft size={22} />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => changeGalleryImage(room, 'next')}
-                            aria-label={`Next ${room.name} photo`}
-                            className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 text-white p-2 rounded-full"
-                          >
-                            <ChevronRight size={22} />
-                          </button>
-                        </>
-                      )}
+                  <span className="absolute top-3 left-3 bg-emerald-700 text-white text-sm px-3 py-1 rounded-full">
+                    Room {room.id}
+                  </span>
 
-                      <span className="absolute bottom-2 right-2 bg-black/65 text-white text-xs px-3 py-1 rounded-full">
-                        Room {room.id}
-                      </span>
-                    </div>
+                  {room.image === placeholderImage && (
+                    <span className="absolute bottom-3 left-3 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                      Temporary Photo
+                    </span>
+                  )}
+                </div>
 
-                    <p className="text-xs text-gray-500 text-center mt-2">
-                      {room.image === placeholderImage
-                        ? 'Temporary hotel photo - room photo to be updated'
-                        : 'Room photo'}
-                    </p>
+                <div className="p-5 flex flex-col flex-1">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">
+                    {room.name}
+                  </h3>
+
+                  <p className="text-gray-600 text-sm mb-4">
+                    {room.description}
+                  </p>
+
+                  <div className="flex items-center gap-2 text-gray-600 mb-4">
+                    <Users size={18} />
+                    <span>Up to {room.maxGuests} guests</span>
                   </div>
 
-                  <div className="md:col-span-2 p-6 flex flex-col justify-between">
-                    <div>
-                      <h3 className="text-2xl font-bold text-gray-900 mb-3">
-                        {room.name} in Ludhiana
-                      </h3>
+                  <div className="text-2xl font-bold text-emerald-600">
+                    ₹{price.toLocaleString('en-IN')}
+                  </div>
 
-                      <p className="text-gray-600 mb-5 leading-relaxed">
-                        {room.description}
-                      </p>
+                  <p className="text-sm text-gray-500 mb-4">
+                    For {room.duration}
+                  </p>
 
-                      <div className="flex items-center gap-2 text-gray-600 mb-5">
-                        <Users size={18} />
-                        <span>Up to {room.maxGuests} guests</span>
-                      </div>
+                  <button
+                    type="button"
+                    onClick={() => toggleBreakfast(room.id)}
+                    aria-pressed={!!breakfast[room.id]}
+                    className={`mb-4 px-3 py-2 rounded-lg border text-sm font-medium ${
+                      breakfast[room.id]
+                        ? 'bg-emerald-600 text-white border-emerald-600'
+                        : 'bg-white text-gray-700 border-gray-300'
+                    }`}
+                  >
+                    {breakfast[room.id]
+                      ? '✓ Breakfast Added (+₹200)'
+                      : '+ Add Breakfast ₹200'}
+                  </button>
 
-                      <div className="text-3xl font-bold text-emerald-600 mb-1">
-                        ₹{price.toLocaleString('en-IN')}
-                      </div>
+                  <div className="flex flex-wrap gap-2 mt-auto">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedRoom(room);
+                        setShowDetailsModal(true);
+                      }}
+                      className="flex-1 px-3 py-2 border border-emerald-600 text-emerald-600 rounded-lg hover:bg-emerald-50"
+                    >
+                      View Details
+                    </button>
 
-                      <p className="text-sm text-gray-500 mb-4">
-                        For {room.duration}
-                      </p>
-
-                      <button
-                        type="button"
-                        onClick={() => toggleBreakfast(room.id)}
-                        disabled={!room.available}
-                        aria-pressed={!!breakfast[room.id]}
-                        className={`mb-5 px-4 py-2 rounded-lg border text-sm font-medium transition ${
-                          breakfast[room.id]
-                            ? 'bg-emerald-600 text-white border-emerald-600'
-                            : 'bg-white text-gray-700 border-gray-300'
-                        } disabled:opacity-50`}
-                      >
-                        {breakfast[room.id]
-                          ? '✓ Breakfast Added (+₹200)'
-                          : '+ Add Breakfast ₹200'}
-                      </button>
-                    </div>
-
-                    <div className="flex flex-wrap gap-3">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedRoom(room);
-                          setShowDetailsModal(true);
-                        }}
-                        className="px-5 py-2 border border-emerald-600 text-emerald-600 rounded-lg hover:bg-emerald-50 transition"
-                      >
-                        View Details
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => handleBookNow(room)}
-                        disabled={!room.available}
-                        className="px-6 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition disabled:bg-gray-400"
-                      >
-                        Book Now
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleBookNow(room)}
+                      className="flex-1 px-3 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700"
+                    >
+                      Book Now
+                    </button>
                   </div>
                 </div>
               </article>
@@ -367,18 +327,21 @@ export default function RoomsPage() {
 
       <section className="max-w-5xl mx-auto mt-16 bg-emerald-50 rounded-2xl p-8 text-center">
         <MapPin className="w-8 h-8 text-emerald-700 mx-auto mb-3" />
+
         <h2 className="text-2xl font-bold text-gray-900 mb-3">
-          Hotel on Tajpur Road, Ludhiana – Hotel Green Garden
+          Hotel Green Garden on Tajpur Road, Ludhiana
         </h2>
+
         <p className="text-gray-600 leading-relaxed mb-5">
           Opposite HDFC Bank, Tajpur Road, Guru Ram Das Nagar,
           Bhamian Khurd, Ludhiana, Punjab, India.
         </p>
+
         <a
           href="https://www.google.com/maps/search/?api=1&query=Hotel+Green+Garden+Tajpur+Road+Ludhiana"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block bg-emerald-800 text-white px-6 py-3 rounded-lg hover:bg-emerald-900 transition"
+          className="inline-block bg-emerald-800 text-white px-6 py-3 rounded-lg hover:bg-emerald-900"
         >
           View Hotel Location
         </a>
@@ -405,6 +368,7 @@ export default function RoomsPage() {
           }}
         />
       )}
+
     </main>
   );
 }
