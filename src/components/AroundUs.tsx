@@ -12,7 +12,6 @@ import {
   ArrowUpRight,
   TrainFront,
   TreePine,
-  BriefcaseBusiness,
 } from 'lucide-react';
 
 interface LocationItem {
@@ -94,14 +93,14 @@ export default function AroundUs() {
     {
       title: 'Business & Essential Services',
       subtitle: 'Convenient for work and everyday needs',
-      icon: <BriefcaseBusiness className="w-6 h-6" />,
+      icon: <Building2 className="w-6 h-6" />,
       items: [
         {
           icon: <HeartPulse className="w-5 h-5" />,
           text: 'Medical and healthcare facilities',
         },
         {
-          icon: <BriefcaseBusiness className="w-5 h-5" />,
+          icon: <Building2 className="w-5 h-5" />,
           text: 'Business and commercial areas',
         },
         {
@@ -132,7 +131,7 @@ export default function AroundUs() {
 
           <h1 className="mx-auto max-w-4xl font-serif text-4xl font-medium leading-tight text-[#fffdf7] sm:text-5xl lg:text-6xl">
             Explore the City
-            <span className="block mt-2 text-[#d8bd83]">
+            <span className="mt-2 block text-[#d8bd83]">
               Around Hotel Green Garden
             </span>
           </h1>
@@ -204,7 +203,7 @@ export default function AroundUs() {
               </div>
 
               <div className="mt-7 space-y-0">
-                {section.items.map((item, itemIndex) => (
+                {section.items.map((item) => (
                   <div
                     key={item.text}
                     className="flex items-center gap-4 border-t border-[#eeeae1] py-4 first:border-t-0"
