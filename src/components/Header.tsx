@@ -25,7 +25,7 @@ export default function Header({ onNavigate, currentSection }: HeaderProps) {
             onClick={() => onNavigate('home')}
           >
             <img
-              src="/hotel-logo-new.png"
+              src="/GREEN%20GARDEN%20LOGO%20PNG.png"
               alt="Hotel Green Garden Ludhiana Logo"
               className="h-16 w-16 sm:h-20 sm:w-20 object-contain transition-all group-hover:drop-shadow-lg"
             />
