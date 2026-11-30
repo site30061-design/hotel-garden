@@ -1,5 +1,11 @@
 
-import { ChevronUp, ChevronDown, Calendar, Users, Search } from 'lucide-react';
+import {
+  ChevronUp,
+  ChevronDown,
+  Calendar,
+  Users,
+  Search,
+} from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 interface HeroProps {
@@ -18,7 +24,7 @@ export default function Hero({ onSearch }: HeroProps) {
     location: '',
     checkIn: '',
     checkOut: '',
-    guests: 1
+    guests: 1,
   });
 
   const images = ['/45.jpg', '/20.jpg', '/29.jpg'];
@@ -26,35 +32,56 @@ export default function Hero({ onSearch }: HeroProps) {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
+      setCurrentImageIndex(
+        (prevIndex) => (prevIndex + 1) % images.length
+      );
     }, 5000);
 
     return () => clearInterval(interval);
   }, [images.length]);
 
   const handleSearch = () => {
+    if (
+      filters.checkIn &&
+      filters.checkOut &&
+      filters.checkOut <= filters.checkIn
+    ) {
+      alert('Check-out date must be after the check-in date.');
+      return;
+    }
+
     onSearch(filters);
   };
 
   const incrementGuests = () => {
-    setFilters({ ...filters, guests: filters.guests + 1 });
+    setFilters((prev) => ({
+      ...prev,
+      guests: prev.guests + 1,
+    }));
   };
 
   const decrementGuests = () => {
-    if (filters.guests > 1) {
-      setFilters({ ...filters, guests: filters.guests - 1 });
-    }
+    setFilters((prev) => ({
+      ...prev,
+      guests: Math.max(1, prev.guests - 1),
+    }));
   };
 
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Date().toLocaleDateString('en-CA');
 
   const formatDisplayDate = (dateString: string) => {
-    if (!dateString) return { day: '--', month: '---', year: '' };
+    if (!dateString) {
+      return { day: '--', month: '---', year: '' };
+    }
+
     const date = new Date(dateString + 'T00:00:00');
+
     return {
       day: date.getDate().toString().padStart(2, '0'),
-      month: date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
-      year: date.getFullYear().toString()
+      month: date
+        .toLocaleDateString('en-US', { month: 'short' })
+        .toUpperCase(),
+      year: date.getFullYear().toString(),
     };
   };
 
@@ -62,40 +89,65 @@ export default function Hero({ onSearch }: HeroProps) {
   const checkOutDate = formatDisplayDate(filters.checkOut);
 
   return (
-    <section className="relative" aria-label="Hotel Green Garden Ludhiana">
+    <section
+      className="relative"
+      aria-label="Hotel Green Garden, Ludhiana"
+    >
       <div className="relative h-[600px] md:h-[700px]">
         {images.map((image, index) => (
           <img
             key={image}
             src={image}
-            alt={`Hotel Green Garden Ludhiana hotel property and accommodation - Image ${index + 1}`}
+            alt={
+              index === 0
+                ? 'Hotel Green Garden Ludhiana - hotel property and accommodation'
+                : index === 1
+                  ? 'Hotel Green Garden - comfortable hotel rooms in Ludhiana'
+                  : 'Hotel Green Garden Tajpur Road Ludhiana - hotel facilities'
+            }
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchPriority={index === 0 ? 'high' : 'auto'}
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
-              index === currentImageIndex ? 'opacity-100' : 'opacity-0'
+              index === currentImageIndex
+                ? 'opacity-100'
+                : 'opacity-0'
             }`}
           />
         ))}
 
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/60"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/60" />
 
         <div className="absolute inset-0 flex items-center justify-center px-4">
-          <div className="text-center text-white max-w-4xl -mt-20">
-            <h1 className="text-5xl md:text-7xl font-bold mb-4 tracking-tight">
-              Hotel Green Garden – Comfortable Hotel Stay in Ludhiana
+          <div className="text-center text-white max-w-5xl -mt-20">
+            <p className="text-emerald-200 uppercase tracking-widest text-sm md:text-base font-semibold mb-4">
+              Hotel Green Garden | Tajpur Road, Ludhiana
+            </p>
+
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 tracking-tight leading-tight">
+              Hotel in Ludhiana – Hotel Green Garden
             </h1>
 
-            <p className="text-xl md:text-2xl text-white/90 font-light">
-              Comfortable Rooms, Restaurant, Banquet Hall and Conference Facilities on Tajpur Road, Ludhiana
+            <p className="text-lg md:text-2xl text-white/95 font-light leading-relaxed max-w-4xl mx-auto">
+              Explore 17 comfortable hotel rooms, luxury room
+              options, garden views, an in-house restaurant,
+              banquet hall and conference facilities on
+              Tajpur Road, Ludhiana.
+            </p>
+
+            <p className="text-base md:text-lg text-white/90 mt-4">
+              A stay and event destination for families,
+              leisure guests and business travellers.
             </p>
           </div>
         </div>
 
         <div className="absolute bottom-0 left-0 right-0 pb-12 flex justify-center px-4">
-          <div className="p-8 max-w-5xl w-full">
+          <div className="p-4 md:p-8 max-w-5xl w-full">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
 
               <div className="group">
                 <label className="flex items-center gap-2 text-sm font-bold text-white uppercase tracking-wide mb-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-                  <Calendar size={18} className="text-white" />
+                  <Calendar size={18} />
                   Check-in
                 </label>
 
@@ -104,16 +156,33 @@ export default function Hero({ onSearch }: HeroProps) {
                     type="date"
                     value={filters.checkIn}
                     min={today}
-                    onChange={(e) => setFilters({ ...filters, checkIn: e.target.value })}
+                    aria-label="Select check-in date"
+                    onChange={(e) =>
+                      setFilters({
+                        ...filters,
+                        checkIn: e.target.value,
+                        checkOut:
+                          filters.checkOut &&
+                          filters.checkOut <= e.target.value
+                            ? ''
+                            : filters.checkOut,
+                      })
+                    }
                     className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10"
                   />
 
                   <div className="bg-white/10 backdrop-blur-md rounded-2xl p-5 border-2 border-white/30 group-hover:border-white group-hover:bg-white/20 transition-all cursor-pointer shadow-2xl">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-5xl font-bold text-white">{checkInDate.day}</span>
+                      <span className="text-5xl font-bold text-white">
+                        {checkInDate.day}
+                      </span>
                       <div className="flex flex-col">
-                        <span className="text-sm font-bold text-white">{checkInDate.month}</span>
-                        <span className="text-xs text-white/95">{checkInDate.year}</span>
+                        <span className="text-sm font-bold text-white">
+                          {checkInDate.month}
+                        </span>
+                        <span className="text-xs text-white/95">
+                          {checkInDate.year}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -122,7 +191,7 @@ export default function Hero({ onSearch }: HeroProps) {
 
               <div className="group">
                 <label className="flex items-center gap-2 text-sm font-bold text-white uppercase tracking-wide mb-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-                  <Calendar size={18} className="text-white" />
+                  <Calendar size={18} />
                   Check-out
                 </label>
 
@@ -130,17 +199,31 @@ export default function Hero({ onSearch }: HeroProps) {
                   <input
                     type="date"
                     value={filters.checkOut}
-                    min={filters.checkIn || today}
-                    onChange={(e) => setFilters({ ...filters, checkOut: e.target.value })}
+                    min={filters.checkIn
+                      ? filters.checkIn
+                      : today}
+                    aria-label="Select check-out date"
+                    onChange={(e) =>
+                      setFilters({
+                        ...filters,
+                        checkOut: e.target.value,
+                      })
+                    }
                     className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10"
                   />
 
                   <div className="bg-white/10 backdrop-blur-md rounded-2xl p-5 border-2 border-white/30 group-hover:border-white group-hover:bg-white/20 transition-all cursor-pointer shadow-2xl">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-5xl font-bold text-white">{checkOutDate.day}</span>
+                      <span className="text-5xl font-bold text-white">
+                        {checkOutDate.day}
+                      </span>
                       <div className="flex flex-col">
-                        <span className="text-sm font-bold text-white">{checkOutDate.month}</span>
-                        <span className="text-xs text-white/95">{checkOutDate.year}</span>
+                        <span className="text-sm font-bold text-white">
+                          {checkOutDate.month}
+                        </span>
+                        <span className="text-xs text-white/95">
+                          {checkOutDate.year}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -149,7 +232,7 @@ export default function Hero({ onSearch }: HeroProps) {
 
               <div className="group">
                 <label className="flex items-center gap-2 text-sm font-bold text-white uppercase tracking-wide mb-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-                  <Users size={18} className="text-white" />
+                  <Users size={18} />
                   Guests
                 </label>
 
@@ -166,7 +249,9 @@ export default function Hero({ onSearch }: HeroProps) {
                     </button>
 
                     <div className="flex flex-col items-center">
-                      <span className="text-5xl font-bold text-white">{filters.guests}</span>
+                      <span className="text-5xl font-bold text-white">
+                        {filters.guests}
+                      </span>
                       <span className="text-xs text-white/95 mt-1 font-semibold">
                         {filters.guests === 1 ? 'Guest' : 'Guests'}
                       </span>
