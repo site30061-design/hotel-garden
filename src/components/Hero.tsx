@@ -5,6 +5,8 @@ import {
   Calendar,
   Users,
   Search,
+  MapPin,
+  Sparkles,
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
@@ -50,6 +52,12 @@ const getLocalDate = (date: Date) => {
   return `${year}-${month}-${day}`;
 };
 
+const getFollowingDate = (value: string) => {
+  const date = new Date(`${value}T00:00:00`);
+  date.setDate(date.getDate() + 1);
+  return getLocalDate(date);
+};
+
 const getTomorrow = () => {
   const date = new Date();
   date.setDate(date.getDate() + 1);
@@ -68,7 +76,6 @@ export default function Hero({ onSearch }: HeroProps) {
 
   const today = getLocalDate(new Date());
 
-  // Load the next photo only when it is needed.
   useEffect(() => {
     let cancelled = false;
 
@@ -94,15 +101,24 @@ export default function Hero({ onSearch }: HeroProps) {
   }, [currentImageIndex]);
 
   const handleCheckInChange = (value: string) => {
-    const nextDate = new Date(value + 'T00:00:00');
-    nextDate.setDate(nextDate.getDate() + 1);
-    const followingDay = getLocalDate(nextDate);
+    if (!value) return;
+
+    const followingDay = getFollowingDate(value);
 
     setFilters((prev) => ({
       ...prev,
       checkIn: value,
       checkOut:
-        prev.checkOut <= value ? followingDay : prev.checkOut,
+        !prev.checkOut || prev.checkOut <= value
+          ? followingDay
+          : prev.checkOut,
+    }));
+  };
+
+  const handleCheckOutChange = (value: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      checkOut: value,
     }));
   };
 
@@ -139,7 +155,7 @@ export default function Hero({ onSearch }: HeroProps) {
       return { day: '--', month: '---', year: '' };
     }
 
-    const date = new Date(dateString + 'T00:00:00');
+    const date = new Date(`${dateString}T00:00:00`);
 
     return {
       day: date.getDate().toString().padStart(2, '0'),
@@ -149,9 +165,6 @@ export default function Hero({ onSearch }: HeroProps) {
       year: date.getFullYear().toString(),
     };
   };
-
-  const checkInDate = formatDisplayDate(filters.checkIn);
-  const checkOutDate = formatDisplayDate(filters.checkOut);
 
   const renderDatePicker = (
     value: string,
@@ -163,41 +176,40 @@ export default function Hero({ onSearch }: HeroProps) {
     const date = formatDisplayDate(value);
 
     return (
-      <div className="relative">
+      <div className="relative group/date">
         <input
           type="date"
           value={value}
           min={min}
           aria-label={`Select ${label} date`}
           onChange={(e) => onChange(e.target.value)}
-          className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10"
+          className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-20"
         />
 
         <div
-          className={`bg-white/10 ${
-            mobile
-              ? 'rounded-xl p-4'
-              : 'backdrop-blur-md rounded-2xl p-5'
-          } border ${
-            mobile
-              ? 'border-white/30'
-              : 'border-2 border-white/30 group-hover:border-white'
-          } transition-all cursor-pointer shadow-2xl`}
+          className={`flex items-center gap-3 bg-white ${
+            mobile ? 'rounded-xl p-3' : 'rounded-xl p-4'
+          } border border-stone-200 group-hover/date:border-amber-600 transition-all shadow-sm`}
         >
+          <Calendar
+            className="text-emerald-900 shrink-0"
+            size={mobile ? 19 : 22}
+          />
+
           <div className="flex items-baseline gap-2">
             <span
               className={`${
-                mobile ? 'text-3xl' : 'text-5xl'
-              } font-bold text-white`}
+                mobile ? 'text-3xl' : 'text-4xl'
+              } font-serif font-semibold text-emerald-950`}
             >
               {date.day}
             </span>
 
             <div className="flex flex-col">
-              <span className="text-sm font-bold text-white">
+              <span className="text-xs font-bold text-emerald-900">
                 {date.month}
               </span>
-              <span className="text-xs text-white/80">
+              <span className="text-[10px] text-stone-500">
                 {date.year}
               </span>
             </div>
@@ -207,61 +219,114 @@ export default function Hero({ onSearch }: HeroProps) {
     );
   };
 
+  const currentImage = images[currentImageIndex];
+
   return (
     <section
-      className="relative"
+      className="relative bg-[#10251d]"
       aria-label="Hotel Green Garden, Ludhiana"
     >
-      {/* HERO IMAGE SLIDER */}
-      <div className="relative h-[420px] sm:h-[500px] md:h-[700px] overflow-hidden bg-slate-900">
+      {/* PREMIUM HERO IMAGE */}
+      <div className="relative h-[590px] sm:h-[650px] lg:h-[760px] overflow-hidden bg-[#10251d]">
 
         <img
-          key={images[currentImageIndex].src}
-          src={images[currentImageIndex].src}
-          alt={images[currentImageIndex].alt}
+          key={currentImage.src}
+          src={currentImage.src}
+          alt={currentImage.alt}
           loading="eager"
           fetchPriority={currentImageIndex === 0 ? 'high' : 'auto'}
           decoding="async"
           width="1600"
           height="900"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover object-center animate-[fadeIn_1s_ease-in-out]"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/60 pointer-events-none" />
+        {/* DARK CINEMATIC OVERLAY */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-[#10251d]/90 pointer-events-none" />
 
-        {/* HERO TEXT */}
-        <div className="absolute inset-0 flex items-center justify-center px-4 pointer-events-none">
-          <div className="text-center text-white max-w-5xl -mt-4 md:-mt-20">
-            <p className="text-emerald-200 uppercase tracking-widest text-xs sm:text-sm md:text-base font-semibold mb-3 md:mb-4">
-              Hotel Green Garden | Tajpur Road, Ludhiana
-            </p>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/20 pointer-events-none" />
 
-            <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-6 tracking-tight leading-tight">
-              Hotel in Ludhiana – Hotel Green Garden
-            </h1>
+        {/* HERO CONTENT */}
+        <div className="relative z-10 flex flex-col items-center text-center px-5 pt-20 sm:pt-24 lg:pt-28">
 
-            <p className="text-sm sm:text-lg md:text-2xl text-white/95 font-light leading-relaxed max-w-4xl mx-auto">
-              Explore 17 comfortable hotel rooms, luxury room
-              options, garden views, an in-house restaurant,
-              banquet hall and conference facilities on
-              Tajpur Road, Ludhiana.
-            </p>
-
-            <p className="hidden sm:block text-base md:text-lg text-white/90 mt-4">
-              A stay and event destination for families,
-              leisure guests and business travellers.
-            </p>
+          <div className="inline-flex items-center gap-2 border border-amber-300/50 bg-black/25 backdrop-blur-sm rounded-full px-5 py-2 mb-6">
+            <Sparkles size={14} className="text-amber-300" />
+            <span className="text-amber-100 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em]">
+              Welcome to Hotel Green Garden
+            </span>
           </div>
+
+          <p className="text-white/90 text-xs sm:text-sm uppercase tracking-[0.3em] mb-4">
+            Tajpur Road · Ludhiana · Punjab
+          </p>
+
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium text-white leading-[1.12] max-w-5xl drop-shadow-lg">
+            A Refined Stay
+            <span className="block italic text-amber-200 mt-2">
+              in Ludhiana
+            </span>
+          </h1>
+
+          <div className="w-20 h-px bg-amber-300 mt-7 mb-6" />
+
+          <p className="text-white/90 text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl">
+            Discover 17 comfortable rooms, garden views, restaurant dining
+            and beautiful spaces for celebrations and business gatherings
+            at Hotel Green Garden.
+          </p>
+
+          <div className="flex items-center gap-2 mt-6 text-amber-100/90 text-xs sm:text-sm tracking-wide">
+            <MapPin size={15} />
+            <span>Opposite HDFC Bank, Tajpur Road, Ludhiana</span>
+          </div>
+
         </div>
 
-        {/* DESKTOP BOOKING SEARCH */}
-        <div className="hidden md:flex absolute bottom-0 left-0 right-0 pb-12 justify-center px-4">
-          <div className="p-4 md:p-8 max-w-5xl w-full">
-            <div className="grid grid-cols-4 gap-6">
+        {/* IMAGE INDICATORS */}
+        <div className="absolute bottom-5 left-0 right-0 z-10 flex justify-center gap-2">
+          {images.map((image, index) => (
+            <button
+              key={image.src}
+              type="button"
+              aria-label={`Show hotel image ${index + 1}`}
+              aria-pressed={currentImageIndex === index}
+              onClick={() => setCurrentImageIndex(index)}
+              className={`h-1.5 rounded-full transition-all ${
+                currentImageIndex === index
+                  ? 'w-9 bg-amber-300'
+                  : 'w-3 bg-white/60 hover:bg-white'
+              }`}
+            />
+          ))}
+        </div>
 
-              <div className="group">
-                <label className="flex items-center gap-2 text-sm font-bold text-white uppercase tracking-wide mb-3">
-                  <Calendar size={18} />
+      </div>
+
+      {/* DESKTOP BOOKING PANEL */}
+      <div className="hidden md:block relative z-20 -mt-2 px-6 pb-12">
+        <div className="max-w-6xl mx-auto">
+
+          <div className="bg-[#faf8f2] rounded-2xl shadow-2xl border border-amber-200/70 p-5 lg:p-7">
+
+            <div className="flex items-center justify-between mb-5">
+              <div>
+                <p className="text-emerald-900 text-xs font-bold uppercase tracking-[0.2em]">
+                  Plan Your Stay
+                </p>
+                <h2 className="text-2xl font-serif text-stone-900 mt-1">
+                  Book Your Experience
+                </h2>
+              </div>
+
+              <span className="text-xs text-stone-500">
+                Choose your dates and guests
+              </span>
+            </div>
+
+            <div className="grid grid-cols-4 gap-4 lg:gap-5">
+
+              <div>
+                <label className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-3">
                   Check-in
                 </label>
 
@@ -273,70 +338,63 @@ export default function Hero({ onSearch }: HeroProps) {
                 )}
               </div>
 
-              <div className="group">
-                <label className="flex items-center gap-2 text-sm font-bold text-white uppercase tracking-wide mb-3">
-                  <Calendar size={18} />
+              <div>
+                <label className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-3">
                   Check-out
                 </label>
 
                 {renderDatePicker(
                   filters.checkOut,
-                  filters.checkIn || today,
+                  getFollowingDate(filters.checkIn),
                   'check-out',
-                  (value) =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      checkOut: value,
-                    }))
+                  handleCheckOutChange
                 )}
               </div>
 
-              <div className="group">
-                <label className="flex items-center gap-2 text-sm font-bold text-white uppercase tracking-wide mb-3">
-                  <Users size={18} />
+              <div>
+                <label className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-3">
                   Guests
                 </label>
 
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-5 border-2 border-white/30 shadow-2xl">
-                  <div className="flex items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={decrementGuests}
-                      disabled={filters.guests <= 1}
-                      aria-label="Decrease guests"
-                      className="w-11 h-11 rounded-xl bg-white/20 border-2 border-white/40 flex items-center justify-center text-white disabled:opacity-40"
-                    >
-                      <ChevronDown size={22} />
-                    </button>
+                <div className="bg-white rounded-xl p-3.5 border border-stone-200 shadow-sm h-[74px] flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={decrementGuests}
+                    disabled={filters.guests <= 1}
+                    aria-label="Decrease guests"
+                    className="w-9 h-9 rounded-full border border-stone-300 text-emerald-900 flex items-center justify-center hover:bg-emerald-50 disabled:opacity-40"
+                  >
+                    <ChevronDown size={19} />
+                  </button>
 
-                    <div className="flex flex-col items-center">
-                      <span className="text-5xl font-bold text-white">
-                        {filters.guests}
-                      </span>
-                      <span className="text-xs text-white/95 mt-1">
-                        {filters.guests === 1 ? 'Guest' : 'Guests'}
-                      </span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={incrementGuests}
-                      aria-label="Increase guests"
-                      className="w-11 h-11 rounded-xl bg-white/20 border-2 border-white/40 flex items-center justify-center text-white"
-                    >
-                      <ChevronUp size={22} />
-                    </button>
+                  <div className="flex items-center gap-2">
+                    <Users size={18} className="text-emerald-800" />
+                    <span className="text-2xl font-serif font-semibold text-emerald-950">
+                      {filters.guests}
+                    </span>
+                    <span className="text-xs text-stone-500">
+                      {filters.guests === 1 ? 'Guest' : 'Guests'}
+                    </span>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={incrementGuests}
+                    aria-label="Increase guests"
+                    className="w-9 h-9 rounded-full border border-stone-300 text-emerald-900 flex items-center justify-center hover:bg-emerald-50"
+                  >
+                    <ChevronUp size={19} />
+                  </button>
                 </div>
               </div>
 
-              <div className="flex items-end">
+              <div className="flex flex-col justify-end">
                 <button
                   type="button"
                   onClick={handleSearch}
-                  className="w-full bg-emerald-600 text-white px-6 py-7 rounded-2xl hover:bg-emerald-500 transition-all font-bold text-base uppercase tracking-wide shadow-2xl flex items-center justify-center gap-3 border-2 border-white/40"
+                  className="w-full min-h-[74px] bg-emerald-950 text-white px-5 py-4 rounded-xl hover:bg-emerald-800 transition-all font-semibold text-sm uppercase tracking-widest shadow-lg flex items-center justify-center gap-3 border border-amber-400/60"
                 >
-                  <Search size={22} />
+                  <Search size={20} className="text-amber-300" />
                   Search Rooms
                 </button>
               </div>
@@ -346,63 +404,65 @@ export default function Hero({ onSearch }: HeroProps) {
         </div>
       </div>
 
-      {/* MOBILE BOOKING SEARCH BELOW COVER PHOTO */}
-      <div className="md:hidden bg-slate-900 px-4 py-6">
-        <div className="max-w-lg mx-auto grid grid-cols-2 gap-4">
+      {/* MOBILE BOOKING PANEL */}
+      <div className="md:hidden relative z-20 bg-[#10251d] px-4 pt-7 pb-8">
+        <div className="max-w-lg mx-auto bg-[#faf8f2] rounded-2xl p-5 shadow-2xl border border-amber-300/50">
 
-          <div>
-            <label className="flex items-center gap-2 text-sm font-bold text-white mb-2">
-              <Calendar size={17} />
-              Check-in
-            </label>
+          <p className="text-emerald-900 text-[11px] font-bold uppercase tracking-[0.2em]">
+            Plan Your Stay
+          </p>
 
-            {renderDatePicker(
-              filters.checkIn,
-              today,
-              'check-in',
-              handleCheckInChange,
-              true
-            )}
-          </div>
+          <h2 className="text-2xl font-serif text-stone-900 mt-1 mb-5">
+            Book Your Experience
+          </h2>
 
-          <div>
-            <label className="flex items-center gap-2 text-sm font-bold text-white mb-2">
-              <Calendar size={17} />
-              Check-out
-            </label>
+          <div className="grid grid-cols-2 gap-3">
 
-            {renderDatePicker(
-              filters.checkOut,
-              filters.checkIn || today,
-              'check-out',
-              (value) =>
-                setFilters((prev) => ({
-                  ...prev,
-                  checkOut: value,
-                })),
-              true
-            )}
-          </div>
+            <div>
+              <label className="block text-[10px] font-bold text-stone-600 uppercase tracking-widest mb-2">
+                Check-in
+              </label>
 
-          <div>
-            <label className="flex items-center gap-2 text-sm font-bold text-white mb-2">
-              <Users size={17} />
-              Guests
-            </label>
+              {renderDatePicker(
+                filters.checkIn,
+                today,
+                'check-in',
+                handleCheckInChange,
+                true
+              )}
+            </div>
 
-            <div className="bg-white/10 rounded-xl p-3 border border-white/30">
-              <div className="flex items-center justify-between gap-2">
+            <div>
+              <label className="block text-[10px] font-bold text-stone-600 uppercase tracking-widest mb-2">
+                Check-out
+              </label>
+
+              {renderDatePicker(
+                filters.checkOut,
+                getFollowingDate(filters.checkIn),
+                'check-out',
+                handleCheckOutChange,
+                true
+              )}
+            </div>
+
+            <div>
+              <label className="block text-[10px] font-bold text-stone-600 uppercase tracking-widest mb-2">
+                Guests
+              </label>
+
+              <div className="bg-white rounded-xl p-3 border border-stone-200 h-[66px] flex items-center justify-between">
                 <button
                   type="button"
                   onClick={decrementGuests}
                   disabled={filters.guests <= 1}
                   aria-label="Decrease guests"
-                  className="w-9 h-9 rounded-lg bg-white/20 flex items-center justify-center text-white disabled:opacity-40"
+                  className="w-8 h-8 rounded-full border border-stone-300 text-emerald-900 flex items-center justify-center disabled:opacity-40"
                 >
-                  <ChevronDown size={20} />
+                  <ChevronDown size={18} />
                 </button>
 
-                <span className="text-2xl font-bold text-white">
+                <span className="text-xl font-serif font-semibold text-emerald-950">
                   {filters.guests}
                 </span>
 
@@ -410,27 +470,28 @@ export default function Hero({ onSearch }: HeroProps) {
                   type="button"
                   onClick={incrementGuests}
                   aria-label="Increase guests"
-                  className="w-9 h-9 rounded-lg bg-white/20 flex items-center justify-center text-white"
+                  className="w-8 h-8 rounded-full border border-stone-300 text-emerald-900 flex items-center justify-center"
                 >
-                  <ChevronUp size={20} />
+                  <ChevronUp size={18} />
                 </button>
               </div>
             </div>
-          </div>
 
-          <div className="flex items-end">
-            <button
-              type="button"
-              onClick={handleSearch}
-              className="w-full min-h-[64px] bg-emerald-600 text-white px-3 py-4 rounded-xl hover:bg-emerald-500 transition-all font-bold text-sm uppercase tracking-wide flex items-center justify-center gap-2"
-            >
-              <Search size={20} />
-              Search Rooms
-            </button>
-          </div>
+            <div className="flex flex-col justify-end">
+              <button
+                type="button"
+                onClick={handleSearch}
+                className="w-full min-h-[66px] bg-emerald-950 text-white px-2 py-3 rounded-xl hover:bg-emerald-800 transition-all font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-amber-400/60"
+              >
+                <Search size={18} className="text-amber-300" />
+                Search Rooms
+              </button>
+            </div>
 
+          </div>
         </div>
       </div>
+
     </section>
   );
 }
