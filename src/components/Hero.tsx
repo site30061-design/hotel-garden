@@ -76,27 +76,47 @@ export default function Hero({ onSearch }: HeroProps) {
 
   const today = getLocalDate(new Date());
 
+  // Preload the next slideshow image and show it only when ready.
   useEffect(() => {
     let cancelled = false;
+    let imageReady = false;
+    let timerFinished = false;
 
-    const timer = setTimeout(() => {
-      const nextIndex = (currentImageIndex + 1) % images.length;
-      const nextImage = new Image();
+    const nextIndex = (currentImageIndex + 1) % images.length;
+    const nextImage = new Image();
 
-      const showNextImage = () => {
-        if (!cancelled) {
-          setCurrentImageIndex(nextIndex);
-        }
-      };
+    const showNextImage = () => {
+      if (!cancelled && timerFinished) {
+        setCurrentImageIndex(nextIndex);
+      }
+    };
 
-      nextImage.onload = showNextImage;
-      nextImage.onerror = showNextImage;
-      nextImage.src = images[nextIndex].src;
+    nextImage.onload = () => {
+      imageReady = true;
+      showNextImage();
+    };
+
+    nextImage.onerror = () => {
+      imageReady = true;
+      showNextImage();
+    };
+
+    // Start loading the next image immediately.
+    nextImage.src = images[nextIndex].src;
+
+    const timer = window.setTimeout(() => {
+      timerFinished = true;
+
+      if (imageReady || nextImage.complete) {
+        showNextImage();
+      }
     }, 5000);
 
     return () => {
       cancelled = true;
-      clearTimeout(timer);
+      window.clearTimeout(timer);
+      nextImage.onload = null;
+      nextImage.onerror = null;
     };
   }, [currentImageIndex]);
 
@@ -226,8 +246,8 @@ export default function Hero({ onSearch }: HeroProps) {
       className="relative bg-[#10251d]"
       aria-label="Hotel Green Garden, Ludhiana"
     >
-      {/* PREMIUM HERO IMAGE */}
-      <div className="relative h-[590px] sm:h-[650px] lg:h-[760px] overflow-hidden bg-[#10251d]">
+      {/* HERO BANNER */}
+      <div className="relative h-[560px] sm:h-[620px] lg:h-[690px] overflow-hidden bg-[#10251d]">
 
         <img
           key={currentImage.src}
@@ -241,48 +261,49 @@ export default function Hero({ onSearch }: HeroProps) {
           className="absolute inset-0 w-full h-full object-cover object-center animate-[fadeIn_1s_ease-in-out]"
         />
 
-        {/* DARK CINEMATIC OVERLAY */}
+        {/* CINEMATIC OVERLAY */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-[#10251d]/90 pointer-events-none" />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/20 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-black/25 pointer-events-none" />
 
         {/* HERO CONTENT */}
-        <div className="relative z-10 flex flex-col items-center text-center px-5 pt-32 sm:pt-36 lg:pt-40">
+        <div className="relative z-10 flex flex-col items-center text-center px-5 pt-28 sm:pt-32 lg:pt-36">
 
-          <div className="inline-flex items-center gap-2 border border-amber-300/50 bg-black/25 backdrop-blur-sm rounded-full px-5 py-2 mb-6">
+          <div className="inline-flex items-center gap-2 border border-amber-300/50 bg-black/30 backdrop-blur-md rounded-full px-5 py-2 mb-5 shadow-lg">
             <Sparkles size={14} className="text-amber-300" />
-            <span className="text-amber-100 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em]">
+
+            <span className="text-amber-100 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em]">
               Welcome to Hotel Green Garden
             </span>
           </div>
 
-          <p className="text-white/90 text-xs sm:text-sm uppercase tracking-[0.3em] mb-4">
+          <p className="text-white/90 text-[10px] sm:text-sm uppercase tracking-[0.3em] mb-4">
             Tajpur Road · Ludhiana · Punjab
           </p>
 
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium text-white leading-[1.12] max-w-5xl drop-shadow-lg">
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium text-white leading-[1.12] max-w-5xl drop-shadow-xl">
             A Refined Stay
             <span className="block italic text-amber-200 mt-2">
               in Ludhiana
             </span>
           </h1>
 
-          <div className="w-20 h-px bg-amber-300 mt-7 mb-6" />
+          <div className="w-20 h-px bg-amber-300 mt-6 mb-5" />
 
-          <p className="text-white/90 text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl">
+          <p className="text-white/95 text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl drop-shadow-md px-2">
             Discover 17 comfortable rooms, garden views, restaurant dining
             and beautiful spaces for celebrations and business gatherings
             at Hotel Green Garden.
           </p>
 
-          <div className="flex items-center gap-2 mt-6 text-amber-100/90 text-xs sm:text-sm tracking-wide">
-            <MapPin size={15} />
+          <div className="flex items-center justify-center gap-2 mt-5 text-amber-100 text-xs sm:text-sm tracking-wide">
+            <MapPin size={15} className="shrink-0" />
             <span>Opposite HDFC Bank, Tajpur Road, Ludhiana</span>
           </div>
 
         </div>
 
-        {/* IMAGE INDICATORS */}
+        {/* SLIDESHOW INDICATORS */}
         <div className="absolute bottom-5 left-0 right-0 z-10 flex justify-center gap-2">
           {images.map((image, index) => (
             <button
@@ -291,7 +312,7 @@ export default function Hero({ onSearch }: HeroProps) {
               aria-label={`Show hotel image ${index + 1}`}
               aria-pressed={currentImageIndex === index}
               onClick={() => setCurrentImageIndex(index)}
-              className={`h-1.5 rounded-full transition-all ${
+              className={`h-1.5 rounded-full transition-all duration-300 ${
                 currentImageIndex === index
                   ? 'w-9 bg-amber-300'
                   : 'w-3 bg-white/60 hover:bg-white'
@@ -303,7 +324,7 @@ export default function Hero({ onSearch }: HeroProps) {
       </div>
 
       {/* DESKTOP BOOKING PANEL */}
-      <div className="hidden md:block relative z-20 -mt-2 px-6 pb-12">
+      <div className="hidden md:block relative z-20 -mt-8 px-6 pb-12">
         <div className="max-w-6xl mx-auto">
 
           <div className="bg-[#faf8f2] rounded-2xl shadow-2xl border border-amber-200/70 p-5 lg:p-7">
@@ -313,6 +334,7 @@ export default function Hero({ onSearch }: HeroProps) {
                 <p className="text-emerald-900 text-xs font-bold uppercase tracking-[0.2em]">
                   Plan Your Stay
                 </p>
+
                 <h2 className="text-2xl font-serif text-stone-900 mt-1">
                   Book Your Experience
                 </h2>
@@ -357,21 +379,24 @@ export default function Hero({ onSearch }: HeroProps) {
                 </label>
 
                 <div className="bg-white rounded-xl p-3.5 border border-stone-200 shadow-sm h-[74px] flex items-center justify-between">
+
                   <button
                     type="button"
                     onClick={decrementGuests}
                     disabled={filters.guests <= 1}
                     aria-label="Decrease guests"
-                    className="w-9 h-9 rounded-full border border-stone-300 text-emerald-900 flex items-center justify-center hover:bg-emerald-50 disabled:opacity-40"
+                    className="w-9 h-9 rounded-full border border-stone-300 text-emerald-900 flex items-center justify-center hover:bg-emerald-50 disabled:opacity-40 transition-colors"
                   >
                     <ChevronDown size={19} />
                   </button>
 
                   <div className="flex items-center gap-2">
                     <Users size={18} className="text-emerald-800" />
+
                     <span className="text-2xl font-serif font-semibold text-emerald-950">
                       {filters.guests}
                     </span>
+
                     <span className="text-xs text-stone-500">
                       {filters.guests === 1 ? 'Guest' : 'Guests'}
                     </span>
@@ -381,10 +406,11 @@ export default function Hero({ onSearch }: HeroProps) {
                     type="button"
                     onClick={incrementGuests}
                     aria-label="Increase guests"
-                    className="w-9 h-9 rounded-full border border-stone-300 text-emerald-900 flex items-center justify-center hover:bg-emerald-50"
+                    className="w-9 h-9 rounded-full border border-stone-300 text-emerald-900 flex items-center justify-center hover:bg-emerald-50 transition-colors"
                   >
                     <ChevronUp size={19} />
                   </button>
+
                 </div>
               </div>
 
@@ -392,7 +418,7 @@ export default function Hero({ onSearch }: HeroProps) {
                 <button
                   type="button"
                   onClick={handleSearch}
-                  className="w-full min-h-[74px] bg-emerald-950 text-white px-5 py-4 rounded-xl hover:bg-emerald-800 transition-all font-semibold text-sm uppercase tracking-widest shadow-lg flex items-center justify-center gap-3 border border-amber-400/60"
+                  className="w-full min-h-[74px] bg-emerald-950 text-white px-5 py-4 rounded-xl hover:bg-emerald-800 transition-all font-semibold text-sm uppercase tracking-widest shadow-lg hover:shadow-xl flex items-center justify-center gap-3 border border-amber-400/60"
                 >
                   <Search size={20} className="text-amber-300" />
                   Search Rooms
@@ -405,7 +431,7 @@ export default function Hero({ onSearch }: HeroProps) {
       </div>
 
       {/* MOBILE BOOKING PANEL */}
-      <div className="md:hidden relative z-20 bg-[#10251d] px-4 pt-7 pb-8">
+      <div className="md:hidden relative z-20 bg-[#10251d] px-4 pt-7 pb-8 -mt-1">
         <div className="max-w-lg mx-auto bg-[#faf8f2] rounded-2xl p-5 shadow-2xl border border-amber-300/50">
 
           <p className="text-emerald-900 text-[11px] font-bold uppercase tracking-[0.2em]">
@@ -452,6 +478,7 @@ export default function Hero({ onSearch }: HeroProps) {
               </label>
 
               <div className="bg-white rounded-xl p-3 border border-stone-200 h-[66px] flex items-center justify-between">
+
                 <button
                   type="button"
                   onClick={decrementGuests}
@@ -462,9 +489,13 @@ export default function Hero({ onSearch }: HeroProps) {
                   <ChevronDown size={18} />
                 </button>
 
-                <span className="text-xl font-serif font-semibold text-emerald-950">
-                  {filters.guests}
-                </span>
+                <div className="flex items-center gap-2">
+                  <Users size={16} className="text-emerald-800" />
+
+                  <span className="text-xl font-serif font-semibold text-emerald-950">
+                    {filters.guests}
+                  </span>
+                </div>
 
                 <button
                   type="button"
@@ -474,6 +505,7 @@ export default function Hero({ onSearch }: HeroProps) {
                 >
                   <ChevronUp size={18} />
                 </button>
+
               </div>
             </div>
 
@@ -481,7 +513,7 @@ export default function Hero({ onSearch }: HeroProps) {
               <button
                 type="button"
                 onClick={handleSearch}
-                className="w-full min-h-[66px] bg-emerald-950 text-white px-2 py-3 rounded-xl hover:bg-emerald-800 transition-all font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-amber-400/60"
+                className="w-full min-h-[66px] bg-emerald-950 text-white px-2 py-3 rounded-xl hover:bg-emerald-800 transition-all font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-amber-400/60 shadow-md"
               >
                 <Search size={18} className="text-amber-300" />
                 Search Rooms
