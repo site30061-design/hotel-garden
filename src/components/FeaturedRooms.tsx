@@ -1,6 +1,11 @@
 
 import { useEffect, useState } from 'react';
-import { ArrowRight, BedDouble, CheckCircle2, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  BedDouble,
+  CheckCircle2,
+  Sparkles,
+} from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import RoomDetailsModal from './RoomDetailsModal';
 import BookingModal from './BookingModal';
@@ -10,6 +15,7 @@ export default function FeaturedRooms() {
   const [selectedRoom, setSelectedRoom] = useState<any | null>(null);
   const [bookingRoom, setBookingRoom] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     fetchRooms();
@@ -17,40 +23,36 @@ export default function FeaturedRooms() {
 
   const fetchRooms = async () => {
     setLoading(true);
+    setError('');
 
-    const { data, error } = await supabase.from('rooms').select('*');
+    const { data, error } = await supabase
+      .from('rooms')
+      .select('*');
 
     if (error) {
       console.error('Error fetching rooms:', error);
+      setError('Unable to load rooms. Please try again later.');
       setLoading(false);
       return;
     }
 
-    if (!data) {
-      setLoading(false);
-      return;
-    }
-
-    // Display one room from each featured room category
-    const filtered = Array.from(
-      new Map(
-        data
-          .filter((room) =>
-            ['Standard Room', 'Deluxe Room', 'Luxury Suite'].includes(
-              room.room_type
-            )
-          )
-          .map((room) => [room.room_type, room])
-      ).values()
+    const sortedRooms = (data || []).sort((a, b) =>
+      String(a.room_number || '').localeCompare(
+        String(b.room_number || ''),
+        undefined,
+        { numeric: true }
+      )
     );
 
-    setRooms(filtered);
+    setRooms(sortedRooms);
     setLoading(false);
   };
 
-  // Select the best available room image
   const getBestImage = (room: any) => {
-    if (room.gallery_images && room.gallery_images.length > 0) {
+    if (
+      Array.isArray(room.gallery_images) &&
+      room.gallery_images.length > 0
+    ) {
       return room.gallery_images[0];
     }
 
@@ -62,8 +64,8 @@ export default function FeaturedRooms() {
       className="relative overflow-hidden bg-[#f7f5ef] py-20 md:py-28"
       aria-labelledby="featured-rooms-heading"
     >
-      {/* Decorative background */}
       <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#d9c49a]/10 blur-3xl" />
+
       <div className="pointer-events-none absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-[#173d32]/5 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -80,33 +82,54 @@ export default function FeaturedRooms() {
             className="mb-5 font-serif text-3xl font-semibold leading-tight text-[#173d32] sm:text-4xl md:text-5xl"
           >
             Discover Our Featured
-            <span className="block text-[#a8874f]">Hotel Rooms in Ludhiana</span>
+            <span className="block text-[#a8874f]">
+              Hotel Rooms in Ludhiana
+            </span>
           </h2>
 
           <div className="mx-auto mb-6 h-1 w-20 rounded-full bg-[#c5a66b]" />
 
           <p className="mx-auto max-w-2xl text-base leading-8 text-[#686b63] md:text-lg">
-            Experience a comfortable stay at Hotel Green Garden, Tajpur Road,
-            Ludhiana. Explore our 17-room property, with Standard, Deluxe and
-            Luxury room options, including garden view rooms.
+            Experience a comfortable stay at Hotel Green Garden,
+            Tajpur Road, Ludhiana. Explore all 17 rooms,
+            including Standard, Deluxe and Luxury room options.
           </p>
         </div>
 
-        {/* FEATURED ROOM CARDS */}
+        {/* ROOM LIST */}
         {loading ? (
-          <div className="grid gap-8 md:grid-cols-3">
-            {[1, 2, 3].map((item) => (
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3, 4, 5, 6].map((item) => (
               <div
                 key={item}
                 className="h-[430px] animate-pulse rounded-2xl bg-white shadow-sm"
               />
             ))}
           </div>
+        ) : error ? (
+          <div className="rounded-xl border border-red-200 bg-white p-8 text-center text-red-600">
+            <p>{error}</p>
+            <button
+              onClick={fetchRooms}
+              className="mt-4 rounded-lg bg-[#173d32] px-6 py-3 text-white"
+            >
+              Try Again
+            </button>
+          </div>
+        ) : rooms.length === 0 ? (
+          <div className="rounded-xl border border-[#e7e0d2] bg-white p-8 text-center text-[#686b63]">
+            Room details are currently unavailable.
+            Please contact Hotel Green Garden for bookings.
+          </div>
         ) : (
-          <div className="grid items-stretch gap-8 md:grid-cols-3">
+          <div className="grid items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-3">
 
             {rooms.map((room) => {
-              const isAvailable = Number(room.available_rooms) > 0;
+              const isAvailable =
+                Number(room.available_rooms) > 0;
+
+              const roomTitle =
+                room.room_name || room.room_type;
 
               return (
                 <article
@@ -117,7 +140,7 @@ export default function FeaturedRooms() {
                   <div className="relative h-64 overflow-hidden bg-[#e9e5dc]">
                     <img
                       src={getBestImage(room)}
-                      alt={`${room.room_type} at Hotel Green Garden, Ludhiana`}
+                      alt={`${roomTitle} at Hotel Green Garden, Ludhiana`}
                       loading="lazy"
                       decoding="async"
                       onError={(e) => {
@@ -132,7 +155,7 @@ export default function FeaturedRooms() {
                     <div className="absolute left-5 top-5 rounded-full border border-white/30 bg-[#173d32]/90 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
                       <span className="flex items-center gap-2">
                         <BedDouble size={14} />
-                        Featured Room
+                        {room.room_type}
                       </span>
                     </div>
 
@@ -146,9 +169,14 @@ export default function FeaturedRooms() {
                       <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#e8d3a5]">
                         Hotel Green Garden
                       </p>
+
                       <h3 className="mt-1 font-serif text-2xl font-semibold text-white">
-                        {room.room_type}
+                        {roomTitle}
                       </h3>
+
+                      <p className="mt-1 text-sm text-white/90">
+                        Room No. {room.room_number}
+                      </p>
                     </div>
                   </div>
 
@@ -164,10 +192,14 @@ export default function FeaturedRooms() {
                         <p className="text-xs font-medium uppercase tracking-wider text-[#85867e]">
                           Starting from
                         </p>
+
                         <p className="mt-1 font-serif text-3xl font-semibold text-[#173d32]">
-                          ₹{room.price_per_night}
+                          ₹{Number(room.price_per_night || 0).toLocaleString('en-IN')}
                         </p>
-                        <p className="text-xs text-[#85867e]">per night</p>
+
+                        <p className="text-xs text-[#85867e]">
+                          per night
+                        </p>
                       </div>
 
                       <div className="flex items-center gap-2 text-xs font-medium text-[#55765f]">
@@ -189,7 +221,9 @@ export default function FeaturedRooms() {
 
                       <button
                         type="button"
-                        onClick={() => isAvailable && setBookingRoom(room)}
+                        onClick={() =>
+                          isAvailable && setBookingRoom(room)
+                        }
                         disabled={!isAvailable}
                         className={`flex flex-1 items-center justify-center rounded-lg px-3 py-3 text-sm font-semibold transition-all duration-300 ${
                           isAvailable
@@ -204,20 +238,13 @@ export default function FeaturedRooms() {
                 </article>
               );
             })}
-
-            {rooms.length === 0 && (
-              <p className="col-span-full rounded-xl border border-[#e7e0d2] bg-white p-8 text-center text-[#686b63]">
-                Room details are currently unavailable. Please contact
-                Hotel Green Garden for room information and bookings.
-              </p>
-            )}
           </div>
         )}
 
         {/* BOTTOM INFORMATION */}
         <div className="mt-14 text-center">
           <p className="mb-5 text-sm text-[#77786f]">
-            Looking for more room options? Explore all 17 rooms at our property.
+            Explore all 17 rooms at Hotel Green Garden, Ludhiana.
           </p>
 
           <a
