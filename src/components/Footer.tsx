@@ -20,44 +20,42 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
 
-          {/* Hotel Logo and Description */}
+          {/* HOTEL LOGO AND DESCRIPTION */}
           <div>
             <div className="flex items-center gap-4 mb-6">
               <img
                 src="/GREEN%20GARDEN%20LOGO%20PNG.png"
                 alt="Hotel Green Garden Ludhiana Logo"
                 className="h-20 w-20 object-contain"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
               />
 
               <div className="flex flex-col justify-center">
                 <span className="text-lg font-bold text-white tracking-wide leading-tight">
                   HOTEL GREEN GARDEN
                 </span>
+
                 <span className="text-xs font-medium text-emerald-400 tracking-widest">
                   LUDHIANA
                 </span>
               </div>
             </div>
 
-            <p className="text-gray-400 mb-4">
+            <p className="text-gray-400 mb-5">
               Experience luxury accommodations in Ludhiana.
               Your comfort is our priority.
             </p>
 
-            {/* Social Media */}
-            <div className="flex gap-3">
+            {/* SOCIAL MEDIA LINKS */}
+            <div className="flex flex-wrap items-center gap-4">
 
               <a
                 href="https://www.facebook.com/share/1GeLCVSrS9/?mibextid=wwXIfr"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-emerald-600 transition-colors"
+                className="text-gray-400 hover:text-emerald-400 transition-colors"
               >
-                <Facebook size={20} />
+                <Facebook size={21} />
               </a>
 
               <a
@@ -65,19 +63,22 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Twitter"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-emerald-600 transition-colors"
+                className="text-gray-400 hover:text-emerald-400 transition-colors"
               >
-                <Twitter size={20} />
+                <Twitter size={21} />
               </a>
 
               <a
                 href="https://www.instagram.com/hotelgreengarden_?igsh=MWhkMWVuOHFpaHhtaQ=="
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-emerald-600 transition-colors"
+                aria-label="Hotel Green Garden Instagram"
+                className="inline-flex items-center gap-2 text-gray-400 hover:text-emerald-400 transition-colors"
               >
-                <Instagram size={20} />
+                <Instagram size={21} />
+                <span className="text-sm font-medium">
+                  @hotelgreengarden_
+                </span>
               </a>
 
               <a
@@ -85,25 +86,26 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-emerald-600 transition-colors"
+                className="text-gray-400 hover:text-emerald-400 transition-colors"
               >
-                <Linkedin size={20} />
+                <Linkedin size={21} />
               </a>
 
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* QUICK LINKS */}
           <div>
             <h3 className="text-lg font-bold mb-4">
               Quick Links
             </h3>
 
             <ul className="space-y-2 text-gray-400">
+
               <li>
                 <button
                   onClick={() => onNavigate?.('about')}
-                  className="hover:text-emerald-600 transition-colors text-left"
+                  className="hover:text-emerald-400 transition-colors text-left"
                 >
                   About Us
                 </button>
@@ -112,7 +114,7 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
               <li>
                 <button
                   onClick={() => onNavigate?.('hotels')}
-                  className="hover:text-emerald-600 transition-colors text-left"
+                  className="hover:text-emerald-400 transition-colors text-left"
                 >
                   Our Rooms
                 </button>
@@ -121,7 +123,7 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
               <li>
                 <button
                   onClick={() => onNavigate?.('facilities')}
-                  className="hover:text-emerald-600 transition-colors text-left"
+                  className="hover:text-emerald-400 transition-colors text-left"
                 >
                   Facilities
                 </button>
@@ -130,7 +132,7 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
               <li>
                 <button
                   onClick={() => onNavigate?.('around')}
-                  className="hover:text-emerald-600 transition-colors text-left"
+                  className="hover:text-emerald-400 transition-colors text-left"
                 >
                   Around Us
                 </button>
@@ -139,15 +141,16 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
               <li>
                 <button
                   onClick={() => onNavigate?.('contact')}
-                  className="hover:text-emerald-600 transition-colors text-left"
+                  className="hover:text-emerald-400 transition-colors text-left"
                 >
                   Contact
                 </button>
               </li>
+
             </ul>
           </div>
 
-          {/* Our Services */}
+          {/* OUR SERVICES */}
           <div>
             <h3 className="text-lg font-bold mb-4">
               Our Services
@@ -162,45 +165,51 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
             </ul>
           </div>
 
-          {/* Contact Information */}
+          {/* CONTACT INFORMATION */}
           <div>
             <h3 className="text-lg font-bold mb-4">
               Contact Us
             </h3>
 
-            <ul className="space-y-3 text-gray-400">
+            <ul className="space-y-4 text-gray-400">
 
+              {/* PHONE */}
               <li className="flex items-start gap-2">
                 <Phone
                   size={18}
                   className="mt-1 flex-shrink-0"
                 />
+
                 <a
                   href="tel:+917814391779"
-                  className="hover:text-emerald-600 transition-colors"
+                  className="hover:text-emerald-400 transition-colors"
                 >
                   78143-91779
                 </a>
               </li>
 
+              {/* EMAIL */}
               <li className="flex items-start gap-2">
                 <Mail
                   size={18}
                   className="mt-1 flex-shrink-0"
                 />
+
                 <a
                   href="mailto:hotelgreengarden0112@gmail.com"
-                  className="hover:text-emerald-600 transition-colors break-all"
+                  className="hover:text-emerald-400 transition-colors break-all"
                 >
                   hotelgreengarden0112@gmail.com
                 </a>
               </li>
 
+              {/* ADDRESS */}
               <li className="flex items-start gap-2">
                 <MapPin
                   size={18}
                   className="mt-1 flex-shrink-0"
                 />
+
                 <span>
                   Hotel Green Garden, Tajpur Rd, Opp. HDFC Bank,
                   Guru Ram Das Nagar, Bhamian Khurd,
@@ -213,7 +222,7 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
 
         </div>
 
-        {/* Copyright */}
+        {/* COPYRIGHT */}
         <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
           <p>
             &copy; 2026 HOTEL GREEN GARDEN. All rights reserved.
