@@ -247,7 +247,7 @@ export default function Hero({ onSearch }: HeroProps) {
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/20 pointer-events-none" />
 
         {/* HERO CONTENT */}
-        <div className="relative z-10 flex flex-col items-center text-center px-5 pt-20 sm:pt-24 lg:pt-28">
+        <div className="relative z-10 flex flex-col items-center text-center px-5 pt-32 sm:pt-36 lg:pt-40">
 
           <div className="inline-flex items-center gap-2 border border-amber-300/50 bg-black/25 backdrop-blur-sm rounded-full px-5 py-2 mb-6">
             <Sparkles size={14} className="text-amber-300" />
