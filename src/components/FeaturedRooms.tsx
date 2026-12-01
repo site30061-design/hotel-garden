@@ -124,12 +124,16 @@ export default function FeaturedRooms() {
         ) : (
           <div className="grid items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-3">
 
-            {rooms.map((room) => {
+            {rooms.map((room, index) => {
               const isAvailable =
                 Number(room.available_rooms) > 0;
 
               const roomTitle =
                 room.room_name || room.room_type;
+
+              const roomImage = getBestImage(room);
+
+              const isPriorityImage = index < 3;
 
               return (
                 <article
@@ -139,13 +143,20 @@ export default function FeaturedRooms() {
                   {/* ROOM IMAGE */}
                   <div className="relative h-64 overflow-hidden bg-[#e9e5dc]">
                     <img
-                      src={getBestImage(room)}
+                      src={roomImage}
                       alt={`${roomTitle} at Hotel Green Garden, Ludhiana`}
-                      loading="lazy"
+                      width="800"
+                      height="600"
+                      loading={isPriorityImage ? 'eager' : 'lazy'}
+                      fetchPriority={index === 0 ? 'high' : 'auto'}
                       decoding="async"
                       onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = '/hotel-room.jpg';
+                        const image = e.currentTarget;
+
+                        if (!image.src.endsWith('/hotel-room.jpg')) {
+                          image.onerror = null;
+                          image.src = '/hotel-room.jpg';
+                        }
                       }}
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
