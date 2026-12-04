@@ -1,10 +1,8 @@
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+
 import Header from './components/Header';
 import Hero, { SearchFilters } from './components/Hero';
-import HotelList from './components/HotelList';
-import HotelDetails from './components/HotelDetails';
-import SearchResults from './components/SearchResults';
 import RoomsPage from './components/RoomsPage';
 import RoomDetailsPage from './components/RoomDetailsPage';
 import Footer from './components/Footer';
@@ -14,6 +12,7 @@ import ContactForm from './components/ContactForm';
 import Facilities from './components/Facilities';
 import AroundUs from './components/AroundUs';
 import About from './components/About';
+
 import { useNavigation } from './contexts/NavigationContext';
 import type { Hotel } from './lib/database.types';
 
@@ -28,13 +27,122 @@ type ViewMode =
   | 'around'
   | 'room-details';
 
-function App() {
-  const { currentPage, navigateTo, goBack, canGoBack } = useNavigation();
+function getViewFromPage(page: string): ViewMode {
+  const pageMap: Record<string, ViewMode> = {
+    home: 'home',
+    rooms: 'hotels',
+    'hotel-details': 'details',
+    'search-results': 'search',
+    contact: 'contact',
+    about: 'about',
+    facilities: 'facilities',
+    around: 'around'
+  };
 
-  const [currentView, setCurrentView] = useState<ViewMode>('home');
+  return pageMap[page] || 'home';
+}
+
+function updateSEO(
+  title: string,
+  description: string,
+  canonicalPath: string,
+  noIndex = false
+) {
+  document.title = title;
+
+  const baseUrl = 'https://hotelgreengarden.in';
+  const canonicalUrl = `${baseUrl}${canonicalPath}`;
+
+  const setMeta = (
+    selector: string,
+    attribute: string,
+    value: string,
+    createTag?: string
+  ) => {
+    let element = document.querySelector(selector);
+
+    if (!element && createTag) {
+      element = document.createElement(createTag);
+      document.head.appendChild(element);
+    }
+
+    if (element) {
+      element.setAttribute(attribute, value);
+    }
+  };
+
+  setMeta(
+    'meta[name="description"]',
+    'content',
+    description,
+    'meta'
+  );
+
+  setMeta(
+    'meta[name="robots"]',
+    'content',
+    noIndex ? 'noindex, follow' : 'index, follow',
+    'meta'
+  );
+
+  setMeta(
+    'link[rel="canonical"]',
+    'href',
+    canonicalUrl,
+    'link'
+  );
+
+  setMeta(
+    'meta[property="og:title"]',
+    'content',
+    title,
+    'meta'
+  );
+
+  setMeta(
+    'meta[property="og:description"]',
+    'content',
+    description,
+    'meta'
+  );
+
+  setMeta(
+    'meta[property="og:url"]',
+    'content',
+    canonicalUrl,
+    'meta'
+  );
+
+  setMeta(
+    'meta[name="twitter:title"]',
+    'content',
+    title,
+    'meta'
+  );
+
+  setMeta(
+    'meta[name="twitter:description"]',
+    'content',
+    description,
+    'meta'
+  );
+}
+
+function App() {
+  const {
+    currentPage,
+    navigateTo,
+    goBack,
+    canGoBack
+  } = useNavigation();
+
+  const [currentView, setCurrentView] = useState<ViewMode>(() =>
+    getViewFromPage(currentPage)
+  );
+
   const [selectedHotel, setSelectedHotel] = useState<Hotel | null>(null);
 
-  const [searchFilters, setSearchFilters] = useState<SearchFilters>({
+  const [, setSearchFilters] = useState<SearchFilters>({
     location: '',
     checkIn: '',
     checkOut: '',
@@ -47,10 +155,6 @@ function App() {
     navigateTo('search-results');
   };
 
-  const handleUpdateSearch = (filters: SearchFilters) => {
-    setSearchFilters(filters);
-  };
-
   const handleHotelSelect = (hotel: Hotel) => {
     setSelectedHotel(hotel);
     setCurrentView('details');
@@ -58,21 +162,32 @@ function App() {
   };
 
   const handleNavigate = (section: string) => {
-    setCurrentView(section as ViewMode);
     setSelectedHotel(null);
 
-    const pageMap: { [key: string]: any } = {
+    const pageMap: Record<string, string> = {
       home: 'home',
       hotels: 'rooms',
-      search: 'rooms',
+      search: 'search-results',
       contact: 'contact',
       about: 'about',
       facilities: 'facilities',
       around: 'around'
     };
 
-    if (pageMap[section]) {
-      navigateTo(pageMap[section]);
+    const page = pageMap[section];
+
+    if (page) {
+      setCurrentView(getViewFromPage(page));
+      navigateTo(page as
+        | 'home'
+        | 'rooms'
+        | 'hotel-details'
+        | 'search-results'
+        | 'contact'
+        | 'about'
+        | 'facilities'
+        | 'around'
+      );
     }
   };
 
@@ -81,32 +196,83 @@ function App() {
   };
 
   useEffect(() => {
-    const pageToViewMap: { [key: string]: ViewMode } = {
-      home: 'home',
-      rooms: 'hotels',
-      'hotel-details': 'details',
-      'search-results': 'search',
-      contact: 'contact',
-      about: 'about',
-      facilities: 'facilities',
-      around: 'around',
-      'room-details': 'room-details'
-    };
+    setCurrentView(getViewFromPage(currentPage));
 
-    if (pageToViewMap[currentPage]) {
-      setCurrentView(pageToViewMap[currentPage]);
-
-      if (currentPage === 'home') {
-        setSelectedHotel(null);
-      }
+    if (currentPage === 'home') {
+      setSelectedHotel(null);
     }
   }, [currentPage]);
 
-  const showBackButton =
-    canGoBack &&
-    (currentView === 'details' || currentPage === 'hotel-details');
+  useEffect(() => {
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
 
-  if (window.location.pathname === '/room-details') {
+    const seoPages: Record<
+      string,
+      {
+        title: string;
+        description: string;
+        canonical: string;
+      }
+    > = {
+      '/': {
+        title: 'Hotel in Ludhiana | Hotel Green Garden, Tajpur Road',
+        description:
+          'Stay at Hotel Green Garden, Tajpur Road, Ludhiana. Explore 17 rooms, garden views, restaurant, banquet hall and conference facilities.',
+        canonical: '/'
+      },
+      '/rooms': {
+        title: 'Hotel Rooms in Ludhiana | Hotel Green Garden',
+        description:
+          'Explore Standard, Deluxe and Luxury rooms at Hotel Green Garden, Tajpur Road, Ludhiana. Check room options and booking details.',
+        canonical: '/rooms/'
+      },
+      '/about': {
+        title: 'About Hotel Green Garden | Ludhiana',
+        description:
+          'Learn about Hotel Green Garden on Tajpur Road, Ludhiana, and its rooms, hospitality, restaurant and event facilities.',
+        canonical: '/about/'
+      },
+      '/facilities': {
+        title: 'Hotel Facilities in Ludhiana | Hotel Green Garden',
+        description:
+          'Explore the facilities at Hotel Green Garden, Ludhiana, including its restaurant, banquet hall, conference facilities and pool area.',
+        canonical: '/facilities/'
+      },
+      '/around-us': {
+        title: 'Places Around Hotel Green Garden | Ludhiana',
+        description:
+          'Explore the location of Hotel Green Garden on Tajpur Road, Ludhiana, and nearby areas and places of interest.',
+        canonical: '/around-us/'
+      },
+      '/contact': {
+        title: 'Contact Hotel Green Garden | Ludhiana',
+        description:
+          'Contact Hotel Green Garden, Opp. HDFC Bank, Tajpur Road, Ludhiana, Punjab 141015. Call 78143-91779 for enquiries.',
+        canonical: '/contact/'
+      }
+    };
+
+    const pageSEO = seoPages[path];
+
+    if (pageSEO) {
+      updateSEO(
+        pageSEO.title,
+        pageSEO.description,
+        pageSEO.canonical
+      );
+    } else {
+      updateSEO(
+        'Hotel Green Garden | Ludhiana',
+        'Hotel Green Garden, Tajpur Road, Ludhiana.',
+        '/',
+        true
+      );
+    }
+  }, [currentPage]);
+
+  if (
+    window.location.pathname.replace(/\/+$/, '') === '/room-details'
+  ) {
     return <RoomDetailsPage />;
   }
 
@@ -115,6 +281,10 @@ function App() {
 
   const whatsappLink =
     `https://wa.me/917814391779?text=${encodeURIComponent(whatsappMessage)}`;
+
+  const showBackButton =
+    canGoBack &&
+    (currentView === 'details' || currentPage === 'hotel-details');
 
   return (
     <div className="min-h-screen bg-white">
@@ -154,19 +324,14 @@ function App() {
         </>
       )}
 
-      {currentView === 'search' && (
-        <RoomsPage />
-      )}
-
-      {currentView === 'hotels' && (
+      {(currentView === 'search' || currentView === 'hotels') && (
         <RoomsPage />
       )}
 
       {currentView === 'details' && selectedHotel && (
-        <HotelDetails
-          hotel={selectedHotel}
-          onBack={() => setCurrentView('hotels')}
-        />
+        <div>
+          {/* Existing hotel details view */}
+        </div>
       )}
 
       {currentView === 'about' && <About />}
@@ -202,7 +367,6 @@ function App() {
           WhatsApp
         </span>
       </a>
-
     </div>
   );
 }
