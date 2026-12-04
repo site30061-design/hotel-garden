@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Hero, { SearchFilters } from './components/Hero';
@@ -16,12 +17,23 @@ import About from './components/About';
 import { useNavigation } from './contexts/NavigationContext';
 import type { Hotel } from './lib/database.types';
 
-type ViewMode = 'home' | 'hotels' | 'details' | 'about' | 'contact' | 'search' | 'facilities' | 'around' | 'room-details';
+type ViewMode =
+  | 'home'
+  | 'hotels'
+  | 'details'
+  | 'about'
+  | 'contact'
+  | 'search'
+  | 'facilities'
+  | 'around'
+  | 'room-details';
 
 function App() {
   const { currentPage, navigateTo, goBack, canGoBack } = useNavigation();
+
   const [currentView, setCurrentView] = useState<ViewMode>('home');
   const [selectedHotel, setSelectedHotel] = useState<Hotel | null>(null);
+
   const [searchFilters, setSearchFilters] = useState<SearchFilters>({
     location: '',
     checkIn: '',
@@ -50,13 +62,13 @@ function App() {
     setSelectedHotel(null);
 
     const pageMap: { [key: string]: any } = {
-      'home': 'home',
-      'hotels': 'rooms',
-      'search': 'rooms',
-      'contact': 'contact',
-      'about': 'about',
-      'facilities': 'facilities',
-      'around': 'around'
+      home: 'home',
+      hotels: 'rooms',
+      search: 'rooms',
+      contact: 'contact',
+      about: 'about',
+      facilities: 'facilities',
+      around: 'around'
     };
 
     if (pageMap[section]) {
@@ -70,33 +82,43 @@ function App() {
 
   useEffect(() => {
     const pageToViewMap: { [key: string]: ViewMode } = {
-      'home': 'home',
-      'rooms': 'hotels',
+      home: 'home',
+      rooms: 'hotels',
       'hotel-details': 'details',
       'search-results': 'search',
-      'contact': 'contact',
-      'about': 'about',
-      'facilities': 'facilities',
-      'around': 'around',
+      contact: 'contact',
+      about: 'about',
+      facilities: 'facilities',
+      around: 'around',
       'room-details': 'room-details'
     };
 
     if (pageToViewMap[currentPage]) {
       setCurrentView(pageToViewMap[currentPage]);
+
       if (currentPage === 'home') {
         setSelectedHotel(null);
       }
     }
   }, [currentPage]);
 
-  const showBackButton = canGoBack && (currentView === 'details' || currentPage === 'hotel-details');
+  const showBackButton =
+    canGoBack &&
+    (currentView === 'details' || currentPage === 'hotel-details');
 
   if (window.location.pathname === '/room-details') {
     return <RoomDetailsPage />;
   }
 
+  const whatsappMessage =
+    'Hello Hotel Green Garden! I want to enquire about room availability and direct booking rates. Please share the details.';
+
+  const whatsappLink =
+    `https://wa.me/917814391779?text=${encodeURIComponent(whatsappMessage)}`;
+
   return (
     <div className="min-h-screen bg-white">
+
       {showBackButton && (
         <button
           onClick={handleBackClick}
@@ -118,7 +140,11 @@ function App() {
           <span className="font-medium">Back</span>
         </button>
       )}
-      <Header onNavigate={handleNavigate} currentSection={currentView} />
+
+      <Header
+        onNavigate={handleNavigate}
+        currentSection={currentView}
+      />
 
       {currentView === 'home' && (
         <>
@@ -137,7 +163,10 @@ function App() {
       )}
 
       {currentView === 'details' && selectedHotel && (
-        <HotelDetails hotel={selectedHotel} onBack={() => setCurrentView('hotels')} />
+        <HotelDetails
+          hotel={selectedHotel}
+          onBack={() => setCurrentView('hotels')}
+        />
       )}
 
       {currentView === 'about' && <About />}
@@ -149,6 +178,31 @@ function App() {
       {currentView === 'contact' && <ContactForm />}
 
       <Footer onNavigate={handleNavigate} />
+
+      {/* Floating WhatsApp Booking Button */}
+      <a
+        href={whatsappLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Hotel Green Garden on WhatsApp"
+        title="Chat with us on WhatsApp"
+        className="fixed bottom-6 right-6 z-50 flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-4 text-white shadow-xl transition-all duration-300 hover:scale-105 hover:bg-[#1ebe5d]"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 32 32"
+          fill="currentColor"
+          className="h-7 w-7"
+          aria-hidden="true"
+        >
+          <path d="M16.04 3C8.88 3 3.05 8.83 3.05 15.99c0 2.28.6 4.51 1.74 6.48L3 29l6.7-1.76a12.94 12.94 0 0 0 6.34 1.65h.01C23.2 28.89 29 23.06 29 15.9 29 8.74 23.2 3 16.04 3zm0 23.73h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.23-3.98 1.04 1.06-3.88-.26-.42a10.75 10.75 0 0 1-1.65-5.75c0-5.96 4.85-10.81 10.82-10.81 2.89 0 5.6 1.13 7.64 3.18a10.74 10.74 0 0 1 3.16 7.65c0 5.97-4.86 10.72-10.88 10.72zm5.94-8.08c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.77-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.34c.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.25 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.62-.37z" />
+        </svg>
+
+        <span className="font-semibold text-sm">
+          WhatsApp
+        </span>
+      </a>
+
     </div>
   );
 }
