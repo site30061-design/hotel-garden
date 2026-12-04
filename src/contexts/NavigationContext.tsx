@@ -1,6 +1,21 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
 
-type Page = 'home' | 'rooms' | 'hotel-details' | 'search-results' | 'contact' | 'about' | 'facilities' | 'around';
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  ReactNode
+} from 'react';
+
+type Page =
+  | 'home'
+  | 'rooms'
+  | 'hotel-details'
+  | 'search-results'
+  | 'contact'
+  | 'about'
+  | 'facilities'
+  | 'around';
 
 interface NavigationContextType {
   currentPage: Page;
@@ -10,33 +25,107 @@ interface NavigationContextType {
   canGoBack: boolean;
 }
 
-const NavigationContext = createContext<NavigationContextType | undefined>(undefined);
+const NavigationContext = createContext<NavigationContextType | undefined>(
+  undefined
+);
 
-export function NavigationProvider({ children }: { children: ReactNode }) {
-  const [currentPage, setCurrentPage] = useState<Page>('home');
-  const [history, setHistory] = useState<Page[]>(['home']);
+const pagePaths: Record<Page, string> = {
+  home: '/',
+  rooms: '/rooms/',
+  'hotel-details': '/hotel-details/',
+  'search-results': '/search/',
+  contact: '/contact/',
+  about: '/about/',
+  facilities: '/facilities/',
+  around: '/around-us/'
+};
+
+function getPageFromPath(pathname: string): Page {
+  const path = pathname.replace(/\/+$/, '') || '/';
+
+  const pathPages: Record<string, Page> = {
+    '/': 'home',
+    '/rooms': 'rooms',
+    '/hotel-details': 'hotel-details',
+    '/search': 'search-results',
+    '/contact': 'contact',
+    '/about': 'about',
+    '/facilities': 'facilities',
+    '/around-us': 'around'
+  };
+
+  return pathPages[path] || 'home';
+}
+
+export function NavigationProvider({
+  children
+}: {
+  children: ReactNode;
+}) {
+  const [currentPage, setCurrentPage] = useState<Page>(() =>
+    getPageFromPath(window.location.pathname)
+  );
+
+  const [history, setHistory] = useState<Page[]>(() => [
+    getPageFromPath(window.location.pathname)
+  ]);
 
   const navigateTo = (page: Page) => {
-    if (page !== currentPage) {
-      setHistory(prev => [...prev, page]);
-      setCurrentPage(page);
-    }
+    if (page === currentPage) return;
+
+    window.history.pushState(
+      { appPage: page },
+      '',
+      pagePaths[page]
+    );
+
+    setCurrentPage(page);
+    setHistory(previous => [...previous, page]);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const goBack = () => {
     if (history.length > 1) {
-      const newHistory = [...history];
-      newHistory.pop();
-      const previousPage = newHistory[newHistory.length - 1];
-      setHistory(newHistory);
-      setCurrentPage(previousPage);
+      window.history.back();
     }
   };
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const page = getPageFromPath(window.location.pathname);
+
+      setCurrentPage(page);
+
+      setHistory(previous => {
+        if (previous.length > 1) {
+          return previous.slice(0, -1);
+        }
+
+        return [page];
+      });
+
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, []);
 
   const canGoBack = history.length > 1;
 
   return (
-    <NavigationContext.Provider value={{ currentPage, history, navigateTo, goBack, canGoBack }}>
+    <NavigationContext.Provider
+      value={{
+        currentPage,
+        history,
+        navigateTo,
+        goBack,
+        canGoBack
+      }}
+    >
       {children}
     </NavigationContext.Provider>
   );
@@ -44,8 +133,12 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
 
 export function useNavigation() {
   const context = useContext(NavigationContext);
+
   if (context === undefined) {
-    throw new Error('useNavigation must be used within a NavigationProvider');
+    throw new Error(
+      'useNavigation must be used within a NavigationProvider'
+    );
   }
+
   return context;
 }
