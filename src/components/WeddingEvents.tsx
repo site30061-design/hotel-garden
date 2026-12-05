@@ -200,6 +200,47 @@ export default function WeddingEvents() {
         </div>
       </section>
 
+      {/* BANQUET HALL VIDEO GALLERY */}
+      <section className="bg-white py-16">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-9">
+            <p className="text-emerald-700 font-semibold uppercase tracking-widest text-sm mb-3">
+              Explore Our Venue
+            </p>
+
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+              Hotel Green Garden Banquet Hall Video
+            </h2>
+
+            <p className="text-slate-600 leading-relaxed max-w-2xl mx-auto">
+              Take a look at our banquet hall at Hotel Green Garden,
+              Tajpur Road, Ludhiana. Watch the video to explore the venue.
+            </p>
+          </div>
+
+          <div className="overflow-hidden rounded-2xl shadow-lg bg-slate-950">
+            <video
+              className="w-full aspect-video object-contain"
+              controls
+              playsInline
+              preload="metadata"
+              poster="/banquet-hall-ludhiana.webp"
+              aria-label="Hotel Green Garden banquet hall video in Ludhiana"
+            >
+              <source
+                src="/banquet-hall-video.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support HTML video.
+            </video>
+          </div>
+
+          <p className="text-center text-sm text-slate-500 mt-4">
+            Hotel Green Garden · Banquet Hall · Ludhiana
+          </p>
+        </div>
+      </section>
+
       {/* VENUE FACILITIES */}
       <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
