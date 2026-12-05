@@ -64,6 +64,21 @@ const getTomorrow = () => {
   return getLocalDate(date);
 };
 
+const celebrationEvents = [
+  'Marriage & Wedding Functions',
+  'Haldi Ceremony',
+  'Mehndi Function',
+  'Wedding Reception',
+  'Ring Ceremony',
+  'Engagement Party',
+  'Birthday Celebrations',
+  'Anniversary Functions',
+  'Family Get-Togethers',
+  'Pre-Wedding Celebrations',
+  'Corporate Gatherings',
+  'Other Special Occasions',
+];
+
 export default function Hero({ onSearch }: HeroProps) {
   const [filters, setFilters] = useState<SearchFilters>(() => ({
     location: '',
@@ -101,7 +116,6 @@ export default function Hero({ onSearch }: HeroProps) {
       showNextImage();
     };
 
-    // Start loading the next image immediately.
     nextImage.src = images[nextIndex].src;
 
     const timer = window.setTimeout(() => {
@@ -248,7 +262,6 @@ export default function Hero({ onSearch }: HeroProps) {
     >
       {/* HERO BANNER */}
       <div className="relative h-[560px] sm:h-[620px] lg:h-[690px] overflow-hidden bg-[#10251d]">
-
         <img
           key={currentImage.src}
           src={currentImage.src}
@@ -268,7 +281,6 @@ export default function Hero({ onSearch }: HeroProps) {
 
         {/* HERO CONTENT */}
         <div className="relative z-10 flex flex-col items-center text-center px-5 pt-28 sm:pt-32 lg:pt-36">
-
           <div className="inline-flex items-center gap-2 border border-amber-300/50 bg-black/30 backdrop-blur-md rounded-full px-5 py-2 mb-5 shadow-lg">
             <Sparkles size={14} className="text-amber-300" />
 
@@ -300,7 +312,6 @@ export default function Hero({ onSearch }: HeroProps) {
             <MapPin size={15} className="shrink-0" />
             <span>Opposite HDFC Bank, Tajpur Road, Ludhiana</span>
           </div>
-
         </div>
 
         {/* SLIDESHOW INDICATORS */}
@@ -320,15 +331,12 @@ export default function Hero({ onSearch }: HeroProps) {
             />
           ))}
         </div>
-
       </div>
 
       {/* DESKTOP BOOKING PANEL */}
       <div className="hidden md:block relative z-20 -mt-8 px-6 pb-12">
         <div className="max-w-6xl mx-auto">
-
           <div className="bg-[#faf8f2] rounded-2xl shadow-2xl border border-amber-200/70 p-5 lg:p-7">
-
             <div className="flex items-center justify-between mb-5">
               <div>
                 <p className="text-emerald-900 text-xs font-bold uppercase tracking-[0.2em]">
@@ -346,7 +354,6 @@ export default function Hero({ onSearch }: HeroProps) {
             </div>
 
             <div className="grid grid-cols-4 gap-4 lg:gap-5">
-
               <div>
                 <label className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-3">
                   Check-in
@@ -379,7 +386,6 @@ export default function Hero({ onSearch }: HeroProps) {
                 </label>
 
                 <div className="bg-white rounded-xl p-3.5 border border-stone-200 shadow-sm h-[74px] flex items-center justify-between">
-
                   <button
                     type="button"
                     onClick={decrementGuests}
@@ -410,7 +416,6 @@ export default function Hero({ onSearch }: HeroProps) {
                   >
                     <ChevronUp size={19} />
                   </button>
-
                 </div>
               </div>
 
@@ -424,7 +429,6 @@ export default function Hero({ onSearch }: HeroProps) {
                   Search Rooms
                 </button>
               </div>
-
             </div>
           </div>
         </div>
@@ -433,7 +437,6 @@ export default function Hero({ onSearch }: HeroProps) {
       {/* MOBILE BOOKING PANEL */}
       <div className="md:hidden relative z-20 bg-[#10251d] px-4 pt-7 pb-8 -mt-1">
         <div className="max-w-lg mx-auto bg-[#faf8f2] rounded-2xl p-5 shadow-2xl border border-amber-300/50">
-
           <p className="text-emerald-900 text-[11px] font-bold uppercase tracking-[0.2em]">
             Plan Your Stay
           </p>
@@ -443,7 +446,6 @@ export default function Hero({ onSearch }: HeroProps) {
           </h2>
 
           <div className="grid grid-cols-2 gap-3">
-
             <div>
               <label className="block text-[10px] font-bold text-stone-600 uppercase tracking-widest mb-2">
                 Check-in
@@ -478,7 +480,6 @@ export default function Hero({ onSearch }: HeroProps) {
               </label>
 
               <div className="bg-white rounded-xl p-3 border border-stone-200 h-[66px] flex items-center justify-between">
-
                 <button
                   type="button"
                   onClick={decrementGuests}
@@ -505,7 +506,6 @@ export default function Hero({ onSearch }: HeroProps) {
                 >
                   <ChevronUp size={18} />
                 </button>
-
               </div>
             </div>
 
@@ -519,11 +519,86 @@ export default function Hero({ onSearch }: HeroProps) {
                 Search Rooms
               </button>
             </div>
-
           </div>
         </div>
       </div>
 
+      {/* WEDDING, MARRIAGE & FUNCTION SEO SECTION */}
+      <section
+        className="bg-[#faf8f2] px-5 py-14 sm:py-16"
+        aria-labelledby="wedding-events-heading"
+      >
+        <div className="max-w-6xl mx-auto text-center">
+          <p className="text-emerald-800 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] mb-3">
+            Weddings • Celebrations • Special Occasions
+          </p>
+
+          <h2
+            id="wedding-events-heading"
+            className="font-serif text-3xl sm:text-4xl md:text-5xl text-emerald-950 leading-tight"
+          >
+            Wedding & Function Venue in Ludhiana
+            <span className="block italic text-amber-700 mt-2">
+              Celebrate Every Special Moment at Hotel Green Garden
+            </span>
+          </h2>
+
+          <div className="w-20 h-px bg-amber-500 mx-auto my-6" />
+
+          <p className="text-stone-700 text-sm sm:text-base leading-8 max-w-4xl mx-auto">
+            Planning a marriage, Haldi function, Mehndi ceremony, wedding
+            reception, Ring Ceremony, engagement party or any special family
+            function in Ludhiana? Celebrate your memorable occasions at
+            Hotel Green Garden, Tajpur Road, Ludhiana. Our property offers
+            a banquet hall, lawn area, comfortable guest rooms and spaces
+            for celebrations and gatherings. Contact us to discuss your
+            event requirements and booking availability.
+          </p>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 mt-9 text-left">
+            {celebrationEvents.map((event) => (
+              <div
+                key={event}
+                className="flex items-center gap-3 bg-white border border-stone-200 rounded-xl p-3 sm:p-4 shadow-sm"
+              >
+                <span className="text-amber-600 text-lg">✦</span>
+
+                <span className="text-emerald-950 text-xs sm:text-sm font-semibold">
+                  {event}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* EVENT BOOKING CALL TO ACTION */}
+          <div className="mt-10 bg-emerald-950 rounded-2xl p-7 sm:p-9 text-white shadow-xl">
+            <p className="text-amber-300 text-xs font-bold uppercase tracking-[0.2em] mb-3">
+              Your Celebration Starts Here
+            </p>
+
+            <h3 className="font-serif text-2xl sm:text-3xl mb-3">
+              Book Hotel Green Garden for Your Special Occasion
+            </h3>
+
+            <p className="text-white/85 text-sm sm:text-base leading-7 max-w-2xl mx-auto mb-6">
+              Make your wedding celebrations and special functions memorable.
+              Contact our team for venue details, availability and booking
+              enquiries in Ludhiana.
+            </p>
+
+            <a
+              href="tel:7814391779"
+              className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-7 py-4 rounded-xl transition-colors shadow-lg"
+            >
+              Call Now: 78143-91779
+            </a>
+
+            <p className="text-white/70 text-xs mt-5">
+              Hotel Green Garden · Opp. HDFC Bank · Tajpur Road · Ludhiana, Punjab
+            </p>
+          </div>
+        </div>
+      </section>
     </section>
   );
 }
