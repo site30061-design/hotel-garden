@@ -12,6 +12,7 @@ import ContactForm from './components/ContactForm';
 import Facilities from './components/Facilities';
 import AroundUs from './components/AroundUs';
 import About from './components/About';
+import WeddingEvents from './components/WeddingEvents';
 
 import { useNavigation } from './contexts/NavigationContext';
 import type { Hotel } from './lib/database.types';
@@ -25,7 +26,8 @@ type ViewMode =
   | 'search'
   | 'facilities'
   | 'around'
-  | 'room-details';
+  | 'room-details'
+  | 'wedding-events';
 
 function getViewFromPage(page: string): ViewMode {
   const pageMap: Record<string, ViewMode> = {
@@ -36,7 +38,8 @@ function getViewFromPage(page: string): ViewMode {
     contact: 'contact',
     about: 'about',
     facilities: 'facilities',
-    around: 'around'
+    around: 'around',
+    'wedding-and-events': 'wedding-events'
   };
 
   return pageMap[page] || 'home';
@@ -71,12 +74,7 @@ function updateSEO(
     }
   };
 
-  setMeta(
-    'meta[name="description"]',
-    'content',
-    description,
-    'meta'
-  );
+  setMeta('meta[name="description"]', 'content', description, 'meta');
 
   setMeta(
     'meta[name="robots"]',
@@ -85,47 +83,14 @@ function updateSEO(
     'meta'
   );
 
-  setMeta(
-    'link[rel="canonical"]',
-    'href',
-    canonicalUrl,
-    'link'
-  );
+  setMeta('link[rel="canonical"]', 'href', canonicalUrl, 'link');
 
-  setMeta(
-    'meta[property="og:title"]',
-    'content',
-    title,
-    'meta'
-  );
+  setMeta('meta[property="og:title"]', 'content', title, 'meta');
+  setMeta('meta[property="og:description"]', 'content', description, 'meta');
+  setMeta('meta[property="og:url"]', 'content', canonicalUrl, 'meta');
 
-  setMeta(
-    'meta[property="og:description"]',
-    'content',
-    description,
-    'meta'
-  );
-
-  setMeta(
-    'meta[property="og:url"]',
-    'content',
-    canonicalUrl,
-    'meta'
-  );
-
-  setMeta(
-    'meta[name="twitter:title"]',
-    'content',
-    title,
-    'meta'
-  );
-
-  setMeta(
-    'meta[name="twitter:description"]',
-    'content',
-    description,
-    'meta'
-  );
+  setMeta('meta[name="twitter:title"]', 'content', title, 'meta');
+  setMeta('meta[name="twitter:description"]', 'content', description, 'meta');
 }
 
 function App() {
@@ -171,13 +136,15 @@ function App() {
       contact: 'contact',
       about: 'about',
       facilities: 'facilities',
-      around: 'around'
+      around: 'around',
+      wedding: 'wedding-and-events'
     };
 
     const page = pageMap[section];
 
     if (page) {
       setCurrentView(getViewFromPage(page));
+
       navigateTo(page as
         | 'home'
         | 'rooms'
@@ -187,6 +154,7 @@ function App() {
         | 'about'
         | 'facilities'
         | 'around'
+        | 'wedding-and-events'
       );
     }
   };
@@ -249,6 +217,12 @@ function App() {
         description:
           'Contact Hotel Green Garden, Opp. HDFC Bank, Tajpur Road, Ludhiana, Punjab 141015. Call 78143-91779 for enquiries.',
         canonical: '/contact/'
+      },
+      '/wedding-and-events': {
+        title: 'Wedding & Events Venue in Ludhiana | Hotel Green Garden',
+        description:
+          'Enquire about wedding venues, marriage functions, Haldi, Mehndi, reception, ring ceremonies, birthdays and family events at Hotel Green Garden, Tajpur Road, Ludhiana.',
+        canonical: '/wedding-and-events/'
       }
     };
 
@@ -286,6 +260,9 @@ function App() {
     canGoBack &&
     (currentView === 'details' || currentPage === 'hotel-details');
 
+  const headerSection =
+    currentView === 'wedding-events' ? 'wedding' : currentView;
+
   return (
     <div className="min-h-screen bg-white">
 
@@ -313,7 +290,7 @@ function App() {
 
       <Header
         onNavigate={handleNavigate}
-        currentSection={currentView}
+        currentSection={headerSection}
       />
 
       {currentView === 'home' && (
@@ -341,6 +318,8 @@ function App() {
       {currentView === 'around' && <AroundUs />}
 
       {currentView === 'contact' && <ContactForm />}
+
+      {currentView === 'wedding-events' && <WeddingEvents />}
 
       <Footer onNavigate={handleNavigate} />
 
