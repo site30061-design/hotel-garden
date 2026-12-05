@@ -37,7 +37,7 @@ const roomData: Room[] = [
     duration: '24 hours',
     image: '/ROOM%20NO%20202.JPG',
     galleryImages: ['/ROOM%20NO%20202.JPG'],
-    description: 'Standard accommodation at Hotel Green Garden, Tajpur Road, Ludhiana.',
+    description: 'Standard accommodation at Hotel Green Garden, Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -129,17 +129,28 @@ const roomData: Room[] = [
     maxGuests: 2,
     available: true
   },
+
   ...Array.from({ length: 7 }, (_, index): Room => {
     const roomNumber = 211 + index;
+    const isPremium = roomNumber >= 216;
+
+    const roomImage =
+      roomNumber === 216
+        ? '/ROOM%20NO%20216.jpg'
+        : placeholderImage;
 
     return {
       id: roomNumber,
-      name: `Luxury Room - Room ${roomNumber}`,
-      basePrice: 2500,
+      name: isPremium
+        ? `Premium Room - Room ${roomNumber}`
+        : `Luxury Room - Room ${roomNumber}`,
+      basePrice: isPremium ? 3000 : 2500,
       duration: '24 hours',
-      image: placeholderImage,
-      galleryImages: [placeholderImage],
-      description: 'Luxury accommodation at Hotel Green Garden, Ludhiana.',
+      image: roomImage,
+      galleryImages: [roomImage],
+      description: isPremium
+        ? `Premium Room with comfortable accommodation at Hotel Green Garden, Ludhiana.`
+        : 'Luxury accommodation at Hotel Green Garden, Ludhiana.',
       maxGuests: 3,
       available: true
     };
@@ -195,7 +206,7 @@ export default function RoomsPage() {
         </h1>
 
         <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-3xl mx-auto">
-          Explore 17 Standard, Deluxe and Luxury rooms at Hotel Green Garden,
+          Explore 17 Standard, Deluxe, Luxury and Premium rooms at Hotel Green Garden,
           opposite HDFC Bank, Tajpur Road, Ludhiana. Choose a suitable room
           for your stay.
         </p>
@@ -216,15 +227,15 @@ export default function RoomsPage() {
 
         <div className="bg-white rounded-xl p-6 text-center shadow-sm">
           <Hotel className="w-8 h-8 text-emerald-700 mx-auto mb-3" />
-          <h2 className="font-bold text-gray-900 text-lg">Luxury Rooms</h2>
-          <p className="text-sm text-gray-600 mt-1">Rooms 211 to 217</p>
+          <h2 className="font-bold text-gray-900 text-lg">Premium Rooms</h2>
+          <p className="text-sm text-gray-600 mt-1">Rooms 216 and 217</p>
         </div>
       </section>
 
       <section className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
-            Explore Our Standard, Deluxe and Luxury Rooms
+            Explore Our Standard, Deluxe, Luxury and Premium Rooms
           </h2>
 
           <p className="text-gray-600">
@@ -254,9 +265,15 @@ export default function RoomsPage() {
                     Room {room.id}
                   </span>
 
-                  {room.image === placeholderImage && (
+                  {(room.image === placeholderImage) && (
                     <span className="absolute bottom-3 left-3 bg-black/70 text-white text-xs px-2 py-1 rounded">
                       Temporary Photo
+                    </span>
+                  )}
+
+                  {room.id >= 216 && (
+                    <span className="absolute top-3 right-3 bg-amber-500 text-white text-sm font-semibold px-3 py-1 rounded-full">
+                      Premium
                     </span>
                   )}
                 </div>
