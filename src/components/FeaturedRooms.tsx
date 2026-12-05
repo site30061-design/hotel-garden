@@ -118,7 +118,15 @@ export default function FeaturedRooms() {
     return room;
   };
 
+  // ROOM IMAGES
   const getBestImage = (room: FeaturedRoom) => {
+    const roomNumber = Number(room.room_number);
+
+    // ROOM 216 OFFICIAL PHOTO
+    if (roomNumber === 216) {
+      return '/ROOM%20NO%20216.jpg';
+    }
+
     if (
       Array.isArray(room.gallery_images) &&
       room.gallery_images.length > 0 &&
