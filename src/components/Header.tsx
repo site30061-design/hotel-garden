@@ -27,8 +27,24 @@ export default function Header({ onNavigate, currentSection }: HeaderProps) {
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+
         <div className="flex justify-between items-center min-h-20 sm:min-h-24 py-3">
+
+          {/* MOBILE MENU BUTTON - LEFT CORNER */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden flex items-center justify-center h-11 w-11 rounded-lg border border-slate-200 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors shrink-0"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? (
+              <X size={26} />
+            ) : (
+              <Menu size={26} />
+            )}
+          </button>
 
           {/* HOTEL LOGO AND NAME */}
           <button
@@ -47,6 +63,7 @@ export default function Header({ onNavigate, currentSection }: HeaderProps) {
               <span className="text-sm sm:text-xl font-bold text-slate-800 tracking-wide">
                 HOTEL GREEN GARDEN
               </span>
+
               <span className="text-[10px] sm:text-xs font-semibold text-emerald-600 tracking-widest">
                 LUDHIANA
               </span>
@@ -71,26 +88,14 @@ export default function Header({ onNavigate, currentSection }: HeaderProps) {
             ))}
           </div>
 
-          {/* MOBILE MENU BUTTON */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden flex items-center justify-center h-11 w-11 rounded-lg border border-slate-200 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? (
-              <X size={25} />
-            ) : (
-              <Menu size={25} />
-            )}
-          </button>
+          {/* MOBILE RIGHT SPACER FOR ALIGNMENT */}
+          <div className="md:hidden w-11 shrink-0" />
         </div>
 
-        {/* MOBILE NAVIGATION */}
+        {/* MOBILE DROPDOWN MENU */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-slate-100 py-3">
-            <div className="flex flex-col">
+          <div className="md:hidden border-t border-slate-100 py-3 bg-white">
+            <div className="flex flex-col gap-1">
               {navItems.map((item) => (
                 <button
                   key={item.id}
@@ -108,6 +113,7 @@ export default function Header({ onNavigate, currentSection }: HeaderProps) {
             </div>
           </div>
         )}
+
       </nav>
     </header>
   );
