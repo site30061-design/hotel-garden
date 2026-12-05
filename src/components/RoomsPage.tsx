@@ -149,9 +149,9 @@ const roomData: Room[] = [
       image: roomImage,
       galleryImages: [roomImage],
       description: isPremium
-        ? `Premium Room with comfortable accommodation at Hotel Green Garden, Ludhiana.`
+        ? 'Premium Room with comfortable accommodation at Hotel Green Garden, Ludhiana.'
         : 'Luxury accommodation at Hotel Green Garden, Ludhiana.',
-      maxGuests: 3,
+      maxGuests: isPremium ? 4 : 2,
       available: true
     };
   })
@@ -262,7 +262,8 @@ export default function RoomsPage() {
                     onError={(e) => {
                       const img = e.currentTarget;
 
-                      if (img.src !== new URL(placeholderImage, window.location.origin).href) {
+                      if (!img.dataset.fallback) {
+                        img.dataset.fallback = 'true';
                         img.src = placeholderImage;
                       }
                     }}
