@@ -124,7 +124,7 @@ export default function FeaturedRooms() {
 
     // ROOM 216 OFFICIAL PHOTO
     if (roomNumber === 216) {
-      return '/ROOM%20NO%20216.jpg';
+      return '/ROOM%20NO%20216%20.jpeg';
     }
 
     if (
@@ -172,7 +172,6 @@ export default function FeaturedRooms() {
       className="relative overflow-hidden bg-[#f7f5ef] py-20 md:py-28"
       aria-labelledby="featured-rooms-heading"
     >
-      {/* BACKGROUND DECORATION */}
       <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#d9c49a]/10 blur-3xl" />
 
       <div className="pointer-events-none absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-[#173d32]/5 blur-3xl" />
