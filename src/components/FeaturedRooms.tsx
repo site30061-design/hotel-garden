@@ -53,6 +53,7 @@ export default function FeaturedRooms() {
       }
 
       const sortedRooms = ((data || []) as FeaturedRoom[])
+        .map((room) => getUpdatedRoom(room))
         .sort((a, b) =>
           String(a.room_number || '').localeCompare(
             String(b.room_number || ''),
@@ -70,6 +71,51 @@ export default function FeaturedRooms() {
     } finally {
       setLoading(false);
     }
+  };
+
+  // OFFICIAL HOTEL GREEN GARDEN ROOM PRICING
+  const getUpdatedRoom = (
+    room: FeaturedRoom
+  ): FeaturedRoom => {
+    const number = Number(room.room_number);
+
+    if (number >= 201 && number <= 204) {
+      return {
+        ...room,
+        room_name: 'Standard Room',
+        room_type: 'Standard',
+        price_per_night: 1500,
+      };
+    }
+
+    if (number >= 205 && number <= 210) {
+      return {
+        ...room,
+        room_name: 'Deluxe Room',
+        room_type: 'Deluxe',
+        price_per_night: 1700,
+      };
+    }
+
+    if (number >= 211 && number <= 215) {
+      return {
+        ...room,
+        room_name: 'Luxury Room',
+        room_type: 'Luxury',
+        price_per_night: 2500,
+      };
+    }
+
+    if (number >= 216 && number <= 217) {
+      return {
+        ...room,
+        room_name: 'Premium Room',
+        room_type: 'Premium',
+        price_per_night: 3000,
+      };
+    }
+
+    return room;
   };
 
   const getBestImage = (room: FeaturedRoom) => {
@@ -148,8 +194,8 @@ export default function FeaturedRooms() {
           <p className="mx-auto max-w-2xl text-base leading-8 text-[#686b63] md:text-lg">
             Discover comfortable accommodation at Hotel Green
             Garden, Tajpur Road, Ludhiana, Punjab. Explore our
-            collection of 17 rooms, featuring Standard, Deluxe
-            and Luxury room options for your stay.
+            collection of 17 rooms, featuring Standard, Deluxe,
+            Luxury and Premium room options for your stay.
           </p>
         </div>
 
