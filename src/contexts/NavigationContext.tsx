@@ -15,7 +15,8 @@ type Page =
   | 'contact'
   | 'about'
   | 'facilities'
-  | 'around';
+  | 'around'
+  | 'wedding-and-events';
 
 interface NavigationContextType {
   currentPage: Page;
@@ -37,7 +38,8 @@ const pagePaths: Record<Page, string> = {
   contact: '/contact/',
   about: '/about/',
   facilities: '/facilities/',
-  around: '/around-us/'
+  around: '/around-us/',
+  'wedding-and-events': '/wedding-and-events/'
 };
 
 function getPageFromPath(pathname: string): Page {
@@ -51,7 +53,8 @@ function getPageFromPath(pathname: string): Page {
     '/contact': 'contact',
     '/about': 'about',
     '/facilities': 'facilities',
-    '/around-us': 'around'
+    '/around-us': 'around',
+    '/wedding-and-events': 'wedding-and-events'
   };
 
   return pathPages[path] || 'home';
