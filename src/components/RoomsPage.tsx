@@ -46,8 +46,8 @@ const roomData: Room[] = [
     name: 'Standard Room - Room 203',
     basePrice: 1500,
     duration: '24 hours',
-    image: placeholderImage,
-    galleryImages: [placeholderImage],
+    image: '/ROOM%20NO%20203.jpeg',
+    galleryImages: ['/ROOM%20NO%20203.jpeg'],
     description: 'Standard accommodation at Hotel Green Garden, Ludhiana.',
     maxGuests: 2,
     available: true
@@ -57,8 +57,8 @@ const roomData: Room[] = [
     name: 'Standard Room - Room 204',
     basePrice: 1500,
     duration: '24 hours',
-    image: placeholderImage,
-    galleryImages: [placeholderImage],
+    image: '/ROOM%20NO%20204.jpeg',
+    galleryImages: ['/ROOM%20NO%20204.jpeg'],
     description: 'Standard accommodation at Hotel Green Garden, Ludhiana.',
     maxGuests: 2,
     available: true
@@ -134,10 +134,11 @@ const roomData: Room[] = [
     const roomNumber = 211 + index;
     const isPremium = roomNumber >= 216;
 
-    const roomImage =
-      roomNumber === 216
-        ? '/ROOM%20NO%20216%20.jpeg'
-        : placeholderImage;
+    let roomImage = placeholderImage;
+
+    if (roomNumber === 216) {
+      roomImage = '/ROOM%20NO%20216%20.jpeg';
+    }
 
     return {
       id: roomNumber,
@@ -272,12 +273,6 @@ export default function RoomsPage() {
                   <span className="absolute top-3 left-3 bg-emerald-700 text-white text-sm px-3 py-1 rounded-full">
                     Room {room.id}
                   </span>
-
-                  {room.image === placeholderImage && (
-                    <span className="absolute bottom-3 left-3 bg-black/70 text-white text-xs px-2 py-1 rounded">
-                      Temporary Photo
-                    </span>
-                  )}
 
                   {room.id >= 216 && (
                     <span className="absolute top-3 right-3 bg-amber-500 text-white text-sm font-semibold px-3 py-1 rounded-full">
