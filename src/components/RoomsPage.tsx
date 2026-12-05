@@ -136,7 +136,7 @@ const roomData: Room[] = [
 
     const roomImage =
       roomNumber === 216
-        ? '/ROOM%20NO%20216.jpg'
+        ? '/ROOM%20NO%20216%20.jpeg'
         : placeholderImage;
 
     return {
@@ -259,13 +259,20 @@ export default function RoomsPage() {
                     alt={`${room.name} at Hotel Green Garden Ludhiana`}
                     className="w-full h-full object-cover"
                     loading="lazy"
+                    onError={(e) => {
+                      const img = e.currentTarget;
+
+                      if (img.src !== new URL(placeholderImage, window.location.origin).href) {
+                        img.src = placeholderImage;
+                      }
+                    }}
                   />
 
                   <span className="absolute top-3 left-3 bg-emerald-700 text-white text-sm px-3 py-1 rounded-full">
                     Room {room.id}
                   </span>
 
-                  {(room.image === placeholderImage) && (
+                  {room.image === placeholderImage && (
                     <span className="absolute bottom-3 left-3 bg-black/70 text-white text-xs px-2 py-1 rounded">
                       Temporary Photo
                     </span>
