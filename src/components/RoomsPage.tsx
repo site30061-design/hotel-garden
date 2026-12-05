@@ -46,8 +46,8 @@ const roomData: Room[] = [
     name: 'Standard Room - Room 203',
     basePrice: 1500,
     duration: '24 hours',
-    image: '/ROOM%20NO%20203.jpeg',
-    galleryImages: ['/ROOM%20NO%20203.jpeg'],
+   image: '/room-no-203.webp',
+galleryImages: ['/room-no-203.webp'],
     description: 'Standard accommodation at Hotel Green Garden, Ludhiana.',
     maxGuests: 2,
     available: true
@@ -57,8 +57,8 @@ const roomData: Room[] = [
     name: 'Standard Room - Room 204',
     basePrice: 1500,
     duration: '24 hours',
-    image: '/ROOM%20NO%20204.jpeg',
-    galleryImages: ['/ROOM%20NO%20204.jpeg'],
+  image: '/room-no-204.webp',
+galleryImages: ['/room-no-204.webp'],
     description: 'Standard accommodation at Hotel Green Garden, Ludhiana.',
     maxGuests: 2,
     available: true
