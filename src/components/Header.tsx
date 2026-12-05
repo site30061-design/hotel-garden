@@ -10,8 +10,9 @@ export default function Header({ onNavigate, currentSection }: HeaderProps) {
     { id: 'about', label: 'About' },
     { id: 'hotels', label: 'Rooms' },
     { id: 'facilities', label: 'Facilities' },
+    { id: 'wedding', label: 'Wedding & Events' },
     { id: 'around', label: 'Around Us' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'contact', label: 'Contact' }
   ];
 
   return (
@@ -21,7 +22,7 @@ export default function Header({ onNavigate, currentSection }: HeaderProps) {
 
           {/* HOTEL LOGO AND NAME */}
           <div
-            className="flex items-center gap-3 cursor-pointer group transition-transform hover:scale-105"
+            className="flex items-center gap-3 cursor-pointer group transition-transform hover:scale-105 shrink-0"
             onClick={() => onNavigate('home')}
           >
             <img
@@ -41,12 +42,12 @@ export default function Header({ onNavigate, currentSection }: HeaderProps) {
           </div>
 
           {/* DESKTOP NAVIGATION */}
-          <div className="hidden md:flex items-center gap-5 lg:gap-10">
+          <div className="hidden md:flex items-center gap-3 lg:gap-5 xl:gap-7">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => onNavigate(item.id)}
-                className={`text-sm font-medium transition-colors pb-1 ${
+                className={`text-sm font-medium transition-colors pb-1 whitespace-nowrap ${
                   currentSection === item.id
                     ? 'text-emerald-600 border-b-2 border-emerald-600'
                     : 'text-slate-600 hover:text-emerald-600'
