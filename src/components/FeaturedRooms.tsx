@@ -46,9 +46,7 @@ export default function FeaturedRooms() {
 
       if (error) {
         console.error('Error fetching rooms:', error);
-        setError(
-          'Unable to load rooms. Please try again later.'
-        );
+        setError('Unable to load rooms. Please try again later.');
         return;
       }
 
@@ -65,9 +63,7 @@ export default function FeaturedRooms() {
       setRooms(sortedRooms);
     } catch (err) {
       console.error('Unexpected room loading error:', err);
-      setError(
-        'Unable to load rooms. Please try again later.'
-      );
+      setError('Unable to load rooms. Please try again later.');
     } finally {
       setLoading(false);
     }
@@ -118,13 +114,20 @@ export default function FeaturedRooms() {
     return room;
   };
 
-  // ROOM IMAGES
-  const getBestImage = (room: FeaturedRoom) => {
+  // OFFICIAL ROOM PHOTO MAPPING
+  const getBestImage = (room: FeaturedRoom): string => {
     const roomNumber = Number(room.room_number);
 
-    // ROOM 216 OFFICIAL PHOTO
-    if (roomNumber === 216) {
-      return '/ROOM%20NO%20216%20.jpeg';
+    const roomImages: Record<number, string> = {
+      211: '/ROOM%20NO%20211.jpg.PNG',
+      212: '/ROOM%20NO%20212.jpg.PNG',
+      216: '/ROOM%20NO%20216%20.jpeg',
+      217: '/ROOM%20NO%20217.jpg.PNG',
+    };
+
+    // Uploaded official photos take priority over Supabase images.
+    if (roomImages[roomNumber]) {
+      return roomImages[roomNumber];
     }
 
     if (
@@ -178,7 +181,6 @@ export default function FeaturedRooms() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-        {/* SEO SECTION INTRODUCTION */}
         <div className="mx-auto mb-14 max-w-3xl text-center">
 
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#c5a66b]/40 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#9a7841]">
@@ -206,7 +208,6 @@ export default function FeaturedRooms() {
           </p>
         </div>
 
-        {/* ROOM LIST */}
         {loading ? (
           <div
             className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
@@ -259,7 +260,6 @@ export default function FeaturedRooms() {
                   aria-label={`${roomTitle} at Hotel Green Garden`}
                 >
 
-                  {/* ROOM IMAGE */}
                   <div className="relative h-64 overflow-hidden bg-[#e9e5dc]">
 
                     <img
@@ -267,12 +267,8 @@ export default function FeaturedRooms() {
                       alt={roomAlt}
                       width="800"
                       height="600"
-                      loading={
-                        isPriorityImage ? 'eager' : 'lazy'
-                      }
-                      fetchPriority={
-                        index === 0 ? 'high' : 'auto'
-                      }
+                      loading={isPriorityImage ? 'eager' : 'lazy'}
+                      fetchPriority={index === 0 ? 'high' : 'auto'}
                       decoding="async"
                       onError={(e) => {
                         const image = e.currentTarget;
@@ -292,10 +288,7 @@ export default function FeaturedRooms() {
 
                     <div className="absolute left-5 top-5 rounded-full border border-white/30 bg-[#173d32]/90 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
                       <span className="flex items-center gap-2">
-                        <BedDouble
-                          size={14}
-                          aria-hidden="true"
-                        />
+                        <BedDouble size={14} aria-hidden="true" />
                         {room.room_type || 'Hotel Room'}
                       </span>
                     </div>
@@ -325,7 +318,6 @@ export default function FeaturedRooms() {
                     </div>
                   </div>
 
-                  {/* ROOM DETAILS */}
                   <div className="flex flex-grow flex-col p-6">
 
                     <p className="mb-5 flex-grow text-sm leading-7 text-[#70736c]">
@@ -352,16 +344,12 @@ export default function FeaturedRooms() {
                       </div>
 
                       <div className="flex items-center gap-2 text-xs font-medium text-[#55765f]">
-                        <CheckCircle2
-                          size={16}
-                          aria-hidden="true"
-                        />
+                        <CheckCircle2 size={16} aria-hidden="true" />
                         Comfortable Stay
                       </div>
 
                     </div>
 
-                    {/* ACTION BUTTONS */}
                     <div className="mt-auto flex gap-3">
 
                       <button
@@ -371,10 +359,7 @@ export default function FeaturedRooms() {
                         className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#173d32] bg-white px-3 py-3 text-sm font-semibold text-[#173d32] transition-all duration-300 hover:bg-[#173d32] hover:text-white"
                       >
                         View More
-                        <ArrowRight
-                          size={16}
-                          aria-hidden="true"
-                        />
+                        <ArrowRight size={16} aria-hidden="true" />
                       </button>
 
                       <button
@@ -405,7 +390,6 @@ export default function FeaturedRooms() {
           </div>
         )}
 
-        {/* ROOMS PAGE INTERNAL LINK */}
         <div className="mt-14 text-center">
 
           <p className="mb-5 text-sm text-[#77786f]">
@@ -419,16 +403,12 @@ export default function FeaturedRooms() {
             aria-label="Explore all hotel rooms in Ludhiana"
           >
             Explore All Rooms
-            <ArrowRight
-              size={17}
-              aria-hidden="true"
-            />
+            <ArrowRight size={17} aria-hidden="true" />
           </a>
 
         </div>
       </div>
 
-      {/* VIEW MORE MODAL */}
       {selectedRoom && (
         <RoomDetailsModal
           room={selectedRoom}
@@ -440,7 +420,6 @@ export default function FeaturedRooms() {
         />
       )}
 
-      {/* BOOKING MODAL */}
       {bookingRoom && (
         <BookingModal
           room={bookingRoom}
