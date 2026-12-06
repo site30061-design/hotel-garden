@@ -4,7 +4,7 @@ import {
   useContext,
   useState,
   useEffect,
-  ReactNode
+  type ReactNode,
 } from 'react';
 
 type Page =
@@ -26,9 +26,9 @@ interface NavigationContextType {
   canGoBack: boolean;
 }
 
-const NavigationContext = createContext<NavigationContextType | undefined>(
-  undefined
-);
+const NavigationContext = createContext<
+  NavigationContextType | undefined
+>(undefined);
 
 const pagePaths: Record<Page, string> = {
   home: '/',
@@ -39,7 +39,7 @@ const pagePaths: Record<Page, string> = {
   about: '/about/',
   facilities: '/facilities/',
   around: '/around-us/',
-  'wedding-and-events': '/wedding-and-events/'
+  'wedding-and-events': '/wedding-and-events/',
 };
 
 function getPageFromPath(pathname: string): Page {
@@ -54,14 +54,14 @@ function getPageFromPath(pathname: string): Page {
     '/about': 'about',
     '/facilities': 'facilities',
     '/around-us': 'around',
-    '/wedding-and-events': 'wedding-and-events'
+    '/wedding-and-events': 'wedding-and-events',
   };
 
   return pathPages[path] || 'home';
 }
 
 export function NavigationProvider({
-  children
+  children,
 }: {
   children: ReactNode;
 }) {
@@ -70,11 +70,14 @@ export function NavigationProvider({
   );
 
   const [history, setHistory] = useState<Page[]>(() => [
-    getPageFromPath(window.location.pathname)
+    getPageFromPath(window.location.pathname),
   ]);
 
   const navigateTo = (page: Page) => {
-    if (page === currentPage) return;
+    if (page === currentPage) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
 
     window.history.pushState(
       { appPage: page },
@@ -83,7 +86,8 @@ export function NavigationProvider({
     );
 
     setCurrentPage(page);
-    setHistory(previous => [...previous, page]);
+    setHistory((previous) => [...previous, page]);
+
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
@@ -99,7 +103,7 @@ export function NavigationProvider({
 
       setCurrentPage(page);
 
-      setHistory(previous => {
+      setHistory((previous) => {
         if (previous.length > 1) {
           return previous.slice(0, -1);
         }
@@ -126,7 +130,7 @@ export function NavigationProvider({
         history,
         navigateTo,
         goBack,
-        canGoBack
+        canGoBack,
       }}
     >
       {children}
