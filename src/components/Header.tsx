@@ -7,7 +7,10 @@ interface HeaderProps {
   currentSection: string;
 }
 
-export default function Header({ onNavigate, currentSection }: HeaderProps) {
+export default function Header({
+  onNavigate,
+  currentSection,
+}: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
@@ -17,7 +20,7 @@ export default function Header({ onNavigate, currentSection }: HeaderProps) {
     { id: 'facilities', label: 'Facilities' },
     { id: 'wedding', label: 'Wedding & Events' },
     { id: 'around', label: 'Around Us' },
-    { id: 'contact', label: 'Contact' }
+    { id: 'contact', label: 'Contact' },
   ];
 
   const handleNavigation = (section: string) => {
@@ -26,60 +29,62 @@ export default function Header({ onNavigate, currentSection }: HeaderProps) {
   };
 
   return (
-    <header className="bg-white shadow-sm sticky top-0 z-50">
-      <nav className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 bg-white shadow-sm">
+      <nav className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+        <div className="flex min-h-20 items-center justify-between py-3 sm:min-h-24">
 
-        <div className="flex justify-between items-center min-h-20 sm:min-h-24 py-3">
-
-          {/* MOBILE MENU BUTTON - LEFT CORNER */}
+          {/* Mobile Menu Button */}
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden flex items-center justify-center h-11 w-11 rounded-lg border border-slate-200 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors shrink-0"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setMobileMenuOpen((previous) => !previous)}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-700 md:hidden"
+            aria-label={
+              mobileMenuOpen
+                ? 'Close navigation menu'
+                : 'Open navigation menu'
+            }
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? (
-              <X size={26} />
-            ) : (
-              <Menu size={26} />
-            )}
+            {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
 
-          {/* HOTEL LOGO AND NAME */}
+          {/* Hotel Logo and Name */}
           <button
             type="button"
-            className="flex items-center gap-2 sm:gap-3 cursor-pointer group transition-transform hover:scale-105 shrink-0 text-left"
+            className="group flex shrink-0 cursor-pointer items-center gap-2 text-left transition-transform hover:scale-105 sm:gap-3"
             onClick={() => handleNavigation('home')}
             aria-label="Hotel Green Garden Home"
           >
             <img
               src="/GREEN%20GARDEN%20LOGO%20PNG.png"
               alt="Hotel Green Garden Ludhiana Logo"
-              className="h-14 w-14 sm:h-20 sm:w-20 object-contain transition-all group-hover:drop-shadow-lg"
+              className="h-14 w-14 object-contain transition-all group-hover:drop-shadow-lg sm:h-20 sm:w-20"
             />
 
             <div className="flex flex-col">
-              <span className="text-sm sm:text-xl font-bold text-slate-800 tracking-wide">
+              <span className="text-sm font-bold tracking-wide text-slate-800 sm:text-xl">
                 HOTEL GREEN GARDEN
               </span>
 
-              <span className="text-[10px] sm:text-xs font-semibold text-emerald-600 tracking-widest">
+              <span className="text-[10px] font-semibold tracking-widest text-emerald-600 sm:text-xs">
                 LUDHIANA
               </span>
             </div>
           </button>
 
-          {/* DESKTOP NAVIGATION */}
-          <div className="hidden md:flex items-center gap-3 lg:gap-5 xl:gap-7">
+          {/* Desktop Navigation */}
+          <div className="hidden items-center gap-3 md:flex lg:gap-5 xl:gap-7">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleNavigation(item.id)}
-                className={`text-sm font-medium transition-colors pb-1 whitespace-nowrap ${
+                aria-current={
+                  currentSection === item.id ? 'page' : undefined
+                }
+                className={`whitespace-nowrap pb-1 text-sm font-medium transition-colors ${
                   currentSection === item.id
-                    ? 'text-emerald-600 border-b-2 border-emerald-600'
+                    ? 'border-b-2 border-emerald-600 text-emerald-600'
                     : 'text-slate-600 hover:text-emerald-600'
                 }`}
               >
@@ -88,20 +93,23 @@ export default function Header({ onNavigate, currentSection }: HeaderProps) {
             ))}
           </div>
 
-          {/* MOBILE RIGHT SPACER FOR ALIGNMENT */}
-          <div className="md:hidden w-11 shrink-0" />
+          {/* Mobile Right Spacer */}
+          <div className="w-11 shrink-0 md:hidden" />
         </div>
 
-        {/* MOBILE DROPDOWN MENU */}
+        {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-slate-100 py-3 bg-white">
+          <div className="border-t border-slate-100 bg-white py-3 md:hidden">
             <div className="flex flex-col gap-1">
               {navItems.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => handleNavigation(item.id)}
-                  className={`w-full text-left px-4 py-3 rounded-lg text-sm font-semibold transition-colors ${
+                  aria-current={
+                    currentSection === item.id ? 'page' : undefined
+                  }
+                  className={`w-full rounded-lg px-4 py-3 text-left text-sm font-semibold transition-colors ${
                     currentSection === item.id
                       ? 'bg-emerald-50 text-emerald-700'
                       : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-700'
@@ -113,7 +121,6 @@ export default function Header({ onNavigate, currentSection }: HeaderProps) {
             </div>
           </div>
         )}
-
       </nav>
     </header>
   );
