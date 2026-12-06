@@ -42,6 +42,10 @@ const images = [
     src: '/360%20VIEW.webp',
     alt: '360 degree view of Hotel Green Garden Ludhiana',
   },
+  {
+    src: '/CONFERENCE%20ROOM.jpg.PNG',
+    alt: 'Conference room at Hotel Green Garden Ludhiana',
+  },
 ];
 
 const getLocalDate = (date: Date) => {
@@ -274,16 +278,13 @@ export default function Hero({ onSearch }: HeroProps) {
           className="absolute inset-0 w-full h-full object-cover object-center animate-[fadeIn_1s_ease-in-out]"
         />
 
-        {/* CINEMATIC OVERLAY */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-[#10251d]/90 pointer-events-none" />
-
         <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-black/25 pointer-events-none" />
 
         {/* HERO CONTENT */}
         <div className="relative z-10 flex flex-col items-center text-center px-5 pt-28 sm:pt-32 lg:pt-36">
           <div className="inline-flex items-center gap-2 border border-amber-300/50 bg-black/30 backdrop-blur-md rounded-full px-5 py-2 mb-5 shadow-lg">
             <Sparkles size={14} className="text-amber-300" />
-
             <span className="text-amber-100 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em]">
               Welcome to Hotel Green Garden
             </span>
@@ -342,7 +343,6 @@ export default function Hero({ onSearch }: HeroProps) {
                 <p className="text-emerald-900 text-xs font-bold uppercase tracking-[0.2em]">
                   Plan Your Stay
                 </p>
-
                 <h2 className="text-2xl font-serif text-stone-900 mt-1">
                   Book Your Experience
                 </h2>
@@ -358,7 +358,6 @@ export default function Hero({ onSearch }: HeroProps) {
                 <label className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-3">
                   Check-in
                 </label>
-
                 {renderDatePicker(
                   filters.checkIn,
                   today,
@@ -371,7 +370,6 @@ export default function Hero({ onSearch }: HeroProps) {
                 <label className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-3">
                   Check-out
                 </label>
-
                 {renderDatePicker(
                   filters.checkOut,
                   getFollowingDate(filters.checkIn),
@@ -398,11 +396,9 @@ export default function Hero({ onSearch }: HeroProps) {
 
                   <div className="flex items-center gap-2">
                     <Users size={18} className="text-emerald-800" />
-
                     <span className="text-2xl font-serif font-semibold text-emerald-950">
                       {filters.guests}
                     </span>
-
                     <span className="text-xs text-stone-500">
                       {filters.guests === 1 ? 'Guest' : 'Guests'}
                     </span>
@@ -450,7 +446,6 @@ export default function Hero({ onSearch }: HeroProps) {
               <label className="block text-[10px] font-bold text-stone-600 uppercase tracking-widest mb-2">
                 Check-in
               </label>
-
               {renderDatePicker(
                 filters.checkIn,
                 today,
@@ -464,7 +459,6 @@ export default function Hero({ onSearch }: HeroProps) {
               <label className="block text-[10px] font-bold text-stone-600 uppercase tracking-widest mb-2">
                 Check-out
               </label>
-
               {renderDatePicker(
                 filters.checkOut,
                 getFollowingDate(filters.checkIn),
@@ -492,7 +486,6 @@ export default function Hero({ onSearch }: HeroProps) {
 
                 <div className="flex items-center gap-2">
                   <Users size={16} className="text-emerald-800" />
-
                   <span className="text-xl font-serif font-semibold text-emerald-950">
                     {filters.guests}
                   </span>
@@ -555,6 +548,30 @@ export default function Hero({ onSearch }: HeroProps) {
             event requirements and booking availability.
           </p>
 
+          {/* CONFERENCE ROOM PHOTO */}
+          <div className="mt-10 overflow-hidden rounded-2xl border border-amber-200 shadow-xl">
+            <img
+              src="/CONFERENCE%20ROOM.jpg.PNG"
+              alt="Conference room at Hotel Green Garden, Ludhiana for business meetings and professional gatherings"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-[250px] sm:h-[380px] md:h-[480px] object-cover object-center"
+            />
+
+            <div className="bg-emerald-950 px-5 py-6 text-white">
+              <p className="text-amber-300 text-xs font-bold uppercase tracking-[0.2em] mb-2">
+                Business & Corporate Facilities
+              </p>
+              <h3 className="font-serif text-2xl sm:text-3xl">
+                Conference Room at Hotel Green Garden
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-white/80 max-w-3xl mx-auto">
+                A venue option for business meetings, corporate gatherings
+                and professional events in Ludhiana.
+              </p>
+            </div>
+          </div>
+
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 mt-9 text-left">
             {celebrationEvents.map((event) => (
               <div
@@ -562,7 +579,6 @@ export default function Hero({ onSearch }: HeroProps) {
                 className="flex items-center gap-3 bg-white border border-stone-200 rounded-xl p-3 sm:p-4 shadow-sm"
               >
                 <span className="text-amber-600 text-lg">✦</span>
-
                 <span className="text-emerald-950 text-xs sm:text-sm font-semibold">
                   {event}
                 </span>
