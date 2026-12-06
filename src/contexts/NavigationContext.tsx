@@ -16,7 +16,9 @@ type Page =
   | 'about'
   | 'facilities'
   | 'around'
-  | 'wedding-and-events';
+  | 'wedding-and-events'
+  | 'banquet-hall-ludhiana'
+  | 'conference-room-ludhiana';
 
 interface NavigationContextType {
   currentPage: Page;
@@ -40,6 +42,8 @@ const pagePaths: Record<Page, string> = {
   facilities: '/facilities/',
   around: '/around-us/',
   'wedding-and-events': '/wedding-and-events/',
+  'banquet-hall-ludhiana': '/banquet-hall-ludhiana/',
+  'conference-room-ludhiana': '/conference-room-ludhiana/',
 };
 
 function getPageFromPath(pathname: string): Page {
@@ -55,6 +59,8 @@ function getPageFromPath(pathname: string): Page {
     '/facilities': 'facilities',
     '/around-us': 'around',
     '/wedding-and-events': 'wedding-and-events',
+    '/banquet-hall-ludhiana': 'banquet-hall-ludhiana',
+    '/conference-room-ludhiana': 'conference-room-ludhiana',
   };
 
   return pathPages[path] || 'home';
