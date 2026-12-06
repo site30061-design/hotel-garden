@@ -46,8 +46,8 @@ const roomData: Room[] = [
     name: 'Standard Room - Room 203',
     basePrice: 1500,
     duration: '24 hours',
-   image: '/room-no-203.webp',
-galleryImages: ['/room-no-203.webp'],
+    image: '/room-no-203.webp',
+    galleryImages: ['/room-no-203.webp'],
     description: 'Standard accommodation at Hotel Green Garden, Ludhiana.',
     maxGuests: 2,
     available: true
@@ -57,8 +57,8 @@ galleryImages: ['/room-no-203.webp'],
     name: 'Standard Room - Room 204',
     basePrice: 1500,
     duration: '24 hours',
-  image: '/room-no-204.webp',
-galleryImages: ['/room-no-204.webp'],
+    image: '/room-no-204.webp',
+    galleryImages: ['/room-no-204.webp'],
     description: 'Standard accommodation at Hotel Green Garden, Ludhiana.',
     maxGuests: 2,
     available: true
@@ -134,11 +134,14 @@ galleryImages: ['/room-no-204.webp'],
     const roomNumber = 211 + index;
     const isPremium = roomNumber >= 216;
 
-    let roomImage = placeholderImage;
+    const roomImages: Record<number, string> = {
+      211: '/ROOM%20NO%20211.jpg.PNG',
+      212: '/ROOM%20NO%20212.jpg.PNG',
+      216: '/ROOM%20NO%20216%20.jpeg',
+      217: '/ROOM%20NO%20217.jpg.PNG',
+    };
 
-    if (roomNumber === 216) {
-      roomImage = '/ROOM%20NO%20216%20.jpeg';
-    }
+    const roomImage = roomImages[roomNumber] || placeholderImage;
 
     return {
       id: roomNumber,
