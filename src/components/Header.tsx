@@ -18,6 +18,8 @@ export default function Header({
     { id: 'about', label: 'About' },
     { id: 'hotels', label: 'Rooms' },
     { id: 'facilities', label: 'Facilities' },
+    { id: 'banquet', label: 'Banquet Hall' },
+    { id: 'conference', label: 'Conference Room' },
     { id: 'wedding', label: 'Wedding & Events' },
     { id: 'around', label: 'Around Us' },
     { id: 'contact', label: 'Contact' },
@@ -73,7 +75,7 @@ export default function Header({
           </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden items-center gap-3 md:flex lg:gap-5 xl:gap-7">
+          <div className="hidden items-center gap-2 md:flex lg:gap-3 xl:gap-4">
             {navItems.map((item) => (
               <button
                 key={item.id}
@@ -82,7 +84,7 @@ export default function Header({
                 aria-current={
                   currentSection === item.id ? 'page' : undefined
                 }
-                className={`whitespace-nowrap pb-1 text-sm font-medium transition-colors ${
+                className={`whitespace-nowrap pb-1 text-xs font-medium transition-colors lg:text-sm ${
                   currentSection === item.id
                     ? 'border-b-2 border-emerald-600 text-emerald-600'
                     : 'text-slate-600 hover:text-emerald-600'
@@ -99,7 +101,7 @@ export default function Header({
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="border-t border-slate-100 bg-white py-3 md:hidden">
+          <div className="max-h-[75vh] overflow-y-auto border-t border-slate-100 bg-white py-3 md:hidden">
             <div className="flex flex-col gap-1">
               {navItems.map((item) => (
                 <button
