@@ -137,6 +137,8 @@ const roomData: Room[] = [
     const roomImages: Record<number, string> = {
       211: '/ROOM%20NO%20211.jpg.PNG',
       212: '/ROOM%20NO%20212.jpg.PNG',
+      214: '/ROOM%20NO%20214.jpeg.PNG',
+      215: '/ROOM%20NO%20215.jpeg.PNG',
       216: '/ROOM%20NO%20216%20.jpeg',
       217: '/ROOM%20NO%20217.jpg.PNG',
     };
@@ -202,7 +204,8 @@ export default function RoomsPage() {
 
       {/* Premium Hero Section */}
       <header className="relative overflow-hidden bg-[#123B2D] text-white">
-        <div className="absolute inset-0 opacity-10 pointer-events-none"
+        <div
+          className="absolute inset-0 opacity-10 pointer-events-none"
           style={{
             backgroundImage: 'radial-gradient(circle at 20% 20%, #D6B36A 0, transparent 35%), radial-gradient(circle at 80% 80%, #D6B36A 0, transparent 30%)'
           }}
