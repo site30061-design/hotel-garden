@@ -262,7 +262,7 @@ export default function Hero({ onSearch }: HeroProps) {
   return (
     <section
       className="relative bg-[#10251d]"
-      aria-label="Hotel Green Garden, Ludhiana"
+      aria-label="Hotel Green Garden, Hotel in Ludhiana"
     >
       {/* HERO BANNER */}
       <div className="relative h-[560px] sm:h-[620px] lg:h-[690px] overflow-hidden bg-[#10251d]">
@@ -295,18 +295,19 @@ export default function Hero({ onSearch }: HeroProps) {
           </p>
 
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium text-white leading-[1.12] max-w-5xl drop-shadow-xl">
-            A Refined Stay
+            Hotel in Ludhiana
             <span className="block italic text-amber-200 mt-2">
-              in Ludhiana
+              Hotel Green Garden
             </span>
           </h1>
 
           <div className="w-20 h-px bg-amber-300 mt-6 mb-5" />
 
           <p className="text-white/95 text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl drop-shadow-md px-2">
-            Discover 17 comfortable rooms, garden views, restaurant dining
-            and beautiful spaces for celebrations and business gatherings
-            at Hotel Green Garden.
+            Hotel Green Garden is a hotel on Tajpur Road, Ludhiana, offering
+            17 comfortable rooms, restaurant dining, banquet hall, conference
+            facilities, garden views and spaces for family celebrations and
+            business gatherings.
           </p>
 
           <div className="flex items-center justify-center gap-2 mt-5 text-amber-100 text-xs sm:text-sm tracking-wide">
