@@ -41,7 +41,7 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
             </div>
 
             <p className="text-gray-400 mb-5">
-              Experience luxury accommodations in Ludhiana.
+              Experience comfortable accommodations in Ludhiana.
               Your comfort is our priority.
             </p>
 
@@ -150,18 +150,46 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
             </ul>
           </div>
 
-          {/* OUR SERVICES */}
+          {/* OUR SERVICES AND SEO LINKS */}
           <div>
             <h3 className="text-lg font-bold mb-4">
               Our Services
             </h3>
 
-            <ul className="space-y-2 text-gray-400">
-              <li>Free WiFi</li>
-              <li>Complimentary Breakfast</li>
-              <li>Free Parking</li>
-              <li>24/7 Front Desk</li>
-              <li>Room Service</li>
+            <ul className="space-y-3 text-gray-400">
+
+              <li>In-House Restaurant</li>
+              <li>Swimming Pool</li>
+              <li>Garden and Lawn</li>
+              <li>Live Singing and Entertainment</li>
+
+              <li className="pt-2">
+                <a
+                  href="/banquet-hall-ludhiana/"
+                  className="hover:text-emerald-400 transition-colors"
+                >
+                  Banquet Hall in Ludhiana
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="/conference-room-ludhiana/"
+                  className="hover:text-emerald-400 transition-colors"
+                >
+                  Conference Room in Ludhiana
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="/wedding-and-events/"
+                  className="hover:text-emerald-400 transition-colors"
+                >
+                  Wedding & Events in Ludhiana
+                </a>
+              </li>
+
             </ul>
           </div>
 
@@ -211,9 +239,10 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
                 />
 
                 <span>
-                  Hotel Green Garden, Tajpur Rd, Opp. HDFC Bank,
-                  Guru Ram Das Nagar, Bhamian Khurd,
-                  Ludhiana, Punjab 141008
+                  Hotel Green Garden, Opp. HDFC Bank,
+                  Tajpur Road, Guru Ram Das Nagar,
+                  Bhamian Khurd, Ludhiana,
+                  Punjab 141015, India
                 </span>
               </li>
 
