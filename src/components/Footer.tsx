@@ -13,7 +13,7 @@ interface FooterProps {
   onNavigate?: (section: string) => void;
 }
 
-export default function Footer({ onNavigate }: FooterProps = {}) {
+export default function Footer(_props: FooterProps = {}) {
   return (
     <footer className="bg-slate-900 text-white mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -94,7 +94,7 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
             </div>
           </div>
 
-          {/* QUICK LINKS */}
+          {/* QUICK LINKS - SEO FRIENDLY */}
           <div>
             <h3 className="text-lg font-bold mb-4">
               Quick Links
@@ -103,48 +103,48 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
             <ul className="space-y-2 text-gray-400">
 
               <li>
-                <button
-                  onClick={() => onNavigate?.('about')}
-                  className="hover:text-emerald-400 transition-colors text-left"
+                <a
+                  href="/about/"
+                  className="hover:text-emerald-400 transition-colors"
                 >
                   About Us
-                </button>
+                </a>
               </li>
 
               <li>
-                <button
-                  onClick={() => onNavigate?.('hotels')}
-                  className="hover:text-emerald-400 transition-colors text-left"
+                <a
+                  href="/rooms/"
+                  className="hover:text-emerald-400 transition-colors"
                 >
                   Our Rooms
-                </button>
+                </a>
               </li>
 
               <li>
-                <button
-                  onClick={() => onNavigate?.('facilities')}
-                  className="hover:text-emerald-400 transition-colors text-left"
+                <a
+                  href="/facilities/"
+                  className="hover:text-emerald-400 transition-colors"
                 >
                   Facilities
-                </button>
+                </a>
               </li>
 
               <li>
-                <button
-                  onClick={() => onNavigate?.('around')}
-                  className="hover:text-emerald-400 transition-colors text-left"
+                <a
+                  href="/around-us/"
+                  className="hover:text-emerald-400 transition-colors"
                 >
                   Around Us
-                </button>
+                </a>
               </li>
 
               <li>
-                <button
-                  onClick={() => onNavigate?.('contact')}
-                  className="hover:text-emerald-400 transition-colors text-left"
+                <a
+                  href="/contact/"
+                  className="hover:text-emerald-400 transition-colors"
                 >
                   Contact
-                </button>
+                </a>
               </li>
 
             </ul>
@@ -201,12 +201,8 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
 
             <ul className="space-y-4 text-gray-400">
 
-              {/* PHONE */}
               <li className="flex items-start gap-2">
-                <Phone
-                  size={18}
-                  className="mt-1 flex-shrink-0"
-                />
+                <Phone size={18} className="mt-1 flex-shrink-0" />
 
                 <a
                   href="tel:+917814391779"
@@ -216,12 +212,8 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
                 </a>
               </li>
 
-              {/* EMAIL */}
               <li className="flex items-start gap-2">
-                <Mail
-                  size={18}
-                  className="mt-1 flex-shrink-0"
-                />
+                <Mail size={18} className="mt-1 flex-shrink-0" />
 
                 <a
                   href="mailto:hotelgreengarden0112@gmail.com"
@@ -231,12 +223,8 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
                 </a>
               </li>
 
-              {/* ADDRESS */}
               <li className="flex items-start gap-2">
-                <MapPin
-                  size={18}
-                  className="mt-1 flex-shrink-0"
-                />
+                <MapPin size={18} className="mt-1 flex-shrink-0" />
 
                 <span>
                   Hotel Green Garden, Opp. HDFC Bank,
