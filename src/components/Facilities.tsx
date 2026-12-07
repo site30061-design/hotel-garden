@@ -33,6 +33,8 @@ const facilities = [
       'Host weddings, birthdays, family functions and special occasions in the banquet hall at Hotel Green Garden, Ludhiana.',
     image: '/banquet-hall-1.jpg.webp',
     imageAlt: 'Banquet hall for weddings and celebrations at Hotel Green Garden Ludhiana',
+    link: '/banquet-hall-ludhiana/',
+    linkText: 'Explore Banquet Hall in Ludhiana',
   },
   {
     icon: <Briefcase className="h-7 w-7" />,
@@ -43,6 +45,8 @@ const facilities = [
       'Choose our conference room for business meetings, conferences and professional gatherings in Ludhiana.',
     image: '/CONFERENCE%20ROOM.jpg.PNG',
     imageAlt: 'Conference room and business meeting facility at Hotel Green Garden Ludhiana',
+    link: '/conference-room-ludhiana/',
+    linkText: 'Explore Conference Room in Ludhiana',
   },
   {
     icon: <Waves className="h-7 w-7" />,
@@ -83,6 +87,8 @@ const facilities = [
       'Plan family gatherings, birthdays, weddings and other special occasions at Hotel Green Garden.',
     image: '/LAWN.webp',
     imageAlt: 'Outdoor celebration space at Hotel Green Garden Ludhiana',
+    link: '/wedding-and-events/',
+    linkText: 'Explore Wedding & Events in Ludhiana',
   },
 ];
 
@@ -261,6 +267,16 @@ export default function Facilities() {
                     <p className="mt-4 rounded-xl border border-[#E5D6B5] bg-[#F5F1E8] px-4 py-3 text-xs font-semibold text-[#805F29]">
                       Pool access is available at an additional charge.
                     </p>
+                  )}
+
+                  {facility.link && (
+                    <a
+                      href={facility.link}
+                      className="mt-5 inline-flex items-center gap-2 border-t border-[#E8E0D0] pt-4 text-sm font-bold text-[#987536] transition-colors hover:text-[#173B2D]"
+                    >
+                      {facility.linkText}
+                      <ArrowRight size={17} />
+                    </a>
                   )}
                 </div>
               </article>
