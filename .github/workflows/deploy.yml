@@ -44,12 +44,18 @@ jobs:
           mkdir -p dist/facilities
           mkdir -p dist/around-us
           mkdir -p dist/contact
+          mkdir -p dist/banquet-hall-ludhiana
+          mkdir -p dist/conference-room-ludhiana
+          mkdir -p dist/wedding-and-events
 
           cp dist/index.html dist/rooms/index.html
           cp dist/index.html dist/about/index.html
           cp dist/index.html dist/facilities/index.html
           cp dist/index.html dist/around-us/index.html
           cp dist/index.html dist/contact/index.html
+          cp dist/index.html dist/banquet-hall-ludhiana/index.html
+          cp dist/index.html dist/conference-room-ludhiana/index.html
+          cp dist/index.html dist/wedding-and-events/index.html
 
           cp dist/index.html dist/404.html
 
