@@ -196,7 +196,7 @@ function App() {
       '/': {
         title: 'Hotel in Ludhiana | Hotel Green Garden, Tajpur Road',
         description:
-          'Stay at Hotel Green Garden, Tajpur Road, Ludhiana. Explore 17 rooms, garden views, restaurant, banquet hall and conference facilities.',
+          'Looking for a hotel in Ludhiana? Hotel Green Garden on Tajpur Road offers 17 rooms, an in-house restaurant, banquet hall, conference facilities and garden views.',
         canonical: '/'
       },
       '/rooms': {
