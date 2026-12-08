@@ -1,4 +1,6 @@
 
+import type { ReactNode } from 'react';
+
 import {
   ShoppingBag,
   Bus,
@@ -12,35 +14,36 @@ import {
   ArrowUpRight,
   TrainFront,
   TreePine,
+  Hotel,
+  ArrowRight,
 } from 'lucide-react';
 
 interface LocationItem {
-  icon: React.ReactNode;
+  icon: ReactNode;
   text: string;
-  detail?: string;
 }
 
 interface LocationSection {
   title: string;
   subtitle: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   items: LocationItem[];
 }
 
 export default function AroundUs() {
   const locations: LocationSection[] = [
     {
-      title: 'Shopping & Dining',
-      subtitle: 'Explore local shopping and food options',
+      title: 'Shopping and Dining in Ludhiana',
+      subtitle: 'Explore shopping and food options around the city',
       icon: <ShoppingBag className="w-6 h-6" />,
       items: [
         {
           icon: <ShoppingBag className="w-5 h-5" />,
-          text: 'Shopping areas and malls',
+          text: 'Shopping areas and malls across Ludhiana',
         },
         {
           icon: <Utensils className="w-5 h-5" />,
-          text: 'Local restaurants and cafes',
+          text: 'Local restaurants, cafes and dining options',
         },
         {
           icon: <Building2 className="w-5 h-5" />,
@@ -49,8 +52,8 @@ export default function AroundUs() {
       ],
     },
     {
-      title: 'Transportation',
-      subtitle: 'Stay connected to important travel points',
+      title: 'Transportation and Connectivity',
+      subtitle: 'Important travel and transport points in Ludhiana',
       icon: <Bus className="w-6 h-6" />,
       items: [
         {
@@ -63,13 +66,13 @@ export default function AroundUs() {
         },
         {
           icon: <MapPin className="w-5 h-5" />,
-          text: 'Road connectivity via Tajpur Road',
+          text: 'Road connectivity through Tajpur Road',
         },
       ],
     },
     {
-      title: 'Places to Explore',
-      subtitle: 'Discover popular places around Ludhiana',
+      title: 'Places to Visit in Ludhiana',
+      subtitle: 'Explore local attractions and recreational places',
       icon: <Landmark className="w-6 h-6" />,
       items: [
         {
@@ -91,8 +94,8 @@ export default function AroundUs() {
       ],
     },
     {
-      title: 'Business & Essential Services',
-      subtitle: 'Convenient for work and everyday needs',
+      title: 'Business and Essential Services',
+      subtitle: 'Useful destinations for work and everyday needs',
       icon: <Building2 className="w-6 h-6" />,
       items: [
         {
@@ -112,11 +115,12 @@ export default function AroundUs() {
   ];
 
   const mapUrl =
-    'https://www.google.com/maps/search/?api=1&query=Hotel+Green+Garden%2C+Tajpur+Road%2C+Ludhiana%2C+Punjab';
+    'https://www.google.com/maps/search/?api=1&query=Hotel+Green+Garden%2C+Opposite+HDFC+Bank%2C+Tajpur+Road%2C+Ludhiana%2C+Punjab%2C+India';
 
   return (
     <main className="bg-[#f7f5ef] text-[#183b2d]">
-      {/* Hero Section */}
+
+      {/* SEO Hero Section */}
       <section className="relative overflow-hidden bg-[#102d23] py-20 sm:py-24 lg:py-28">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute -top-24 -right-20 h-80 w-80 rounded-full border border-[#d5b779]" />
@@ -130,16 +134,17 @@ export default function AroundUs() {
           </span>
 
           <h1 className="mx-auto max-w-4xl font-serif text-4xl font-medium leading-tight text-[#fffdf7] sm:text-5xl lg:text-6xl">
-            Explore the City
+            Places to Visit in Ludhiana
             <span className="mt-2 block text-[#d8bd83]">
               Around Hotel Green Garden
             </span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/70 sm:text-lg">
+          <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-white/70 sm:text-lg">
             Discover shopping areas, transport connections, local attractions
             and business destinations while staying at Hotel Green Garden
-            on Tajpur Road, Ludhiana.
+            on Tajpur Road, Ludhiana, Punjab. Use our location information
+            to plan your visit around the city.
           </p>
 
           <a
@@ -163,19 +168,41 @@ export default function AroundUs() {
           </span>
 
           <h2 className="mt-4 font-serif text-3xl font-medium text-[#183b2d] sm:text-4xl">
-            Get to Know Ludhiana
+            Explore Ludhiana During Your Stay
           </h2>
 
           <p className="mt-5 text-base leading-8 text-[#68766d]">
-            Whether you are visiting for business, leisure or a family trip,
-            Hotel Green Garden gives you a comfortable base from which to
-            explore different parts of Ludhiana.
+            Whether you are visiting Ludhiana for business, leisure or a
+            family trip, Hotel Green Garden on Tajpur Road offers a place
+            to stay while you explore different parts of the city.
+          </p>
+
+          <p className="mt-4 text-base leading-8 text-[#68766d]">
+            From shopping and dining to local attractions, transport points
+            and business areas, discover useful information to help plan
+            your time in Ludhiana.
           </p>
         </div>
       </section>
 
-      {/* Location Cards */}
+      {/* Location Categories */}
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+        <div className="mb-10 text-center">
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#a4874f]">
+            Explore the City
+          </span>
+
+          <h2 className="mt-4 font-serif text-3xl font-medium text-[#183b2d] sm:text-4xl">
+            Shopping, Transport and Attractions in Ludhiana
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-[#68766d]">
+            Explore different categories of places and services across
+            Ludhiana. Check maps for current routes, distances and travel
+            times before starting your journey.
+          </p>
+        </div>
+
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           {locations.map((section, index) => (
             <article
@@ -232,20 +259,21 @@ export default function AroundUs() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#d8bd83]">
-              Find Us
+              Find Hotel Green Garden
             </span>
 
             <h2 className="mt-4 font-serif text-3xl font-medium leading-tight text-white sm:text-4xl">
-              Your Stay in Ludhiana
+              Hotel on Tajpur Road, Ludhiana
               <span className="block text-[#d8bd83]">
-                Starts Here
+                Plan Your Stay
               </span>
             </h2>
 
             <p className="mt-5 max-w-xl text-base leading-8 text-white/70">
-              Visit Hotel Green Garden on Tajpur Road, Ludhiana.
-              Explore the city and enjoy a comfortable stay with access
-              to our hotel rooms, restaurant and other facilities.
+              Visit Hotel Green Garden, opposite HDFC Bank on Tajpur Road,
+              Ludhiana. Explore our hotel rooms, in-house restaurant,
+              banquet hall, conference room and other facilities during
+              your visit.
             </p>
 
             <div className="mt-8 flex items-start gap-4 rounded-2xl border border-white/15 bg-white/5 p-5">
@@ -259,7 +287,7 @@ export default function AroundUs() {
                 <p className="mt-2 text-sm leading-7 text-white sm:text-base">
                   Hotel Green Garden, Opposite HDFC Bank,
                   Tajpur Road, Guru Ram Das Nagar,
-                  Bhamian Khurd, Ludhiana, Punjab, India.
+                  Bhamian Khurd, Ludhiana, Punjab, India – 141015.
                 </p>
               </div>
             </div>
@@ -271,7 +299,7 @@ export default function AroundUs() {
               className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#d8bd83] px-7 py-4 text-sm font-bold text-[#183b2d] transition-all duration-300 hover:-translate-y-1 hover:bg-[#ead6aa]"
             >
               <Navigation className="h-5 w-5" />
-              Get Directions
+              Get Directions on Google Maps
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
@@ -282,7 +310,7 @@ export default function AroundUs() {
 
             <div className="relative">
               <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#d8bd83] text-[#183b2d]">
-                <MapPin className="h-8 w-8" />
+                <Hotel className="h-8 w-8" />
               </div>
 
               <h3 className="font-serif text-3xl text-white">
@@ -290,8 +318,8 @@ export default function AroundUs() {
               </h3>
 
               <p className="mt-3 text-sm leading-7 text-white/65">
-                A comfortable place to stay for families, couples and
-                business travellers visiting Ludhiana.
+                A hotel in Ludhiana for families, couples and business
+                travellers visiting the city.
               </p>
 
               <div className="my-8 h-px bg-white/15" />
@@ -307,25 +335,103 @@ export default function AroundUs() {
                 <div className="flex items-center gap-4">
                   <Utensils className="h-5 w-5 text-[#d8bd83]" />
                   <span className="text-sm text-white/85">
-                    In-house Restaurant
+                    In-House Restaurant
                   </span>
                 </div>
 
                 <div className="flex items-center gap-4">
                   <Music className="h-5 w-5 text-[#d8bd83]" />
                   <span className="text-sm text-white/85">
-                    Banquet & Event Facilities
+                    Banquet and Event Facilities
                   </span>
                 </div>
               </div>
+
+              <a
+                href="/rooms/"
+                className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#e4ca91] transition hover:text-white"
+              >
+                Explore Our Hotel Rooms
+                <ArrowRight className="h-4 w-4" />
+              </a>
             </div>
           </div>
         </div>
 
         <p className="mx-auto mt-12 max-w-3xl text-center text-xs leading-6 text-white/45">
           Travel distances and journey times depend on your route and
-          traffic conditions. Please check Google Maps for current directions.
+          traffic conditions. Please check Google Maps for current
+          directions and travel information.
         </p>
+      </section>
+
+      {/* Internal Links */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-[#e8e2d4] bg-white p-7 shadow-sm sm:p-10">
+          <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#a4874f]">
+            Discover More
+          </span>
+
+          <h2 className="mt-3 font-serif text-3xl font-semibold text-[#183b2d]">
+            Explore Hotel Green Garden
+          </h2>
+
+          <p className="mt-4 max-w-3xl text-base leading-8 text-[#68766d]">
+            Find more information about our accommodation, hotel facilities,
+            event spaces and contact details before planning your visit
+            to Ludhiana.
+          </p>
+
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <a
+              href="/rooms/"
+              className="flex items-center justify-between rounded-xl border border-[#e8e2d4] bg-[#f7f5ef] p-4 font-semibold text-[#183b2d] transition hover:border-[#c9ad72] hover:bg-[#f0eadc]"
+            >
+              Hotel Rooms
+              <ArrowRight className="h-5 w-5" />
+            </a>
+
+            <a
+              href="/facilities/"
+              className="flex items-center justify-between rounded-xl border border-[#e8e2d4] bg-[#f7f5ef] p-4 font-semibold text-[#183b2d] transition hover:border-[#c9ad72] hover:bg-[#f0eadc]"
+            >
+              Hotel Facilities
+              <ArrowRight className="h-5 w-5" />
+            </a>
+
+            <a
+              href="/banquet-hall-ludhiana/"
+              className="flex items-center justify-between rounded-xl border border-[#e8e2d4] bg-[#f7f5ef] p-4 font-semibold text-[#183b2d] transition hover:border-[#c9ad72] hover:bg-[#f0eadc]"
+            >
+              Banquet Hall
+              <ArrowRight className="h-5 w-5" />
+            </a>
+
+            <a
+              href="/conference-room-ludhiana/"
+              className="flex items-center justify-between rounded-xl border border-[#e8e2d4] bg-[#f7f5ef] p-4 font-semibold text-[#183b2d] transition hover:border-[#c9ad72] hover:bg-[#f0eadc]"
+            >
+              Conference Room
+              <ArrowRight className="h-5 w-5" />
+            </a>
+
+            <a
+              href="/wedding-and-events/"
+              className="flex items-center justify-between rounded-xl border border-[#e8e2d4] bg-[#f7f5ef] p-4 font-semibold text-[#183b2d] transition hover:border-[#c9ad72] hover:bg-[#f0eadc]"
+            >
+              Weddings and Events
+              <ArrowRight className="h-5 w-5" />
+            </a>
+
+            <a
+              href="/contact/"
+              className="flex items-center justify-between rounded-xl border border-[#e8e2d4] bg-[#f7f5ef] p-4 font-semibold text-[#183b2d] transition hover:border-[#c9ad72] hover:bg-[#f0eadc]"
+            >
+              Contact Hotel
+              <ArrowRight className="h-5 w-5" />
+            </a>
+          </div>
+        </div>
       </section>
     </main>
   );
