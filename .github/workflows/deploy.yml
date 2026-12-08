@@ -37,27 +37,230 @@ jobs:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
 
-      - name: Create SEO pages for GitHub Pages
+      - name: Generate SEO HTML pages
         run: |
-          mkdir -p dist/rooms
-          mkdir -p dist/about
-          mkdir -p dist/facilities
-          mkdir -p dist/around-us
-          mkdir -p dist/contact
-          mkdir -p dist/banquet-hall-ludhiana
-          mkdir -p dist/conference-room-ludhiana
-          mkdir -p dist/wedding-and-events
+          node --input-type=module <<'NODE'
+          import {
+            readFileSync,
+            writeFileSync,
+            mkdirSync
+          } from 'node:fs';
 
-          cp dist/index.html dist/rooms/index.html
-          cp dist/index.html dist/about/index.html
-          cp dist/index.html dist/facilities/index.html
-          cp dist/index.html dist/around-us/index.html
-          cp dist/index.html dist/contact/index.html
-          cp dist/index.html dist/banquet-hall-ludhiana/index.html
-          cp dist/index.html dist/conference-room-ludhiana/index.html
-          cp dist/index.html dist/wedding-and-events/index.html
+          import path from 'node:path';
 
-          cp dist/index.html dist/404.html
+          const baseUrl = 'https://hotelgreengarden.in';
+          const socialImage = `${baseUrl}/PROPERTY%20PHOTO.webp`;
+
+          const baseHtml = readFileSync('dist/index.html', 'utf8');
+
+          const pages = [
+            {
+              path: 'rooms',
+              title: 'Hotel Rooms in Ludhiana | Hotel Green Garden',
+              description: 'Explore Standard, Deluxe and Luxury rooms at Hotel Green Garden, Tajpur Road, Ludhiana. Check room options and booking details.'
+            },
+            {
+              path: 'about',
+              title: 'About Hotel Green Garden | Ludhiana',
+              description: 'Learn about Hotel Green Garden on Tajpur Road, Ludhiana, and its rooms, hospitality, restaurant and event facilities.'
+            },
+            {
+              path: 'facilities',
+              title: 'Hotel Facilities in Ludhiana | Hotel Green Garden',
+              description: 'Explore the facilities at Hotel Green Garden, Ludhiana, including its restaurant, banquet hall, conference facilities and pool area.'
+            },
+            {
+              path: 'around-us',
+              title: 'Places Around Hotel Green Garden | Ludhiana',
+              description: 'Explore the location of Hotel Green Garden on Tajpur Road, Ludhiana, and nearby areas and places of interest.'
+            },
+            {
+              path: 'contact',
+              title: 'Contact Hotel Green Garden | Ludhiana',
+              description: 'Contact Hotel Green Garden, Opp. HDFC Bank, Tajpur Road, Ludhiana, Punjab 141015. Call 78143-91779 for enquiries.'
+            },
+            {
+              path: 'banquet-hall-ludhiana',
+              title: 'Banquet Hall in Ludhiana | Hotel Green Garden',
+              description: 'Enquire about the banquet hall at Hotel Green Garden, Tajpur Road, Ludhiana for weddings, birthdays, family functions and special celebrations. Call 78143-91779.'
+            },
+            {
+              path: 'conference-room-ludhiana',
+              title: 'Conference Room in Ludhiana | Hotel Green Garden',
+              description: 'Explore the conference room at Hotel Green Garden, Tajpur Road, Ludhiana for business meetings, conferences and corporate gatherings. Call 78143-91779.'
+            },
+            {
+              path: 'wedding-and-events',
+              title: 'Wedding & Events Venue in Ludhiana | Hotel Green Garden',
+              description: 'Enquire about wedding venues, marriage functions, Haldi, Mehndi, reception, ring ceremonies, birthdays and family events at Hotel Green Garden, Tajpur Road, Ludhiana.'
+            }
+          ];
+
+          function escapeAttribute(value) {
+            return String(value)
+              .replace(/&/g, '&amp;')
+              .replace(/"/g, '&quot;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;');
+          }
+
+          function escapeRegExp(value) {
+            return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          }
+
+          function setAttribute(tag, attribute, value) {
+            const escaped = escapeAttribute(value);
+
+            const pattern = new RegExp(
+              `\\b${attribute}\\s*=\\s*(["']).*?\\1`,
+              'i'
+            );
+
+            if (pattern.test(tag)) {
+              return tag.replace(
+                pattern,
+                `${attribute}="${escaped}"`
+              );
+            }
+
+            return tag.replace(
+              /\/?>$/,
+              ` ${attribute}="${escaped}">`
+            );
+          }
+
+          function updateMeta(html, keyAttribute, key, content) {
+            const tags = [...html.matchAll(/<meta\b[^>]*>/gi)];
+
+            const keyPattern = new RegExp(
+              `\\b${keyAttribute}\\s*=\\s*(["'])${escapeRegExp(key)}\\1`,
+              'i'
+            );
+
+            const existing = tags.find(([tag]) => keyPattern.test(tag));
+
+            if (existing) {
+              return html.replace(
+                existing[0],
+                setAttribute(existing[0], 'content', content)
+              );
+            }
+
+            const newTag =
+              `<meta ${keyAttribute}="${escapeAttribute(key)}" content="${escapeAttribute(content)}" />`;
+
+            return html.replace(
+              /<\/head>/i,
+              `  ${newTag}\n</head>`
+            );
+          }
+
+          function updateCanonical(html, canonicalUrl) {
+            const tags = [...html.matchAll(/<link\b[^>]*>/gi)];
+
+            const existing = tags.find(([tag]) =>
+              /\brel\s*=\s*(["'])canonical\1/i.test(tag)
+            );
+
+            const newTag =
+              `<link rel="canonical" href="${escapeAttribute(canonicalUrl)}" />`;
+
+            if (existing) {
+              return html.replace(existing[0], newTag);
+            }
+
+            return html.replace(
+              /<\/head>/i,
+              `  ${newTag}\n</head>`
+            );
+          }
+
+          function applySEO(html, page) {
+            const canonicalUrl = page.canonical
+              ? `${baseUrl}${page.canonical}`
+              : '';
+
+            html = html.replace(
+              /<title>[\s\S]*?<\/title>/i,
+              `<title>${page.title.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</title>`
+            );
+
+            html = updateMeta(
+              html,
+              'name',
+              'description',
+              page.description
+            );
+
+            html = updateMeta(
+              html,
+              'name',
+              'robots',
+              page.noIndex ? 'noindex, follow' : 'index, follow'
+            );
+
+            if (canonicalUrl) {
+              html = updateCanonical(html, canonicalUrl);
+            } else {
+              html = html.replace(
+                /<link\b(?=[^>]*\brel\s*=\s*(["'])canonical\1)[^>]*>\s*/i,
+                ''
+              );
+            }
+
+            const metadata = [
+              ['property', 'og:type', 'website'],
+              ['property', 'og:locale', 'en_IN'],
+              ['property', 'og:site_name', 'Hotel Green Garden'],
+              ['property', 'og:title', page.title],
+              ['property', 'og:description', page.description],
+              ['property', 'og:url', canonicalUrl || baseUrl],
+              ['property', 'og:image', socialImage],
+              ['property', 'og:image:alt', 'Hotel Green Garden, Ludhiana'],
+              ['name', 'twitter:card', 'summary_large_image'],
+              ['name', 'twitter:title', page.title],
+              ['name', 'twitter:description', page.description],
+              ['name', 'twitter:image', socialImage],
+              ['name', 'twitter:image:alt', 'Hotel Green Garden, Ludhiana']
+            ];
+
+            for (const [keyAttribute, key, value] of metadata) {
+              html = updateMeta(html, keyAttribute, key, value);
+            }
+
+            return html;
+          }
+
+          for (const page of pages) {
+            const pageHtml = applySEO(baseHtml, {
+              ...page,
+              canonical: `/${page.path}/`
+            });
+
+            const outputDirectory = path.join('dist', page.path);
+
+            mkdirSync(outputDirectory, { recursive: true });
+
+            writeFileSync(
+              path.join(outputDirectory, 'index.html'),
+              pageHtml,
+              'utf8'
+            );
+
+            console.log(`SEO HTML generated: /${page.path}/`);
+          }
+
+          const notFoundHtml = applySEO(baseHtml, {
+            title: 'Page Not Found | Hotel Green Garden',
+            description: 'The requested page could not be found on Hotel Green Garden website.',
+            canonical: null,
+            noIndex: true
+          });
+
+          writeFileSync('dist/404.html', notFoundHtml, 'utf8');
+
+          console.log('SEO pages and 404 page generated successfully.');
+          NODE
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
