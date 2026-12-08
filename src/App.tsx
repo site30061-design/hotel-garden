@@ -58,10 +58,14 @@ function updateSEO(
   canonicalPath: string,
   noIndex = false
 ) {
-  document.title = title;
-
   const baseUrl = 'https://hotelgreengarden.in';
+
   const canonicalUrl = `${baseUrl}${canonicalPath}`;
+
+  const socialImage =
+    `${baseUrl}/PROPERTY%20PHOTO.webp`;
+
+  document.title = title;
 
   const setMeta = (
     selector: string,
@@ -81,7 +85,29 @@ function updateSEO(
     }
   };
 
-  setMeta('meta[name="description"]', 'content', description, 'meta');
+  const setLink = (
+    selector: string,
+    attribute: string,
+    value: string
+  ) => {
+    let element = document.querySelector(selector);
+
+    if (!element) {
+      element = document.createElement('link');
+      element.setAttribute('rel', 'canonical');
+      document.head.appendChild(element);
+    }
+
+    element.setAttribute(attribute, value);
+  };
+
+  // Basic SEO
+  setMeta(
+    'meta[name="description"]',
+    'content',
+    description,
+    'meta'
+  );
 
   setMeta(
     'meta[name="robots"]',
@@ -90,14 +116,104 @@ function updateSEO(
     'meta'
   );
 
-  setMeta('link[rel="canonical"]', 'href', canonicalUrl, 'link');
+  setLink(
+    'link[rel="canonical"]',
+    'href',
+    canonicalUrl
+  );
 
-  setMeta('meta[property="og:title"]', 'content', title, 'meta');
-  setMeta('meta[property="og:description"]', 'content', description, 'meta');
-  setMeta('meta[property="og:url"]', 'content', canonicalUrl, 'meta');
+  // Open Graph metadata
+  setMeta(
+    'meta[property="og:type"]',
+    'content',
+    'website',
+    'meta'
+  );
 
-  setMeta('meta[name="twitter:title"]', 'content', title, 'meta');
-  setMeta('meta[name="twitter:description"]', 'content', description, 'meta');
+  setMeta(
+    'meta[property="og:site_name"]',
+    'content',
+    'Hotel Green Garden',
+    'meta'
+  );
+
+  setMeta(
+    'meta[property="og:locale"]',
+    'content',
+    'en_IN',
+    'meta'
+  );
+
+  setMeta(
+    'meta[property="og:title"]',
+    'content',
+    title,
+    'meta'
+  );
+
+  setMeta(
+    'meta[property="og:description"]',
+    'content',
+    description,
+    'meta'
+  );
+
+  setMeta(
+    'meta[property="og:url"]',
+    'content',
+    canonicalUrl,
+    'meta'
+  );
+
+  setMeta(
+    'meta[property="og:image"]',
+    'content',
+    socialImage,
+    'meta'
+  );
+
+  setMeta(
+    'meta[property="og:image:alt"]',
+    'content',
+    'Hotel Green Garden, Ludhiana',
+    'meta'
+  );
+
+  // Twitter metadata
+  setMeta(
+    'meta[name="twitter:card"]',
+    'content',
+    'summary_large_image',
+    'meta'
+  );
+
+  setMeta(
+    'meta[name="twitter:title"]',
+    'content',
+    title,
+    'meta'
+  );
+
+  setMeta(
+    'meta[name="twitter:description"]',
+    'content',
+    description,
+    'meta'
+  );
+
+  setMeta(
+    'meta[name="twitter:image"]',
+    'content',
+    socialImage,
+    'meta'
+  );
+
+  setMeta(
+    'meta[name="twitter:image:alt"]',
+    'content',
+    'Hotel Green Garden, Ludhiana',
+    'meta'
+  );
 }
 
 function App() {
@@ -183,7 +299,8 @@ function App() {
   }, [currentPage]);
 
   useEffect(() => {
-    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    const path =
+      window.location.pathname.replace(/\/+$/, '') || '/';
 
     const seoPages: Record<
       string,
@@ -199,48 +316,56 @@ function App() {
           'Looking for a hotel in Ludhiana? Hotel Green Garden on Tajpur Road offers 17 rooms, an in-house restaurant, banquet hall, conference facilities and garden views.',
         canonical: '/'
       },
+
       '/rooms': {
         title: 'Hotel Rooms in Ludhiana | Hotel Green Garden',
         description:
           'Explore Standard, Deluxe and Luxury rooms at Hotel Green Garden, Tajpur Road, Ludhiana. Check room options and booking details.',
         canonical: '/rooms/'
       },
+
       '/about': {
         title: 'About Hotel Green Garden | Ludhiana',
         description:
           'Learn about Hotel Green Garden on Tajpur Road, Ludhiana, and its rooms, hospitality, restaurant and event facilities.',
         canonical: '/about/'
       },
+
       '/facilities': {
         title: 'Hotel Facilities in Ludhiana | Hotel Green Garden',
         description:
           'Explore the facilities at Hotel Green Garden, Ludhiana, including its restaurant, banquet hall, conference facilities and pool area.',
         canonical: '/facilities/'
       },
+
       '/around-us': {
         title: 'Places Around Hotel Green Garden | Ludhiana',
         description:
           'Explore the location of Hotel Green Garden on Tajpur Road, Ludhiana, and nearby areas and places of interest.',
         canonical: '/around-us/'
       },
+
       '/contact': {
         title: 'Contact Hotel Green Garden | Ludhiana',
         description:
           'Contact Hotel Green Garden, Opp. HDFC Bank, Tajpur Road, Ludhiana, Punjab 141015. Call 78143-91779 for enquiries.',
         canonical: '/contact/'
       },
+
       '/wedding-and-events': {
         title: 'Wedding & Events Venue in Ludhiana | Hotel Green Garden',
         description:
           'Enquire about wedding venues, marriage functions, Haldi, Mehndi, reception, ring ceremonies, birthdays and family events at Hotel Green Garden, Tajpur Road, Ludhiana.',
         canonical: '/wedding-and-events/'
       },
+
       '/banquet-hall-ludhiana': {
         title: 'Banquet Hall in Ludhiana | Hotel Green Garden',
         description:
           'Enquire about the banquet hall at Hotel Green Garden, Tajpur Road, Ludhiana for weddings, birthdays, family functions and special celebrations. Call 78143-91779.',
         canonical: '/banquet-hall-ludhiana/'
       },
+
       '/conference-room-ludhiana': {
         title: 'Conference Room in Ludhiana | Hotel Green Garden',
         description:
@@ -258,10 +383,13 @@ function App() {
         pageSEO.canonical
       );
     } else {
+      const fallbackCanonical =
+        path === '/' ? '/' : `${path}/`;
+
       updateSEO(
         'Hotel Green Garden | Ludhiana',
         'Hotel Green Garden, Tajpur Road, Ludhiana.',
-        '/',
+        fallbackCanonical,
         true
       );
     }
