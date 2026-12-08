@@ -16,6 +16,12 @@ interface Room {
   available: boolean;
 }
 
+interface Amenity {
+  name: string;
+  price: number;
+  included: boolean;
+}
+
 const placeholderImage = '/room-view-2.png';
 
 const roomData: Room[] = [
@@ -149,14 +155,14 @@ const roomData: Room[] = [
       id: roomNumber,
       name: isPremium
         ? `Premium Room - Room ${roomNumber}`
-        : `Luxury Room - Room ${roomNumber}`,
+        : `Luxury Suite - Room ${roomNumber}`,
       basePrice: isPremium ? 3000 : 2500,
       duration: '24 hours',
       image: roomImage,
       galleryImages: [roomImage],
       description: isPremium
         ? 'Premium Room with comfortable accommodation at Hotel Green Garden, Ludhiana.'
-        : 'Luxury accommodation at Hotel Green Garden, Ludhiana.',
+        : 'Luxury Suite accommodation at Hotel Green Garden, Ludhiana.',
       maxGuests: isPremium ? 4 : 2,
       available: true
     };
@@ -185,12 +191,11 @@ export default function RoomsPage() {
   };
 
   const handleBookNow = (room: Room) => {
-    const finalPrice =
-      room.basePrice + (breakfast[room.id] ? 200 : 0);
-
     setSelectedRoom({
       ...room,
-      basePrice: finalPrice,
+      // Keep the original room price unchanged.
+      // Breakfast is added separately by BookingModal.
+      basePrice: room.basePrice,
       selectedAmenitiesList: breakfast[room.id]
         ? [{ name: 'Breakfast', price: 200, included: false }]
         : []
@@ -234,7 +239,7 @@ export default function RoomsPage() {
           <div className="w-24 h-1 bg-[#D8B66A] mx-auto mb-7 rounded-full" />
 
           <p className="max-w-3xl mx-auto text-[#E6E9E4] text-base md:text-lg leading-relaxed">
-            Discover 17 Standard, Deluxe, Luxury and Premium rooms
+            Discover 17 Standard, Deluxe, Luxury Suite and Premium rooms
             at Hotel Green Garden, opposite HDFC Bank, Tajpur Road,
             Ludhiana. Explore our room options and choose a comfortable
             stay for your visit.
@@ -297,7 +302,7 @@ export default function RoomsPage() {
           {[
             { name: 'Standard Rooms', rooms: 'Rooms 201–204', price: '₹1,500', note: 'Comfortable stay' },
             { name: 'Deluxe Rooms', rooms: 'Rooms 205–210', price: '₹1,700', note: 'Relax in comfort' },
-            { name: 'Luxury Rooms', rooms: 'Rooms 211–215', price: '₹2,500', note: 'A refined experience' },
+            { name: 'Luxury Suites', rooms: 'Rooms 211–215', price: '₹2,500', note: 'A refined experience' },
             { name: 'Premium Rooms', rooms: 'Rooms 216–217', price: '₹3,000', note: 'Premium accommodation' }
           ].map(category => (
             <div
@@ -323,7 +328,7 @@ export default function RoomsPage() {
         <p className="text-xs text-gray-500 text-center mt-5">
           Displayed room prices are per 24 hours. Confirm final booking
           details and availability before your stay. Breakfast is optional
-          at an additional ₹200.
+          at an additional ₹200 per room, per night.
         </p>
       </section>
 
@@ -339,7 +344,7 @@ export default function RoomsPage() {
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
               View room photos, compare prices and explore Standard,
-              Deluxe, Luxury and Premium accommodation options.
+              Deluxe, Luxury Suite and Premium accommodation options.
             </p>
             <div className="w-20 h-1 bg-[#C5A15D] mx-auto mt-6 rounded-full" />
           </div>
@@ -399,7 +404,7 @@ export default function RoomsPage() {
 
                     <div className="bg-[#F5F1E8] rounded-xl p-4 mb-4 border border-[#E9DFC9]">
                       <p className="text-xs text-gray-500 uppercase tracking-wider">
-                        Room Price
+                        {breakfast[room.id] ? 'Room + Breakfast' : 'Room Price'}
                       </p>
                       <div className="flex items-end gap-2 mt-1">
                         <span className="text-3xl font-bold text-[#173B2D]">
@@ -409,6 +414,11 @@ export default function RoomsPage() {
                           / {room.duration}
                         </span>
                       </div>
+                      {breakfast[room.id] && (
+                        <p className="text-xs text-gray-600 mt-2">
+                          Includes ₹200 breakfast charge per night
+                        </p>
+                      )}
                     </div>
 
                     <button
