@@ -6,7 +6,8 @@ import {
   Leaf,
   MapPin,
   Sparkles,
-  ArrowRight
+  ArrowRight,
+  CheckCircle2
 } from 'lucide-react';
 
 import BookingModal from './BookingModal';
@@ -31,10 +32,10 @@ const roomData: Room[] = [
     id: 201,
     name: 'Standard Room - Room 201',
     basePrice: 1500,
-    duration: '24 hours',
+    duration: 'night',
     image: '/ROOM%20NO%20201.JPG',
     galleryImages: ['/ROOM%20NO%20201.JPG'],
-    description: 'Comfortable Standard Room at Hotel Green Garden, Ludhiana.',
+    description: 'A comfortable Standard Room at Hotel Green Garden, Ludhiana, suitable for guests looking for a convenient and relaxing stay.',
     maxGuests: 2,
     available: true
   },
@@ -42,10 +43,10 @@ const roomData: Room[] = [
     id: 202,
     name: 'Standard Room - Room 202',
     basePrice: 1500,
-    duration: '24 hours',
+    duration: 'night',
     image: '/ROOM%20NO%20202.JPG',
     galleryImages: ['/ROOM%20NO%20202.JPG'],
-    description: 'Standard accommodation at Hotel Green Garden, Ludhiana.',
+    description: 'Enjoy a comfortable stay in Standard Room 202 at Hotel Green Garden on Tajpur Road, Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -53,10 +54,10 @@ const roomData: Room[] = [
     id: 203,
     name: 'Standard Room - Room 203',
     basePrice: 1500,
-    duration: '24 hours',
+    duration: 'night',
     image: '/room-no-203.webp',
     galleryImages: ['/room-no-203.webp'],
-    description: 'Standard accommodation at Hotel Green Garden, Ludhiana.',
+    description: 'Standard Room 203 offers a practical accommodation option for visitors to Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -64,10 +65,10 @@ const roomData: Room[] = [
     id: 204,
     name: 'Standard Room - Room 204',
     basePrice: 1500,
-    duration: '24 hours',
+    duration: 'night',
     image: '/room-no-204.webp',
     galleryImages: ['/room-no-204.webp'],
-    description: 'Standard accommodation at Hotel Green Garden, Ludhiana.',
+    description: 'Choose Standard Room 204 for a comfortable hotel stay at Hotel Green Garden, Tajpur Road.',
     maxGuests: 2,
     available: true
   },
@@ -75,10 +76,10 @@ const roomData: Room[] = [
     id: 205,
     name: 'Deluxe Room - Room 205',
     basePrice: 1700,
-    duration: '24 hours',
+    duration: 'night',
     image: '/Room%20No%20205.jpeg',
     galleryImages: ['/Room%20No%20205.jpeg'],
-    description: 'Deluxe accommodation at Hotel Green Garden, Ludhiana.',
+    description: 'Deluxe Room 205 provides a comfortable accommodation choice for families and travellers visiting Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -86,10 +87,10 @@ const roomData: Room[] = [
     id: 206,
     name: 'Deluxe Room - Room 206',
     basePrice: 1700,
-    duration: '24 hours',
+    duration: 'night',
     image: '/Room%20No%20206.png',
     galleryImages: ['/Room%20No%20206.png'],
-    description: 'Deluxe accommodation at Hotel Green Garden, Ludhiana.',
+    description: 'Relax in Deluxe Room 206 at Hotel Green Garden, conveniently located on Tajpur Road, Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -97,10 +98,10 @@ const roomData: Room[] = [
     id: 207,
     name: 'Deluxe Room - Room 207',
     basePrice: 1700,
-    duration: '24 hours',
+    duration: 'night',
     image: '/Room%20No%20207.jpeg',
     galleryImages: ['/Room%20No%20207.jpeg'],
-    description: 'Deluxe accommodation at Hotel Green Garden, Ludhiana.',
+    description: 'Deluxe Room 207 is one of the accommodation options available at Hotel Green Garden, Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -108,10 +109,10 @@ const roomData: Room[] = [
     id: 208,
     name: 'Deluxe Room - Room 208',
     basePrice: 1700,
-    duration: '24 hours',
+    duration: 'night',
     image: '/ROOM%20NO%20208.JPG',
     galleryImages: ['/ROOM%20NO%20208.JPG'],
-    description: 'Deluxe accommodation at Hotel Green Garden, Ludhiana.',
+    description: 'Explore Deluxe Room 208 for a comfortable stay at our hotel on Tajpur Road.',
     maxGuests: 2,
     available: true
   },
@@ -119,10 +120,10 @@ const roomData: Room[] = [
     id: 209,
     name: 'Deluxe Room - Room 209',
     basePrice: 1700,
-    duration: '24 hours',
+    duration: 'night',
     image: '/Room%20No%20209.jpeg',
     galleryImages: ['/Room%20No%20209.jpeg'],
-    description: 'Deluxe accommodation at Hotel Green Garden, Ludhiana.',
+    description: 'Deluxe Room 209 offers another comfortable room option for guests staying in Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -130,10 +131,10 @@ const roomData: Room[] = [
     id: 210,
     name: 'Deluxe Room - Room 210',
     basePrice: 1700,
-    duration: '24 hours',
+    duration: 'night',
     image: '/Room%20No%20210.jpg',
     galleryImages: ['/Room%20No%20210.jpg'],
-    description: 'Deluxe accommodation at Hotel Green Garden, Ludhiana.',
+    description: 'Book Deluxe Room 210 at Hotel Green Garden for your visit to Tajpur Road, Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -148,7 +149,7 @@ const roomData: Room[] = [
       214: '/ROOM%20NO%20214.jpeg.PNG',
       215: '/ROOM%20NO%20215.jpeg.PNG',
       216: '/ROOM%20NO%20216%20.jpeg',
-      217: '/ROOM%20NO%20217.jpg.PNG',
+      217: '/ROOM%20NO%20217.jpg.PNG'
     };
 
     const roomImage = roomImages[roomNumber] || placeholderImage;
@@ -159,16 +160,43 @@ const roomData: Room[] = [
         ? `Premium Room - Room ${roomNumber}`
         : `Luxury Suite - Room ${roomNumber}`,
       basePrice: isPremium ? 3000 : 2500,
-      duration: '24 hours',
+      duration: 'night',
       image: roomImage,
       galleryImages: [roomImage],
       description: isPremium
-        ? 'Premium Room with comfortable accommodation at Hotel Green Garden, Ludhiana.'
-        : 'Luxury Suite accommodation at Hotel Green Garden, Ludhiana.',
+        ? `Premium Room ${roomNumber} offers an upgraded accommodation option at Hotel Green Garden, Ludhiana.`
+        : `Luxury Suite ${roomNumber} offers a spacious accommodation category for guests visiting Hotel Green Garden, Ludhiana.`,
       maxGuests: isPremium ? 4 : 2,
       available: true
     };
   })
+];
+
+const roomCategories = [
+  {
+    name: 'Standard Rooms',
+    rooms: 'Rooms 201–204',
+    price: 1500,
+    note: 'Comfortable accommodation'
+  },
+  {
+    name: 'Deluxe Rooms',
+    rooms: 'Rooms 205–210',
+    price: 1700,
+    note: 'Relaxing room options'
+  },
+  {
+    name: 'Luxury Suites',
+    rooms: 'Rooms 211–215',
+    price: 2500,
+    note: 'Spacious suite category'
+  },
+  {
+    name: 'Premium Rooms',
+    rooms: 'Rooms 216–217',
+    price: 3000,
+    note: 'Premium accommodation'
+  }
 ];
 
 export default function RoomsPage() {
@@ -192,9 +220,8 @@ export default function RoomsPage() {
     }));
   };
 
-  // IMPORTANT:
-  // Keep original room price unchanged.
-  // BookingModal adds the optional breakfast charge separately.
+  // Breakfast remains a separate optional charge.
+  // Do not add breakfast to the original room base price here.
   const handleBookNow = (room: Room) => {
     setSelectedRoom({
       ...room,
@@ -216,7 +243,7 @@ export default function RoomsPage() {
   return (
     <main className="min-h-screen bg-[#F5F1E8] text-[#24372D]">
 
-      {/* Premium Hero Section */}
+      {/* SEO Hero Section */}
       <header className="relative overflow-hidden bg-[#123B2D] text-white">
         <div
           className="absolute inset-0 opacity-10 pointer-events-none"
@@ -227,6 +254,7 @@ export default function RoomsPage() {
         />
 
         <div className="relative max-w-6xl mx-auto px-5 py-20 md:py-28 text-center">
+
           <div className="flex items-center justify-center gap-2 text-[#D8B66A] mb-5">
             <Sparkles size={17} />
             <span className="text-xs md:text-sm font-semibold tracking-[0.25em] uppercase">
@@ -242,42 +270,48 @@ export default function RoomsPage() {
           <h1 className="text-3xl md:text-6xl font-serif font-bold leading-tight mb-6">
             Hotel Rooms in Ludhiana
             <span className="block text-[#D8B66A] mt-2">
-              Experience Comfort & Elegance
+              Standard, Deluxe, Luxury & Premium Rooms
             </span>
           </h1>
 
           <div className="w-24 h-1 bg-[#D8B66A] mx-auto mb-7 rounded-full" />
 
           <p className="max-w-3xl mx-auto text-[#E6E9E4] text-base md:text-lg leading-relaxed">
-            Discover 17 Standard, Deluxe, Luxury Suite and Premium rooms
-            at Hotel Green Garden, opposite HDFC Bank, Tajpur Road,
-            Ludhiana. Explore our room options and choose a comfortable
-            stay for your visit.
+            Explore 17 hotel rooms at Hotel Green Garden, opposite HDFC Bank
+            on Tajpur Road, Ludhiana, Punjab. Choose from Standard Rooms,
+            Deluxe Rooms, Luxury Suites and Premium Rooms for your visit.
+            Compare room prices, view available photographs and send your
+            booking request online.
           </p>
 
           <a
             href="#our-rooms"
             className="inline-flex items-center gap-2 mt-9 bg-[#D8B66A] hover:bg-[#E6C987] text-[#173B2D] font-bold px-7 py-3.5 rounded-full transition-all shadow-lg"
           >
-            Explore Our Rooms
+            Explore Hotel Rooms
             <ArrowRight size={18} />
           </a>
         </div>
       </header>
 
-      {/* Highlights */}
-      <section className="max-w-6xl mx-auto px-4 py-12">
+      {/* Hotel Highlights */}
+      <section
+        className="max-w-6xl mx-auto px-4 py-12"
+        aria-label="Hotel Green Garden room highlights"
+      >
         <div className="grid sm:grid-cols-3 gap-5">
 
           <div className="bg-white border border-[#E5DCCB] rounded-2xl p-7 text-center shadow-sm hover:shadow-lg transition-shadow">
             <div className="w-14 h-14 rounded-full bg-[#EAF0E9] flex items-center justify-center mx-auto mb-4">
               <Hotel className="w-7 h-7 text-[#174C37]" />
             </div>
+
             <h2 className="font-bold text-xl text-[#183D2E]">
               17 Hotel Rooms
             </h2>
+
             <p className="text-sm text-gray-600 mt-2">
-              Rooms 201 to 217
+              Room numbers 201 to 217
             </p>
           </div>
 
@@ -285,11 +319,13 @@ export default function RoomsPage() {
             <div className="w-14 h-14 rounded-full bg-[#F5EEDC] flex items-center justify-center mx-auto mb-4">
               <Leaf className="w-7 h-7 text-[#B18A43]" />
             </div>
-            <h2 className="font-bold text-xl text-[#183D2E">
-              Garden View
+
+            <h2 className="font-bold text-xl text-[#183D2E]">
+              Garden View Options
             </h2>
+
             <p className="text-sm text-gray-600 mt-2">
-              Garden view room options
+              Explore our garden view accommodation options
             </p>
           </div>
 
@@ -297,9 +333,11 @@ export default function RoomsPage() {
             <div className="w-14 h-14 rounded-full bg-[#EAF0E9] flex items-center justify-center mx-auto mb-4">
               <Sparkles className="w-7 h-7 text-[#174C37]" />
             </div>
-            <h2 className="font-bold text-xl text-[#183D2E">
+
+            <h2 className="font-bold text-xl text-[#183D2E]">
               Premium Rooms
             </h2>
+
             <p className="text-sm text-gray-600 mt-2">
               Rooms 216 and 217
             </p>
@@ -308,49 +346,33 @@ export default function RoomsPage() {
         </div>
       </section>
 
-      {/* Room Categories */}
-      <section className="max-w-6xl mx-auto px-4 pb-14">
+      {/* Room Categories and Pricing */}
+      <section
+        className="max-w-6xl mx-auto px-4 pb-14"
+        aria-labelledby="room-categories-heading"
+      >
         <div className="text-center mb-9">
+
           <p className="text-[#A17A38] uppercase tracking-[0.2em] text-xs font-bold mb-3">
             Find Your Perfect Stay
           </p>
 
-          <h2 className="text-2xl md:text-4xl font-serif font-bold text-[#173B2D]">
-            Choose Your Room Category
+          <h2
+            id="room-categories-heading"
+            className="text-2xl md:text-4xl font-serif font-bold text-[#173B2D]"
+          >
+            Hotel Room Categories & Prices in Ludhiana
           </h2>
 
-          <p className="text-gray-600 mt-3">
-            Explore room options and prices at Hotel Green Garden, Ludhiana.
+          <p className="text-gray-600 mt-3 max-w-2xl mx-auto">
+            Compare the four room categories available at Hotel Green Garden
+            and choose an option that suits your stay.
           </p>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[
-            {
-              name: 'Standard Rooms',
-              rooms: 'Rooms 201–204',
-              price: '₹1,500',
-              note: 'Comfortable stay'
-            },
-            {
-              name: 'Deluxe Rooms',
-              rooms: 'Rooms 205–210',
-              price: '₹1,700',
-              note: 'Relax in comfort'
-            },
-            {
-              name: 'Luxury Suites',
-              rooms: 'Rooms 211–215',
-              price: '₹2,500',
-              note: 'A refined experience'
-            },
-            {
-              name: 'Premium Rooms',
-              rooms: 'Rooms 216–217',
-              price: '₹3,000',
-              note: 'Premium accommodation'
-            }
-          ].map(category => (
+
+          {roomCategories.map(category => (
             <div
               key={category.name}
               className="bg-[#FFFEFA] border border-[#DCC99F] rounded-2xl p-6 text-center shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
@@ -373,48 +395,58 @@ export default function RoomsPage() {
 
               <div className="border-t border-[#E9DFC9] mt-4 pt-4">
                 <p className="text-2xl font-bold text-[#173B2D]">
-                  {category.price}
+                  ₹{category.price.toLocaleString('en-IN')}
                 </p>
+
                 <p className="text-xs text-gray-500">
-                  Per 24 hours
+                  Per night
                 </p>
               </div>
             </div>
           ))}
+
         </div>
 
-        <p className="text-xs text-gray-500 text-center mt-5">
-          Displayed room prices are per 24 hours. Confirm final booking
-          details and availability before your stay. Breakfast is optional
-          at an additional ₹200 per room, per night.
+        <p className="text-xs text-gray-500 text-center mt-5 leading-relaxed">
+          Displayed room prices are per night. Final booking details and
+          availability are subject to confirmation. Breakfast is optional
+          and costs an additional ₹200 per room, per night.
         </p>
       </section>
 
-      {/* Room Listings */}
-      <section id="our-rooms" className="bg-[#EDE7D9] py-16 px-4">
+      {/* Individual Room Listings */}
+      <section
+        id="our-rooms"
+        className="bg-[#EDE7D9] py-16 px-4"
+        aria-labelledby="our-rooms-heading"
+      >
         <div className="max-w-6xl mx-auto">
 
           <div className="text-center mb-11">
+
             <p className="text-[#A17A38] uppercase tracking-[0.2em] text-xs font-bold mb-3">
               Your Stay, Your Choice
             </p>
 
-            <h2 className="text-2xl md:text-4xl font-serif font-bold text-[#173B2D] mb-4">
+            <h2
+              id="our-rooms-heading"
+              className="text-2xl md:text-4xl font-serif font-bold text-[#173B2D] mb-4"
+            >
               Explore Our Hotel Rooms
             </h2>
 
             <p className="text-gray-600 max-w-2xl mx-auto">
-              View room photos, compare prices and explore Standard,
-              Deluxe, Luxury Suite and Premium accommodation options.
+              Browse individual room photographs, compare accommodation
+              categories and check prices before sending your booking request
+              at Hotel Green Garden, Tajpur Road, Ludhiana.
             </p>
 
             <div className="w-20 h-1 bg-[#C5A15D] mx-auto mt-6 rounded-full" />
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
             {rooms.map(room => {
-              // Display price includes breakfast only when selected.
-              // This value is for display; it is NOT passed as basePrice.
               const displayPrice =
                 room.basePrice + (breakfast[room.id] ? 200 : 0);
 
@@ -424,12 +456,15 @@ export default function RoomsPage() {
                   className="bg-[#FFFEFA] rounded-2xl shadow-md overflow-hidden flex flex-col border border-[#E3D7C0] hover:shadow-xl transition-all duration-300"
                 >
 
+                  {/* Room Photograph */}
                   <div className="relative h-60 bg-gray-200 overflow-hidden">
+
                     <img
                       src={room.image}
-                      alt={`${room.name}, Hotel Green Garden, Tajpur Road, Ludhiana`}
+                      alt={`${room.name} at Hotel Green Garden, Tajpur Road, Ludhiana, Punjab`}
                       className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                       loading="lazy"
+                      decoding="async"
                       onError={(e) => {
                         const img = e.currentTarget;
 
@@ -451,8 +486,16 @@ export default function RoomsPage() {
                         PREMIUM
                       </span>
                     )}
+
+                    {room.id >= 211 && room.id <= 215 && (
+                      <span className="absolute top-4 right-4 bg-[#173B2D] text-white text-xs font-bold px-4 py-2 rounded-full shadow">
+                        LUXURY SUITE
+                      </span>
+                    )}
+
                   </div>
 
+                  {/* Room Information */}
                   <div className="p-6 flex flex-col flex-1">
 
                     <h3 className="text-xl font-bold text-[#173B2D] mb-2">
@@ -468,7 +511,7 @@ export default function RoomsPage() {
                       <span>Up to {room.maxGuests} guests</span>
                     </div>
 
-                    {/* Price Display */}
+                    {/* Room Price */}
                     <div className="bg-[#F5F1E8] rounded-xl p-4 mb-4 border border-[#E9DFC9]">
 
                       <p className="text-xs text-gray-500 uppercase tracking-wider">
@@ -483,18 +526,20 @@ export default function RoomsPage() {
                         </span>
 
                         <span className="text-xs text-gray-500 mb-1">
-                          / {room.duration}
+                          / night
                         </span>
                       </div>
 
                       {breakfast[room.id] && (
                         <p className="text-xs text-gray-600 mt-2">
-                          Includes ₹200 breakfast charge per night
+                          Includes ₹200 optional breakfast charge per room,
+                          per night
                         </p>
                       )}
+
                     </div>
 
-                    {/* Optional Breakfast */}
+                    {/* Optional Breakfast Selection */}
                     <button
                       type="button"
                       onClick={() => toggleBreakfast(room.id)}
@@ -506,8 +551,8 @@ export default function RoomsPage() {
                       }`}
                     >
                       {breakfast[room.id]
-                        ? '✓ Breakfast Added (+₹200)'
-                        : '+ Add Breakfast ₹200'}
+                        ? '✓ Breakfast Added (+₹200/night)'
+                        : '+ Add Breakfast ₹200/night'}
                     </button>
 
                     {/* Room Actions */}
@@ -533,10 +578,60 @@ export default function RoomsPage() {
                       </button>
 
                     </div>
+
                   </div>
                 </article>
               );
             })}
+
+          </div>
+        </div>
+      </section>
+
+      {/* Hotel Facilities Internal Links */}
+      <section className="bg-[#FFFEFA] px-4 py-14">
+        <div className="max-w-5xl mx-auto text-center">
+
+          <p className="text-[#A17A38] uppercase tracking-[0.2em] text-xs font-bold mb-3">
+            More at Hotel Green Garden
+          </p>
+
+          <h2 className="text-2xl md:text-3xl font-serif font-bold text-[#173B2D] mb-4">
+            Explore Hotel Facilities & Services
+          </h2>
+
+          <p className="text-gray-600 max-w-2xl mx-auto mb-8">
+            Along with accommodation, explore our in-house restaurant,
+            banquet hall, conference facilities and other property features.
+            Contact our team for details about your visit.
+          </p>
+
+          <div className="flex flex-wrap justify-center gap-4">
+
+            <a
+              href="/facilities/"
+              className="inline-flex items-center gap-2 bg-[#173B2D] text-white font-semibold px-6 py-3 rounded-full hover:bg-[#245640] transition-colors"
+            >
+              Explore Hotel Facilities
+              <ArrowRight size={17} />
+            </a>
+
+            <a
+              href="/around-us/"
+              className="inline-flex items-center gap-2 border border-[#173B2D] text-[#173B2D] font-semibold px-6 py-3 rounded-full hover:bg-[#EAF0E9] transition-colors"
+            >
+              Explore Around Us
+              <ArrowRight size={17} />
+            </a>
+
+            <a
+              href="/contact/"
+              className="inline-flex items-center gap-2 border border-[#C5A15D] text-[#173B2D] font-semibold px-6 py-3 rounded-full hover:bg-[#F5F1E8] transition-colors"
+            >
+              Contact Hotel
+              <ArrowRight size={17} />
+            </a>
+
           </div>
         </div>
       </section>
@@ -554,7 +649,7 @@ export default function RoomsPage() {
           </p>
 
           <h2 className="text-2xl md:text-4xl font-serif font-bold mb-5">
-            Hotel Green Garden on Tajpur Road
+            Hotel Green Garden on Tajpur Road, Ludhiana
           </h2>
 
           <p className="text-[#E3E9E3] leading-relaxed max-w-2xl mx-auto mb-8">
