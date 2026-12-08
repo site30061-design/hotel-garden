@@ -17,46 +17,50 @@ const facilities = [
   {
     icon: <Utensils className="h-7 w-7" />,
     number: '01',
-    title: 'In-House Restaurant',
-    subtitle: 'Dining at Hotel Green Garden',
+    title: 'In-House Restaurant in Ludhiana',
+    subtitle: 'Convenient Dining at the Hotel',
     description:
-      'Enjoy convenient dining at the in-house restaurant of Hotel Green Garden, Ludhiana, during your stay.',
+      'Enjoy convenient dining at the in-house restaurant of Hotel Green Garden, Ludhiana. A dining option for hotel guests, families and visitors during their time at the property.',
     image: '/PROPERTY%20PHOTO.webp',
-    imageAlt: 'Hotel Green Garden property and restaurant in Ludhiana',
+    imageAlt:
+      'Hotel Green Garden property and in-house restaurant in Ludhiana, Punjab',
   },
   {
     icon: <CalendarDays className="h-7 w-7" />,
     number: '02',
-    title: 'Banquet Hall for Events',
+    title: 'Banquet Hall for Weddings and Events',
     subtitle: 'Celebrate Your Special Moments',
     description:
-      'Host weddings, birthdays, family functions and special occasions in the banquet hall at Hotel Green Garden, Ludhiana.',
+      'Plan weddings, birthday parties, family functions and special occasions at the banquet hall of Hotel Green Garden on Tajpur Road, Ludhiana.',
     image: '/banquet-hall-1.jpg.webp',
-    imageAlt: 'Banquet hall for weddings and celebrations at Hotel Green Garden Ludhiana',
+    imageAlt:
+      'Banquet hall at Hotel Green Garden for weddings and celebrations in Ludhiana',
     link: '/banquet-hall-ludhiana/',
     linkText: 'Explore Banquet Hall in Ludhiana',
   },
   {
     icon: <Briefcase className="h-7 w-7" />,
     number: '03',
-    title: 'Conference Room',
+    title: 'Conference Room in Ludhiana',
     subtitle: 'A Space for Business Gatherings',
     description:
-      'Choose our conference room for business meetings, conferences and professional gatherings in Ludhiana.',
+      'Our conference room provides a venue for business meetings, conferences and professional gatherings at Hotel Green Garden, Tajpur Road, Ludhiana.',
     image: '/CONFERENCE%20ROOM.jpg.PNG',
-    imageAlt: 'Conference room and business meeting facility at Hotel Green Garden Ludhiana',
+    imageAlt:
+      'Conference room facility for business meetings at Hotel Green Garden Ludhiana',
     link: '/conference-room-ludhiana/',
     linkText: 'Explore Conference Room in Ludhiana',
   },
   {
     icon: <Waves className="h-7 w-7" />,
     number: '04',
-    title: 'Swimming Pool',
+    title: 'Swimming Pool Area',
     subtitle: 'Enjoy the Pool Area',
     description:
-      'Spend time at the pool area of Hotel Green Garden. Please note that pool access is available at an additional charge.',
+      'Spend some time at the swimming pool area of Hotel Green Garden, Ludhiana. Please note that pool access is available at an additional charge.',
     image: '/360%20VIEW.webp',
-    imageAlt: 'Swimming pool area at Hotel Green Garden Ludhiana',
+    imageAlt:
+      'Swimming pool area at Hotel Green Garden, Tajpur Road, Ludhiana',
   },
   {
     icon: <Trees className="h-7 w-7" />,
@@ -64,44 +68,48 @@ const facilities = [
     title: 'Garden and Lawn',
     subtitle: 'Relax in Green Surroundings',
     description:
-      'Enjoy the garden and lawn surroundings, with an outdoor setting for relaxation and special celebrations.',
+      'Enjoy the garden and lawn surroundings at Hotel Green Garden. The outdoor setting offers space for relaxation and selected celebrations.',
     image: '/LAWN.webp',
-    imageAlt: 'Garden and lawn at Hotel Green Garden Tajpur Road Ludhiana',
+    imageAlt:
+      'Green garden and outdoor lawn at Hotel Green Garden in Ludhiana',
   },
   {
     icon: <Music className="h-7 w-7" />,
     number: '06',
     title: 'Live Singing and Entertainment',
-    subtitle: 'Make Occasions Memorable',
+    subtitle: 'Add Something Special to Your Occasion',
     description:
-      'Live singing and entertainment arrangements can add a special touch to celebrations and gatherings.',
+      'Live singing and entertainment arrangements can add a special touch to celebrations and gatherings at Hotel Green Garden. Contact our team to enquire about arrangements.',
     image: '/PROPERTY%20PHOTO.webp',
-    imageAlt: 'Hotel Green Garden property for celebrations and entertainment',
+    imageAlt:
+      'Hotel Green Garden property for celebrations and entertainment in Ludhiana',
   },
   {
     icon: <Users className="h-7 w-7" />,
     number: '07',
-    title: 'Family Celebrations',
+    title: 'Family Celebrations and Events',
     subtitle: 'Gather and Celebrate Together',
     description:
-      'Plan family gatherings, birthdays, weddings and other special occasions at Hotel Green Garden.',
+      'Plan birthdays, weddings, family gatherings and other special occasions at Hotel Green Garden, Ludhiana. Contact our team to discuss your event requirements.',
     image: '/LAWN.webp',
-    imageAlt: 'Outdoor celebration space at Hotel Green Garden Ludhiana',
+    imageAlt:
+      'Garden and lawn celebration space at Hotel Green Garden Ludhiana',
     link: '/wedding-and-events/',
-    linkText: 'Explore Wedding & Events in Ludhiana',
+    linkText: 'Explore Wedding and Events',
   },
 ];
 
 export default function Facilities() {
   const whatsappNumber = '917814391779';
+
   const whatsappMessage = encodeURIComponent(
-    'Hello Hotel Green Garden, I would like to enquire about your facilities and event arrangements.'
+    'Hello Hotel Green Garden, I would like to enquire about your hotel facilities and event arrangements in Ludhiana.'
   );
 
   return (
     <main className="min-h-screen bg-[#F5F1E8] text-[#24372D]">
 
-      {/* Premium Hero */}
+      {/* SEO Hero Section */}
       <section className="relative overflow-hidden bg-[#123B2D] px-4 py-20 text-center text-white md:py-28">
         <div
           className="pointer-events-none absolute inset-0 opacity-10"
@@ -127,17 +135,18 @@ export default function Facilities() {
           <h1 className="font-serif text-3xl font-bold leading-tight md:text-6xl">
             Hotel Facilities in Ludhiana
             <span className="mt-3 block text-[#D8B66A]">
-              Comfort, Dining & Celebrations
+              Dining, Business & Celebrations
             </span>
           </h1>
 
           <div className="mx-auto my-7 h-1 w-24 rounded-full bg-[#D8B66A]" />
 
           <p className="mx-auto max-w-3xl text-base leading-8 text-[#E6E9E4] md:text-lg">
-            Explore the facilities at Hotel Green Garden, opposite HDFC Bank,
-            Tajpur Road, Ludhiana. Discover our in-house restaurant, banquet
-            hall, conference room, swimming pool, garden and lawn for stays,
-            business gatherings and family celebrations.
+            Discover the facilities at Hotel Green Garden, opposite HDFC Bank
+            on Tajpur Road, Ludhiana. Explore our in-house restaurant, banquet
+            hall, conference room, swimming pool area, garden and lawn.
+            Whether you are planning a hotel stay, business gathering or
+            family celebration, find out more about what our property offers.
           </p>
 
           <a
@@ -159,30 +168,42 @@ export default function Facilities() {
             </p>
 
             <h2 className="font-serif text-3xl font-bold leading-tight text-[#173B2D] md:text-4xl">
-              Everything for Your Stay and Special Occasions
+              Explore the Facilities at Hotel Green Garden
             </h2>
 
             <div className="mt-5 h-1 w-20 rounded-full bg-[#C5A15D]" />
 
             <p className="mt-6 text-base leading-8 text-gray-600">
-              Whether you are visiting Ludhiana for a comfortable stay,
-              planning a family celebration or arranging a business gathering,
-              Hotel Green Garden offers a range of facilities under one roof.
+              Whether you are visiting Ludhiana for a hotel stay, planning
+              a family celebration or arranging a business gathering,
+              Hotel Green Garden offers a range of facilities at its
+              Tajpur Road property.
             </p>
 
             <p className="mt-4 text-base leading-8 text-gray-600">
-              Explore our available facilities and contact our team for
-              information about bookings, event arrangements and access.
+              From comfortable accommodation and dining to event spaces
+              and outdoor surroundings, explore the facilities and contact
+              our team for booking details, availability and access information.
             </p>
+
+            <a
+              href="/rooms/"
+              className="mt-6 inline-flex items-center gap-2 font-bold text-[#987536] transition hover:text-[#173B2D]"
+            >
+              Explore Hotel Rooms in Ludhiana
+              <ArrowRight size={18} />
+            </a>
           </div>
 
           <div className="relative overflow-hidden rounded-3xl border border-[#DCC99F] bg-[#173B2D] p-3 shadow-xl">
             <img
               src="/PROPERTY%20PHOTO.webp"
-              alt="Hotel Green Garden property in Ludhiana"
+              alt="Hotel Green Garden hotel property on Tajpur Road in Ludhiana"
               className="h-72 w-full rounded-2xl object-cover md:h-80"
               loading="lazy"
+              decoding="async"
             />
+
             <div className="absolute bottom-7 left-7 right-7 rounded-xl border border-white/20 bg-[#123B2D]/90 p-4 text-white backdrop-blur-sm">
               <p className="font-serif text-xl font-bold text-[#D8B66A]">
                 Hotel Green Garden
@@ -207,12 +228,12 @@ export default function Facilities() {
             </p>
 
             <h2 className="font-serif text-3xl font-bold text-[#173B2D] md:text-4xl">
-              Our Hotel Facilities
+              Our Hotel Facilities in Ludhiana
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl leading-7 text-gray-600">
-              Explore the facilities available at Hotel Green Garden,
-              Tajpur Road, Ludhiana.
+              Explore the dining, event, business and outdoor facilities
+              available at Hotel Green Garden, Tajpur Road, Ludhiana.
             </p>
 
             <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-[#C5A15D]" />
@@ -230,6 +251,7 @@ export default function Facilities() {
                     alt={facility.imageAlt}
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                     onError={(event) => {
                       console.error(
                         'Facility image failed to load:',
@@ -263,7 +285,7 @@ export default function Facilities() {
                     {facility.description}
                   </p>
 
-                  {facility.title === 'Swimming Pool' && (
+                  {facility.title === 'Swimming Pool Area' && (
                     <p className="mt-4 rounded-xl border border-[#E5D6B5] bg-[#F5F1E8] px-4 py-3 text-xs font-semibold text-[#805F29]">
                       Pool access is available at an additional charge.
                     </p>
@@ -285,6 +307,70 @@ export default function Facilities() {
         </div>
       </section>
 
+      {/* Internal Links */}
+      <section className="mx-auto max-w-6xl px-4 py-14">
+        <div className="rounded-3xl border border-[#DCC99F] bg-[#FFFEFA] p-7 shadow-sm md:p-10">
+          <h2 className="font-serif text-2xl font-bold text-[#173B2D] md:text-3xl">
+            Explore More at Hotel Green Garden
+          </h2>
+
+          <p className="mt-3 max-w-3xl leading-7 text-gray-600">
+            Find more information about accommodation, event venues and
+            services at our hotel in Ludhiana.
+          </p>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <a
+              href="/rooms/"
+              className="flex items-center justify-between rounded-xl border border-[#E5D6B5] bg-[#F5F1E8] p-4 font-semibold text-[#173B2D] transition hover:bg-[#EDE7D9]"
+            >
+              Hotel Rooms
+              <ArrowRight size={18} />
+            </a>
+
+            <a
+              href="/banquet-hall-ludhiana/"
+              className="flex items-center justify-between rounded-xl border border-[#E5D6B5] bg-[#F5F1E8] p-4 font-semibold text-[#173B2D] transition hover:bg-[#EDE7D9]"
+            >
+              Banquet Hall
+              <ArrowRight size={18} />
+            </a>
+
+            <a
+              href="/conference-room-ludhiana/"
+              className="flex items-center justify-between rounded-xl border border-[#E5D6B5] bg-[#F5F1E8] p-4 font-semibold text-[#173B2D] transition hover:bg-[#EDE7D9]"
+            >
+              Conference Room
+              <ArrowRight size={18} />
+            </a>
+
+            <a
+              href="/wedding-and-events/"
+              className="flex items-center justify-between rounded-xl border border-[#E5D6B5] bg-[#F5F1E8] p-4 font-semibold text-[#173B2D] transition hover:bg-[#EDE7D9]"
+            >
+              Weddings and Events
+              <ArrowRight size={18} />
+            </a>
+
+            <a
+              href="/around-us/"
+              className="flex items-center justify-between rounded-xl border border-[#E5D6B5] bg-[#F5F1E8] p-4 font-semibold text-[#173B2D] transition hover:bg-[#EDE7D9]"
+            >
+              Nearby Places
+              <ArrowRight size={18} />
+            </a>
+
+            <a
+              href="/contact/"
+              className="flex items-center justify-between rounded-xl border border-[#E5D6B5] bg-[#F5F1E8] p-4 font-semibold text-[#173B2D] transition hover:bg-[#EDE7D9]"
+            >
+              Contact Hotel
+              <ArrowRight size={18} />
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Enquiry Section */}
       <section className="bg-[#123B2D] px-4 py-16 text-center text-white md:py-20">
         <div className="mx-auto max-w-4xl">
@@ -297,13 +383,13 @@ export default function Facilities() {
           </p>
 
           <h2 className="font-serif text-3xl font-bold md:text-4xl">
-            Enquire About Our Facilities
+            Enquire About Hotel Facilities in Ludhiana
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl leading-8 text-[#E6E9E4]">
             Contact Hotel Green Garden for room bookings, banquet hall
-            enquiries, conference room information and event arrangements
-            in Ludhiana.
+            enquiries, conference room information, swimming pool access
+            and event arrangements in Ludhiana.
           </p>
 
           <a
