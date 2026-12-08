@@ -82,6 +82,7 @@ export default function BookingModal({
   const [specialRequests, setSpecialRequests] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [emailSent, setEmailSent] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const today = getLocalDate(new Date());
@@ -89,6 +90,7 @@ export default function BookingModal({
   // UPDATE DATES WHEN BOOKING MODAL OPENS OR PROPS CHANGE
   useEffect(() => {
     const newCheckIn = checkIn || getLocalDate(new Date());
+
     const newCheckOut =
       checkOut && checkOut > newCheckIn
         ? checkOut
@@ -103,11 +105,12 @@ export default function BookingModal({
   const formatCurrency = (
     value: number | undefined | null
   ): string => {
-    if (value == null || !Number.isFinite(value)) return '0';
+    if (value == null || !Number.isFinite(value)) return '₹0';
 
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
-      currency: 'INR'
+      currency: 'INR',
+      maximumFractionDigits: 0
     }).format(value);
   };
 
@@ -127,6 +130,7 @@ export default function BookingModal({
   }, [bookingCheckIn, bookingCheckOut]);
 
   // PRICE PER NIGHT
+  // Breakfast is an optional ₹200 per room per night.
   const pricePerNight = useMemo(() => {
     const base = Number(room.basePrice) || 0;
 
@@ -146,26 +150,28 @@ export default function BookingModal({
   // FORM VALIDATION
   const isFormValid =
     customerName.trim() !== '' &&
-    customerEmail.trim() !== '' &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail.trim()) &&
     customerPhone.trim() !== '' &&
     bookingCheckIn !== '' &&
     bookingCheckOut !== '' &&
     bookingCheckIn >= today &&
     bookingCheckOut > bookingCheckIn &&
     nights > 0 &&
+    bookingGuests >= 1 &&
+    bookingGuests <= room.maxGuests &&
     Number.isFinite(grandTotal) &&
     grandTotal > 0;
 
   // GUEST COUNTER
   const incrementGuests = () => {
     if (bookingGuests < room.maxGuests) {
-      setBookingGuests(bookingGuests + 1);
+      setBookingGuests(prev => prev + 1);
     }
   };
 
   const decrementGuests = () => {
     if (bookingGuests > 1) {
-      setBookingGuests(bookingGuests - 1);
+      setBookingGuests(prev => prev - 1);
     }
   };
 
@@ -189,10 +195,10 @@ export default function BookingModal({
   // BOOKING SUCCESS SCREEN
   if (submitSuccess) {
     return (
-      <div className="fixed inset-0 bg-gradient-to-br from-emerald-50 to-emerald-100 z-50 flex items-center justify-center">
-        <div className="text-center px-8 max-w-md">
+      <div className="fixed inset-0 bg-gradient-to-br from-emerald-50 to-emerald-100 z-50 flex items-center justify-center overflow-y-auto p-4">
+        <div className="text-center px-4 max-w-md w-full">
 
-          <div className="w-24 h-24 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce">
+          <div className="w-24 h-24 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6">
             <svg
               className="w-12 h-12 text-white"
               fill="none"
@@ -212,7 +218,7 @@ export default function BookingModal({
             className="text-4xl font-bold text-gray-900 mb-4"
             style={{ fontFamily: "'Gilda Display', serif" }}
           >
-            Booking Confirmed!
+            Booking Request Received!
           </h2>
 
           <div className="bg-white rounded-xl p-6 shadow-lg mb-6">
@@ -220,7 +226,7 @@ export default function BookingModal({
               className="text-gray-700 mb-3"
               style={{ fontFamily: "'Roboto', sans-serif" }}
             >
-              Thank you for your booking,{' '}
+              Thank you for your booking request,{' '}
               <span className="font-semibold text-emerald-600">
                 {customerName}
               </span>
@@ -249,21 +255,40 @@ export default function BookingModal({
                 })}
               </p>
 
+              <p><strong>Guests:</strong> {bookingGuests}</p>
+              <p><strong>Nights:</strong> {nights}</p>
+
               <p>
-                <strong>Total Amount:</strong> ₹{formatCurrency(grandTotal)}
+                <strong>Total Amount:</strong> {formatCurrency(grandTotal)}
+              </p>
+
+              <p className="text-xs text-amber-700 pt-2">
+                Your booking request is pending hotel confirmation.
               </p>
             </div>
           </div>
 
-          <p
-            className="text-gray-600 text-sm"
-            style={{ fontFamily: "'Roboto', sans-serif", fontWeight: 300 }}
-          >
-            A confirmation email has been sent to{' '}
-            <span className="font-medium">{customerEmail}</span>
-          </p>
+          {emailSent ? (
+            <p
+              className="text-gray-600 text-sm"
+              style={{ fontFamily: "'Roboto', sans-serif" }}
+            >
+              A booking email has been sent to{' '}
+              <span className="font-medium">{customerEmail}</span>.
+            </p>
+          ) : (
+            <p
+              className="text-amber-800 text-sm"
+              style={{ fontFamily: "'Roboto', sans-serif" }}
+            >
+              Your booking request has been saved, but the automatic email
+              could not be sent. Please contact Hotel Green Garden to
+              confirm your booking.
+            </p>
+          )}
 
           <button
+            type="button"
             onClick={onClose}
             className="mt-6 px-8 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-all font-medium"
           >
@@ -276,94 +301,138 @@ export default function BookingModal({
 
   // BOOKING SUBMISSION
   const handleConfirmBooking = async () => {
+    if (isSubmitting) return;
+
     try {
       if (room.bookable === false) {
-        setSubmitError('Room not available');
+        setSubmitError('This room is currently not available.');
         return;
       }
 
-      if (!isFormValid) return;
+      if (!isFormValid) {
+        setSubmitError('Please check your booking details and try again.');
+        return;
+      }
 
       setIsSubmitting(true);
       setSubmitError(null);
 
-      // CHECK ROOM IN DATABASE
+      // FIND THE EXACT ROOM USING ITS ROOM NUMBER.
+      // room.id is the room number (201 to 217).
       const { data: roomData, error: roomError } = await supabase
         .from('rooms')
-        .select('id')
-        .eq('room_type', room.name)
-        .limit(1)
+        .select('id, room_number, room_type, price_per_night')
+        .eq('room_number', String(room.id))
         .maybeSingle();
 
       if (roomError) {
-        console.error(roomError);
-        throw new Error('Room query failed');
+        console.error('ROOM LOOKUP ERROR:', roomError);
+        throw new Error('Unable to check this room in the database. Please try again.');
       }
 
       if (!roomData) {
-        throw new Error('Room not found in DB');
+        throw new Error(`Room ${room.id} was not found in the database.`);
       }
 
-      // INSERT BOOKING
+      // VERIFY DATABASE PRICE AGAINST WEBSITE PRICE.
+      const databasePrice = Number(roomData.price_per_night);
+      const websitePrice = Number(room.basePrice);
+
+      if (
+        !Number.isFinite(databasePrice) ||
+        databasePrice <= 0 ||
+        databasePrice !== websitePrice
+      ) {
+        throw new Error(
+          'Room price has changed or does not match. Please contact the hotel before booking.'
+        );
+      }
+
+      // CALCULATE TOTAL FROM THE VERIFIED DATABASE ROOM PRICE.
+      const amenitiesTotal = selectedAmenities.reduce(
+        (sum, amenity) => sum + (Number(amenity.price) || 0),
+        0
+      );
+
+      const verifiedPricePerNight = databasePrice + amenitiesTotal;
+      const verifiedGrandTotal = verifiedPricePerNight * nights;
+
+      if (!Number.isFinite(verifiedGrandTotal) || verifiedGrandTotal <= 0) {
+        throw new Error('Invalid booking amount. Please check your dates.');
+      }
+
+      // INSERT BOOKING ONCE.
       const { error: bookingError } = await supabase
         .from('bookings')
         .insert({
           hotel_id: '418d39b5-659d-4f0b-be4a-062ec24e22d9',
           room_id: roomData.id,
-          guest_name: customerName,
-          guest_email: customerEmail,
-          guest_phone: customerPhone,
+          guest_name: customerName.trim(),
+          guest_email: customerEmail.trim(),
+          guest_phone: customerPhone.trim(),
           check_in: bookingCheckIn,
           check_out: bookingCheckOut,
           num_guests: bookingGuests,
-          total_price: grandTotal,
+          total_price: verifiedGrandTotal,
           status: 'pending',
-          special_requests: specialRequests || ''
+          special_requests: specialRequests.trim()
         });
 
       if (bookingError) {
-        console.error(bookingError);
-        throw new Error('Booking insert failed');
+        console.error('BOOKING INSERT ERROR:', bookingError);
+        throw new Error('Booking could not be saved. Please try again or contact the hotel.');
       }
 
-      // SEND BOOKING EMAIL
-      const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-booking-email`,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            customerName,
-            customerEmail,
-            roomName: room.name
-          })
-        }
-      );
-
-      let result = null;
+      // DATABASE BOOKING IS NOW SAVED.
+      // EMAIL FAILURE MUST NOT CAUSE ANOTHER BOOKING INSERT.
+      let emailWasSent = false;
 
       try {
-        result = await response.json();
-      } catch (error) {
-        console.error('EMAIL JSON ERROR:', error);
-        throw new Error('Invalid email response');
+        const response = await fetch(
+          `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-booking-email`,
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              customerName: customerName.trim(),
+              customerEmail: customerEmail.trim(),
+              roomName: room.name
+            })
+          }
+        );
+
+        let result: { success?: boolean; error?: string } | null = null;
+
+        try {
+          result = await response.json();
+        } catch {
+          console.error('Email response was not valid JSON.');
+        }
+
+        emailWasSent = response.ok && result?.success === true;
+
+        if (!emailWasSent) {
+          console.error('BOOKING EMAIL NOT SENT:', result?.error || response.statusText);
+        }
+      } catch (emailError) {
+        console.error('BOOKING EMAIL ERROR:', emailError);
+        emailWasSent = false;
       }
 
-      if (!response.ok || !result?.success) {
-        throw new Error(result?.error || 'Email failed');
-      }
-
-      // SUCCESS
+      // SHOW SUCCESS BECAUSE THE DATABASE BOOKING WAS SAVED.
+      setEmailSent(emailWasSent);
       setSubmitSuccess(true);
 
     } catch (err: unknown) {
-      console.error('FULL ERROR:', err);
+      console.error('BOOKING ERROR:', err);
 
       setSubmitError(
-        err instanceof Error ? err.message : 'Something went wrong'
+        err instanceof Error
+          ? err.message
+          : 'Something went wrong. Please try again.'
       );
 
     } finally {
@@ -375,8 +444,10 @@ export default function BookingModal({
     <div className="fixed inset-0 bg-white z-50 overflow-y-auto">
 
       <button
+        type="button"
         onClick={onClose}
-        className="fixed top-6 right-6 text-gray-700 hover:text-gray-900 transition-colors z-10 bg-white rounded-full p-2 shadow-lg"
+        className="fixed top-6 right-6 text-gray-700 hover:text-gray-900 transition-colors z-20 bg-white rounded-full p-2 shadow-lg"
+        aria-label="Close booking form"
       >
         <X size={24} />
       </button>
@@ -407,12 +478,12 @@ export default function BookingModal({
 
               <div className="flex items-center gap-2">
                 <Bed size={18} />
-                <span>660 Ft²</span>
+                <span>Room {room.id}</span>
               </div>
 
               <div className="flex items-center gap-2">
                 <span className="text-3xl font-bold">
-                  ₹{formatCurrency(pricePerNight)}
+                  {formatCurrency(pricePerNight)}
                 </span>
                 <span className="text-base">/ Per Night</span>
               </div>
@@ -440,11 +511,8 @@ export default function BookingModal({
               </p>
 
               <p className="text-gray-700 leading-relaxed">
-                A cozy and comfortable room well suited for business travelers
-                and gives you an aesthetic view of this city. High ceiling,
-                well-ventilated rooms equipped with TV, coffee maker,
-                hairdryer, newspaper and 24/7 service from our staff,
-                will enable you to enjoy your stay.
+                Enjoy a comfortable stay at Hotel Green Garden, Ludhiana.
+                Our team is available to assist guests during their stay.
               </p>
             </section>
 
@@ -487,30 +555,28 @@ export default function BookingModal({
 
                 <div className="flex items-start gap-3">
                   <Coffee size={18} className="text-gray-500 mt-0.5 flex-shrink-0" />
-                  <span>The rates are inclusive of Buffet breakfast.</span>
+                  <span>
+                    Breakfast is optional and costs ₹200 per room, per night.
+                  </span>
                 </div>
 
                 <div className="flex items-start gap-3">
                   <Calendar size={18} className="text-gray-500 mt-0.5 flex-shrink-0" />
-                  <span>24 hr Check-in / Check out.</span>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Users size={18} className="text-gray-500 mt-0.5 flex-shrink-0" />
-                  <span>12 noon Check-in / Check out for Group Arrival.</span>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <span className="text-gray-500 mt-0.5 flex-shrink-0">₹</span>
-                  <span>Taxes as applicable</span>
+                  <span>
+                    Select your check-in and check-out dates in the booking form.
+                  </span>
                 </div>
 
                 <div className="flex items-start gap-3">
                   <Users size={18} className="text-gray-500 mt-0.5 flex-shrink-0" />
                   <span>
-                    Extra person above 10 years are charge 1500 Net
-                    (Inclusive Breakfast).
+                    Guest limit depends on the selected room category.
                   </span>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <span className="text-gray-500 mt-0.5 flex-shrink-0">₹</span>
+                  <span>Taxes as applicable.</span>
                 </div>
 
               </div>
@@ -617,18 +683,23 @@ export default function BookingModal({
                 <div className="mb-8 pb-8 border-b border-neutral-800">
 
                   <h4 className="text-xs text-gray-400 uppercase tracking-wider mb-4">
-                    Included Services
+                    Optional Services
                   </h4>
 
                   <div className="space-y-2">
 
                     {selectedAmenities.map((amenity, index) => (
                       <div
-                        key={index}
-                        className="flex items-center gap-2 text-sm text-gray-300"
+                        key={`${amenity.name}-${index}`}
+                        className="flex items-center justify-between gap-2 text-sm text-gray-300"
                       >
-                        <span className="w-1 h-1 bg-emerald-500 rounded-full"></span>
-                        <span>{amenity.name}</span>
+                        <span className="flex items-center gap-2">
+                          <span className="w-1 h-1 bg-emerald-500 rounded-full"></span>
+                          {amenity.name}
+                        </span>
+                        <span>
+                          {formatCurrency(amenity.price)} / night
+                        </span>
                       </div>
                     ))}
 
@@ -644,19 +715,21 @@ export default function BookingModal({
                     <span className="text-gray-400">Room Rate</span>
 
                     <span className="text-white">
-                      ₹{Number(room.basePrice ?? 0).toLocaleString('en-IN')} / night
+                      {formatCurrency(Number(room.basePrice))} / night
                     </span>
                   </div>
 
                   {selectedAmenities.some(a => a.price > 0) && (
                     <div className="flex justify-between items-center text-sm">
-                      <span className="text-gray-400">Amenities</span>
+                      <span className="text-gray-400">Breakfast / Extras</span>
 
                       <span>
-                        ₹{selectedAmenities.reduce(
-                          (sum, a) => sum + Number(a.price || 0),
-                          0
-                        ).toLocaleString('en-IN')}
+                        {formatCurrency(
+                          selectedAmenities.reduce(
+                            (sum, a) => sum + Number(a.price || 0),
+                            0
+                          )
+                        )} / night
                       </span>
                     </div>
                   )}
@@ -665,7 +738,7 @@ export default function BookingModal({
                     <span className="text-gray-400">Price per Night</span>
 
                     <span className="text-white font-semibold">
-                      ₹{pricePerNight.toLocaleString('en-IN')}
+                      {formatCurrency(pricePerNight)}
                     </span>
                   </div>
 
@@ -675,7 +748,7 @@ export default function BookingModal({
                     </span>
 
                     <span className="text-white font-semibold">
-                      ₹{grandTotal.toLocaleString('en-IN')}
+                      {formatCurrency(grandTotal)}
                     </span>
                   </div>
 
@@ -686,7 +759,7 @@ export default function BookingModal({
                     </span>
 
                     <span className="text-3xl font-bold text-emerald-400">
-                      ₹{grandTotal.toLocaleString('en-IN')}
+                      {formatCurrency(grandTotal)}
                     </span>
 
                   </div>
@@ -860,14 +933,14 @@ export default function BookingModal({
 
                   </span>
                 ) : (
-                  'Confirm Booking'
+                  'Submit Booking Request'
                 )}
 
               </button>
 
               {!isFormValid && !submitError && (
                 <p className="text-center text-xs text-gray-400 mt-3">
-                  Please fill in all required fields to confirm your booking
+                  Please fill in all required fields to submit your booking request.
                 </p>
               )}
 
