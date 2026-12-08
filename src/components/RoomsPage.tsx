@@ -1,6 +1,14 @@
 
 import { useState, useEffect } from 'react';
-import { Users, Hotel, Leaf, MapPin, Sparkles, ArrowRight } from 'lucide-react';
+import {
+  Users,
+  Hotel,
+  Leaf,
+  MapPin,
+  Sparkles,
+  ArrowRight
+} from 'lucide-react';
+
 import BookingModal from './BookingModal';
 import RoomDetailsModal from './RoomDetailsModal';
 
@@ -14,12 +22,6 @@ interface Room {
   description: string;
   maxGuests: number;
   available: boolean;
-}
-
-interface Amenity {
-  name: string;
-  price: number;
-  included: boolean;
 }
 
 const placeholderImage = '/room-view-2.png';
@@ -190,14 +192,21 @@ export default function RoomsPage() {
     }));
   };
 
+  // IMPORTANT:
+  // Keep original room price unchanged.
+  // BookingModal adds the optional breakfast charge separately.
   const handleBookNow = (room: Room) => {
     setSelectedRoom({
       ...room,
-      // Keep the original room price unchanged.
-      // Breakfast is added separately by BookingModal.
       basePrice: room.basePrice,
       selectedAmenitiesList: breakfast[room.id]
-        ? [{ name: 'Breakfast', price: 200, included: false }]
+        ? [
+            {
+              name: 'Breakfast',
+              price: 200,
+              included: false
+            }
+          ]
         : []
     });
 
@@ -212,7 +221,8 @@ export default function RoomsPage() {
         <div
           className="absolute inset-0 opacity-10 pointer-events-none"
           style={{
-            backgroundImage: 'radial-gradient(circle at 20% 20%, #D6B36A 0, transparent 35%), radial-gradient(circle at 80% 80%, #D6B36A 0, transparent 30%)'
+            backgroundImage:
+              'radial-gradient(circle at 20% 20%, #D6B36A 0, transparent 35%), radial-gradient(circle at 80% 80%, #D6B36A 0, transparent 30%)'
           }}
         />
 
@@ -258,29 +268,43 @@ export default function RoomsPage() {
       {/* Highlights */}
       <section className="max-w-6xl mx-auto px-4 py-12">
         <div className="grid sm:grid-cols-3 gap-5">
+
           <div className="bg-white border border-[#E5DCCB] rounded-2xl p-7 text-center shadow-sm hover:shadow-lg transition-shadow">
             <div className="w-14 h-14 rounded-full bg-[#EAF0E9] flex items-center justify-center mx-auto mb-4">
               <Hotel className="w-7 h-7 text-[#174C37]" />
             </div>
-            <h2 className="font-bold text-xl text-[#183D2E]">17 Hotel Rooms</h2>
-            <p className="text-sm text-gray-600 mt-2">Rooms 201 to 217</p>
+            <h2 className="font-bold text-xl text-[#183D2E]">
+              17 Hotel Rooms
+            </h2>
+            <p className="text-sm text-gray-600 mt-2">
+              Rooms 201 to 217
+            </p>
           </div>
 
           <div className="bg-white border border-[#E5DCCB] rounded-2xl p-7 text-center shadow-sm hover:shadow-lg transition-shadow">
             <div className="w-14 h-14 rounded-full bg-[#F5EEDC] flex items-center justify-center mx-auto mb-4">
               <Leaf className="w-7 h-7 text-[#B18A43]" />
             </div>
-            <h2 className="font-bold text-xl text-[#183D2E]">Garden View</h2>
-            <p className="text-sm text-gray-600 mt-2">Garden view room options</p>
+            <h2 className="font-bold text-xl text-[#183D2E">
+              Garden View
+            </h2>
+            <p className="text-sm text-gray-600 mt-2">
+              Garden view room options
+            </p>
           </div>
 
           <div className="bg-white border border-[#E5DCCB] rounded-2xl p-7 text-center shadow-sm hover:shadow-lg transition-shadow">
             <div className="w-14 h-14 rounded-full bg-[#EAF0E9] flex items-center justify-center mx-auto mb-4">
               <Sparkles className="w-7 h-7 text-[#174C37]" />
             </div>
-            <h2 className="font-bold text-xl text-[#183D2E]">Premium Rooms</h2>
-            <p className="text-sm text-gray-600 mt-2">Rooms 216 and 217</p>
+            <h2 className="font-bold text-xl text-[#183D2E">
+              Premium Rooms
+            </h2>
+            <p className="text-sm text-gray-600 mt-2">
+              Rooms 216 and 217
+            </p>
           </div>
+
         </div>
       </section>
 
@@ -290,9 +314,11 @@ export default function RoomsPage() {
           <p className="text-[#A17A38] uppercase tracking-[0.2em] text-xs font-bold mb-3">
             Find Your Perfect Stay
           </p>
+
           <h2 className="text-2xl md:text-4xl font-serif font-bold text-[#173B2D]">
             Choose Your Room Category
           </h2>
+
           <p className="text-gray-600 mt-3">
             Explore room options and prices at Hotel Green Garden, Ludhiana.
           </p>
@@ -300,10 +326,30 @@ export default function RoomsPage() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { name: 'Standard Rooms', rooms: 'Rooms 201–204', price: '₹1,500', note: 'Comfortable stay' },
-            { name: 'Deluxe Rooms', rooms: 'Rooms 205–210', price: '₹1,700', note: 'Relax in comfort' },
-            { name: 'Luxury Suites', rooms: 'Rooms 211–215', price: '₹2,500', note: 'A refined experience' },
-            { name: 'Premium Rooms', rooms: 'Rooms 216–217', price: '₹3,000', note: 'Premium accommodation' }
+            {
+              name: 'Standard Rooms',
+              rooms: 'Rooms 201–204',
+              price: '₹1,500',
+              note: 'Comfortable stay'
+            },
+            {
+              name: 'Deluxe Rooms',
+              rooms: 'Rooms 205–210',
+              price: '₹1,700',
+              note: 'Relax in comfort'
+            },
+            {
+              name: 'Luxury Suites',
+              rooms: 'Rooms 211–215',
+              price: '₹2,500',
+              note: 'A refined experience'
+            },
+            {
+              name: 'Premium Rooms',
+              rooms: 'Rooms 216–217',
+              price: '₹3,000',
+              note: 'Premium accommodation'
+            }
           ].map(category => (
             <div
               key={category.name}
@@ -312,14 +358,26 @@ export default function RoomsPage() {
               <div className="w-10 h-10 bg-[#173B2D] text-[#D8B66A] rounded-full flex items-center justify-center mx-auto mb-4">
                 <Hotel size={19} />
               </div>
+
               <h3 className="font-bold text-[#173B2D] text-lg">
                 {category.name}
               </h3>
-              <p className="text-sm text-gray-500 mt-2">{category.rooms}</p>
-              <p className="text-xs text-[#A17A38] mt-2">{category.note}</p>
+
+              <p className="text-sm text-gray-500 mt-2">
+                {category.rooms}
+              </p>
+
+              <p className="text-xs text-[#A17A38] mt-2">
+                {category.note}
+              </p>
+
               <div className="border-t border-[#E9DFC9] mt-4 pt-4">
-                <p className="text-2xl font-bold text-[#173B2D]">{category.price}</p>
-                <p className="text-xs text-gray-500">Per 24 hours</p>
+                <p className="text-2xl font-bold text-[#173B2D]">
+                  {category.price}
+                </p>
+                <p className="text-xs text-gray-500">
+                  Per 24 hours
+                </p>
               </div>
             </div>
           ))}
@@ -335,23 +393,29 @@ export default function RoomsPage() {
       {/* Room Listings */}
       <section id="our-rooms" className="bg-[#EDE7D9] py-16 px-4">
         <div className="max-w-6xl mx-auto">
+
           <div className="text-center mb-11">
             <p className="text-[#A17A38] uppercase tracking-[0.2em] text-xs font-bold mb-3">
               Your Stay, Your Choice
             </p>
+
             <h2 className="text-2xl md:text-4xl font-serif font-bold text-[#173B2D] mb-4">
               Explore Our Hotel Rooms
             </h2>
+
             <p className="text-gray-600 max-w-2xl mx-auto">
               View room photos, compare prices and explore Standard,
               Deluxe, Luxury Suite and Premium accommodation options.
             </p>
+
             <div className="w-20 h-1 bg-[#C5A15D] mx-auto mt-6 rounded-full" />
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
             {rooms.map(room => {
-              const price =
+              // Display price includes breakfast only when selected.
+              // This value is for display; it is NOT passed as basePrice.
+              const displayPrice =
                 room.basePrice + (breakfast[room.id] ? 200 : 0);
 
               return (
@@ -359,6 +423,7 @@ export default function RoomsPage() {
                   key={room.id}
                   className="bg-[#FFFEFA] rounded-2xl shadow-md overflow-hidden flex flex-col border border-[#E3D7C0] hover:shadow-xl transition-all duration-300"
                 >
+
                   <div className="relative h-60 bg-gray-200 overflow-hidden">
                     <img
                       src={room.image}
@@ -389,6 +454,7 @@ export default function RoomsPage() {
                   </div>
 
                   <div className="p-6 flex flex-col flex-1">
+
                     <h3 className="text-xl font-bold text-[#173B2D] mb-2">
                       {room.name}
                     </h3>
@@ -402,18 +468,25 @@ export default function RoomsPage() {
                       <span>Up to {room.maxGuests} guests</span>
                     </div>
 
+                    {/* Price Display */}
                     <div className="bg-[#F5F1E8] rounded-xl p-4 mb-4 border border-[#E9DFC9]">
+
                       <p className="text-xs text-gray-500 uppercase tracking-wider">
-                        {breakfast[room.id] ? 'Room + Breakfast' : 'Room Price'}
+                        {breakfast[room.id]
+                          ? 'Room + Breakfast'
+                          : 'Room Price'}
                       </p>
+
                       <div className="flex items-end gap-2 mt-1">
                         <span className="text-3xl font-bold text-[#173B2D]">
-                          ₹{price.toLocaleString('en-IN')}
+                          ₹{displayPrice.toLocaleString('en-IN')}
                         </span>
+
                         <span className="text-xs text-gray-500 mb-1">
                           / {room.duration}
                         </span>
                       </div>
+
                       {breakfast[room.id] && (
                         <p className="text-xs text-gray-600 mt-2">
                           Includes ₹200 breakfast charge per night
@@ -421,6 +494,7 @@ export default function RoomsPage() {
                       )}
                     </div>
 
+                    {/* Optional Breakfast */}
                     <button
                       type="button"
                       onClick={() => toggleBreakfast(room.id)}
@@ -436,7 +510,9 @@ export default function RoomsPage() {
                         : '+ Add Breakfast ₹200'}
                     </button>
 
+                    {/* Room Actions */}
                     <div className="flex gap-3 mt-auto">
+
                       <button
                         type="button"
                         onClick={() => {
@@ -455,6 +531,7 @@ export default function RoomsPage() {
                       >
                         Book Now
                       </button>
+
                     </div>
                   </div>
                 </article>
@@ -467,6 +544,7 @@ export default function RoomsPage() {
       {/* Location Section */}
       <section className="bg-[#123B2D] px-4 py-16">
         <div className="max-w-5xl mx-auto text-center text-white">
+
           <div className="w-16 h-16 bg-[#D8B66A] rounded-full flex items-center justify-center mx-auto mb-5">
             <MapPin className="w-8 h-8 text-[#173B2D]" />
           </div>
@@ -493,6 +571,7 @@ export default function RoomsPage() {
             View Hotel Location
             <ArrowRight size={18} />
           </a>
+
         </div>
       </section>
 
