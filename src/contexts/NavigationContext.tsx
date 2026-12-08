@@ -4,6 +4,7 @@ import {
   useContext,
   useState,
   useEffect,
+  useCallback,
   type ReactNode,
 } from 'react';
 
@@ -79,8 +80,8 @@ export function NavigationProvider({
     getPageFromPath(window.location.pathname),
   ]);
 
-  const navigateTo = (page: Page) => {
-    if (page === currentPage) {
+  const navigateTo = useCallback((page: Page) => {
+    if (page === getPageFromPath(window.location.pathname)) {
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
@@ -92,16 +93,19 @@ export function NavigationProvider({
     );
 
     setCurrentPage(page);
+
     setHistory((previous) => [...previous, page]);
 
     window.scrollTo({ top: 0, behavior: 'auto' });
-  };
+  }, []);
 
-  const goBack = () => {
-    if (history.length > 1) {
+  const goBack = useCallback(() => {
+    if (window.history.state?.appPage) {
+      window.history.back();
+    } else if (history.length > 1) {
       window.history.back();
     }
-  };
+  }, [history.length]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -110,8 +114,10 @@ export function NavigationProvider({
       setCurrentPage(page);
 
       setHistory((previous) => {
-        if (previous.length > 1) {
-          return previous.slice(0, -1);
+        const currentIndex = previous.lastIndexOf(page);
+
+        if (currentIndex > 0) {
+          return previous.slice(0, currentIndex + 1);
         }
 
         return [page];
