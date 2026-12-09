@@ -6,8 +6,7 @@ import {
   Leaf,
   MapPin,
   Sparkles,
-  ArrowRight,
-  CheckCircle2
+  ArrowRight
 } from 'lucide-react';
 
 import BookingModal from './BookingModal';
@@ -143,16 +142,22 @@ const roomData: Room[] = [
     const roomNumber = 211 + index;
     const isPremium = roomNumber >= 216;
 
+    // OFFICIAL ROOM PHOTO MAPPING
     const roomImages: Record<number, string> = {
       211: '/ROOM%20NO%20211.jpg.PNG',
       212: '/ROOM%20NO%20212.jpg.PNG',
+
+      // UPDATED ROOM 213 PHOTO
+      213: '/ROOM%20NO%20213.jpg',
+
       214: '/ROOM%20NO%20214.jpeg.PNG',
       215: '/ROOM%20NO%20215.jpeg.PNG',
       216: '/ROOM%20NO%20216%20.jpeg',
       217: '/ROOM%20NO%20217.jpg.PNG'
     };
 
-    const roomImage = roomImages[roomNumber] || placeholderImage;
+    const roomImage =
+      roomImages[roomNumber] || placeholderImage;
 
     return {
       id: roomNumber,
@@ -462,6 +467,8 @@ export default function RoomsPage() {
                     <img
                       src={room.image}
                       alt={`${room.name} at Hotel Green Garden, Tajpur Road, Ludhiana, Punjab`}
+                      width="800"
+                      height="600"
                       className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                       loading="lazy"
                       decoding="async"
