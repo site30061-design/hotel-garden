@@ -11,6 +11,7 @@ import {
   ArrowRight,
   MessageCircle,
   MapPin,
+  CarFront,
 } from 'lucide-react';
 
 const facilities = [
@@ -97,13 +98,24 @@ const facilities = [
     link: '/wedding-and-events/',
     linkText: 'Explore Wedding and Events',
   },
+  {
+    icon: <CarFront className="h-7 w-7" />,
+    number: '08',
+    title: 'Indoor Parking Facility in Ludhiana',
+    subtitle: 'Convenient Parking for Hotel Guests',
+    description:
+      'Hotel Green Garden offers an indoor parking facility for the convenience of guests visiting our property on Tajpur Road, Ludhiana. Enjoy added convenience during your hotel stay, family visit or special occasion.',
+    image: '/indoor-parking-ludhiana.webp',
+    imageAlt:
+      'Indoor parking facility at Hotel Green Garden, Tajpur Road, Ludhiana, Punjab',
+  },
 ];
 
 export default function Facilities() {
   const whatsappNumber = '917814391779';
 
   const whatsappMessage = encodeURIComponent(
-    'Hello Hotel Green Garden, I would like to enquire about your hotel facilities and event arrangements in Ludhiana.'
+    'Hello Hotel Green Garden, I would like to enquire about your hotel facilities, indoor parking and event arrangements in Ludhiana.'
   );
 
   return (
@@ -143,10 +155,11 @@ export default function Facilities() {
 
           <p className="mx-auto max-w-3xl text-base leading-8 text-[#E6E9E4] md:text-lg">
             Discover the facilities at Hotel Green Garden, opposite HDFC Bank
-            on Tajpur Road, Ludhiana. Explore our in-house restaurant, banquet
-            hall, conference room, swimming pool area, garden and lawn.
-            Whether you are planning a hotel stay, business gathering or
-            family celebration, find out more about what our property offers.
+            on Tajpur Road, Ludhiana. Explore our in-house restaurant, indoor
+            parking facility, banquet hall, conference room, swimming pool
+            area, garden and lawn. Whether you are planning a hotel stay,
+            business gathering or family celebration, find out more about
+            what our property offers.
           </p>
 
           <a
@@ -181,9 +194,10 @@ export default function Facilities() {
             </p>
 
             <p className="mt-4 text-base leading-8 text-gray-600">
-              From comfortable accommodation and dining to event spaces
-              and outdoor surroundings, explore the facilities and contact
-              our team for booking details, availability and access information.
+              From comfortable accommodation and dining to indoor parking,
+              event spaces and outdoor surroundings, explore the facilities
+              and contact our team for booking details, availability and
+              access information.
             </p>
 
             <a
@@ -232,8 +246,8 @@ export default function Facilities() {
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl leading-7 text-gray-600">
-              Explore the dining, event, business and outdoor facilities
-              available at Hotel Green Garden, Tajpur Road, Ludhiana.
+              Explore the dining, indoor parking, event, business and outdoor
+              facilities available at Hotel Green Garden, Tajpur Road, Ludhiana.
             </p>
 
             <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-[#C5A15D]" />
@@ -387,9 +401,9 @@ export default function Facilities() {
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl leading-8 text-[#E6E9E4]">
-            Contact Hotel Green Garden for room bookings, banquet hall
-            enquiries, conference room information, swimming pool access
-            and event arrangements in Ludhiana.
+            Contact Hotel Green Garden for room bookings, indoor parking,
+            banquet hall enquiries, conference room information, swimming
+            pool access and event arrangements in Ludhiana.
           </p>
 
           <a
