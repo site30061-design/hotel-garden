@@ -121,10 +121,7 @@ export default function FeaturedRooms() {
     const roomImages: Record<number, string> = {
       211: '/ROOM%20NO%20211.jpg.PNG',
       212: '/ROOM%20NO%20212.jpg.PNG',
-
-      // UPDATED ROOM 213 PHOTO
-      213: '/ROOM%20NO%20213.jpg',
-
+      213: '/ROOM%20NO%20213.jpg%20(2).PNG',
       214: '/ROOM%20NO%20214.jpeg.PNG',
       215: '/ROOM%20NO%20215.jpeg.PNG',
       216: '/ROOM%20NO%20216%20.jpeg',
@@ -185,9 +182,7 @@ export default function FeaturedRooms() {
       <div className="pointer-events-none absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-[#173d32]/5 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
         <div className="mx-auto mb-14 max-w-3xl text-center">
-
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#c5a66b]/40 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#9a7841]">
             <Sparkles size={15} aria-hidden="true" />
             Your Comfort, Our Priority
@@ -231,7 +226,6 @@ export default function FeaturedRooms() {
             role="alert"
           >
             <p>{error}</p>
-
             <button
               type="button"
               onClick={fetchRooms}
@@ -247,7 +241,6 @@ export default function FeaturedRooms() {
           </div>
         ) : (
           <div className="grid items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-3">
-
             {rooms.map((room, index) => {
               const isAvailable =
                 Number(room.available_rooms) > 0;
@@ -264,9 +257,7 @@ export default function FeaturedRooms() {
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e7e0d2] bg-white shadow-[0_12px_40px_rgba(23,61,50,0.07)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_22px_55px_rgba(23,61,50,0.15)]"
                   aria-label={`${roomTitle} at Hotel Green Garden`}
                 >
-
                   <div className="relative h-64 overflow-hidden bg-[#e9e5dc]">
-
                     <img
                       src={roomImage}
                       alt={roomAlt}
@@ -305,7 +296,6 @@ export default function FeaturedRooms() {
                     )}
 
                     <div className="absolute bottom-5 left-5 right-5">
-
                       <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#e8d3a5]">
                         Hotel Green Garden
                       </p>
@@ -319,18 +309,15 @@ export default function FeaturedRooms() {
                           Room No. {room.room_number}
                         </p>
                       )}
-
                     </div>
                   </div>
 
                   <div className="flex flex-grow flex-col p-6">
-
                     <p className="mb-5 flex-grow text-sm leading-7 text-[#70736c]">
                       {getRoomDescription(room)}
                     </p>
 
                     <div className="mb-5 flex items-center justify-between border-y border-[#eee9df] py-4">
-
                       <div>
                         <p className="text-xs font-medium uppercase tracking-wider text-[#85867e]">
                           Starting from
@@ -352,11 +339,9 @@ export default function FeaturedRooms() {
                         <CheckCircle2 size={16} aria-hidden="true" />
                         Comfortable Stay
                       </div>
-
                     </div>
 
                     <div className="mt-auto flex gap-3">
-
                       <button
                         type="button"
                         onClick={() => setSelectedRoom(room)}
@@ -386,7 +371,6 @@ export default function FeaturedRooms() {
                       >
                         {isAvailable ? 'Book Now' : 'Sold Out'}
                       </button>
-
                     </div>
                   </div>
                 </article>
@@ -396,7 +380,6 @@ export default function FeaturedRooms() {
         )}
 
         <div className="mt-14 text-center">
-
           <p className="mb-5 text-sm text-[#77786f]">
             Explore all 17 rooms at Hotel Green Garden,
             Tajpur Road, Ludhiana.
@@ -408,9 +391,8 @@ export default function FeaturedRooms() {
             aria-label="Explore all hotel rooms in Ludhiana"
           >
             Explore All Rooms
-            <ArrowRight size={17} aria-hidden="true" />
+            <ArrowRight size={17} />
           </a>
-
         </div>
       </div>
 
@@ -431,7 +413,6 @@ export default function FeaturedRooms() {
           onClose={() => setBookingRoom(null)}
         />
       )}
-
     </section>
   );
 }
