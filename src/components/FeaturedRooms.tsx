@@ -121,14 +121,16 @@ export default function FeaturedRooms() {
     const roomImages: Record<number, string> = {
       211: '/ROOM%20NO%20211.jpg.PNG',
       212: '/ROOM%20NO%20212.jpg.PNG',
-      213: '/ROOM%20NO%20213.jpeg.PNG',
+
+      // UPDATED ROOM 213 PHOTO
+      213: '/ROOM%20NO%20213.jpg',
+
       214: '/ROOM%20NO%20214.jpeg.PNG',
       215: '/ROOM%20NO%20215.jpeg.PNG',
       216: '/ROOM%20NO%20216%20.jpeg',
       217: '/ROOM%20NO%20217.jpg.PNG',
     };
 
-    // Official uploaded room photos take priority over Supabase images.
     if (roomImages[roomNumber]) {
       return roomImages[roomNumber];
     }
