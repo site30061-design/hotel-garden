@@ -146,10 +146,7 @@ const roomData: Room[] = [
     const roomImages: Record<number, string> = {
       211: '/ROOM%20NO%20211.jpg.PNG',
       212: '/ROOM%20NO%20212.jpg.PNG',
-
-      // UPDATED ROOM 213 PHOTO
-      213: '/ROOM%20NO%20213.jpg',
-
+      213: '/ROOM%20NO%20213.jpg%20(2).PNG',
       214: '/ROOM%20NO%20214.jpeg.PNG',
       215: '/ROOM%20NO%20215.jpeg.PNG',
       216: '/ROOM%20NO%20216%20.jpeg',
@@ -259,7 +256,6 @@ export default function RoomsPage() {
         />
 
         <div className="relative max-w-6xl mx-auto px-5 py-20 md:py-28 text-center">
-
           <div className="flex items-center justify-center gap-2 text-[#D8B66A] mb-5">
             <Sparkles size={17} />
             <span className="text-xs md:text-sm font-semibold tracking-[0.25em] uppercase">
@@ -305,7 +301,6 @@ export default function RoomsPage() {
         aria-label="Hotel Green Garden room highlights"
       >
         <div className="grid sm:grid-cols-3 gap-5">
-
           <div className="bg-white border border-[#E5DCCB] rounded-2xl p-7 text-center shadow-sm hover:shadow-lg transition-shadow">
             <div className="w-14 h-14 rounded-full bg-[#EAF0E9] flex items-center justify-center mx-auto mb-4">
               <Hotel className="w-7 h-7 text-[#174C37]" />
@@ -347,7 +342,6 @@ export default function RoomsPage() {
               Rooms 216 and 217
             </p>
           </div>
-
         </div>
       </section>
 
@@ -357,7 +351,6 @@ export default function RoomsPage() {
         aria-labelledby="room-categories-heading"
       >
         <div className="text-center mb-9">
-
           <p className="text-[#A17A38] uppercase tracking-[0.2em] text-xs font-bold mb-3">
             Find Your Perfect Stay
           </p>
@@ -376,7 +369,6 @@ export default function RoomsPage() {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-
           {roomCategories.map(category => (
             <div
               key={category.name}
@@ -409,7 +401,6 @@ export default function RoomsPage() {
               </div>
             </div>
           ))}
-
         </div>
 
         <p className="text-xs text-gray-500 text-center mt-5 leading-relaxed">
@@ -426,9 +417,7 @@ export default function RoomsPage() {
         aria-labelledby="our-rooms-heading"
       >
         <div className="max-w-6xl mx-auto">
-
           <div className="text-center mb-11">
-
             <p className="text-[#A17A38] uppercase tracking-[0.2em] text-xs font-bold mb-3">
               Your Stay, Your Choice
             </p>
@@ -450,7 +439,6 @@ export default function RoomsPage() {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
-
             {rooms.map(room => {
               const displayPrice =
                 room.basePrice + (breakfast[room.id] ? 200 : 0);
@@ -460,10 +448,8 @@ export default function RoomsPage() {
                   key={room.id}
                   className="bg-[#FFFEFA] rounded-2xl shadow-md overflow-hidden flex flex-col border border-[#E3D7C0] hover:shadow-xl transition-all duration-300"
                 >
-
                   {/* Room Photograph */}
                   <div className="relative h-60 bg-gray-200 overflow-hidden">
-
                     <img
                       src={room.image}
                       alt={`${room.name} at Hotel Green Garden, Tajpur Road, Ludhiana, Punjab`}
@@ -499,12 +485,10 @@ export default function RoomsPage() {
                         LUXURY SUITE
                       </span>
                     )}
-
                   </div>
 
                   {/* Room Information */}
                   <div className="p-6 flex flex-col flex-1">
-
                     <h3 className="text-xl font-bold text-[#173B2D] mb-2">
                       {room.name}
                     </h3>
@@ -520,7 +504,6 @@ export default function RoomsPage() {
 
                     {/* Room Price */}
                     <div className="bg-[#F5F1E8] rounded-xl p-4 mb-4 border border-[#E9DFC9]">
-
                       <p className="text-xs text-gray-500 uppercase tracking-wider">
                         {breakfast[room.id]
                           ? 'Room + Breakfast'
@@ -543,7 +526,6 @@ export default function RoomsPage() {
                           per night
                         </p>
                       )}
-
                     </div>
 
                     {/* Optional Breakfast Selection */}
@@ -564,7 +546,6 @@ export default function RoomsPage() {
 
                     {/* Room Actions */}
                     <div className="flex gap-3 mt-auto">
-
                       <button
                         type="button"
                         onClick={() => {
@@ -583,14 +564,11 @@ export default function RoomsPage() {
                       >
                         Book Now
                       </button>
-
                     </div>
-
                   </div>
                 </article>
               );
             })}
-
           </div>
         </div>
       </section>
@@ -598,7 +576,6 @@ export default function RoomsPage() {
       {/* Hotel Facilities Internal Links */}
       <section className="bg-[#FFFEFA] px-4 py-14">
         <div className="max-w-5xl mx-auto text-center">
-
           <p className="text-[#A17A38] uppercase tracking-[0.2em] text-xs font-bold mb-3">
             More at Hotel Green Garden
           </p>
@@ -614,7 +591,6 @@ export default function RoomsPage() {
           </p>
 
           <div className="flex flex-wrap justify-center gap-4">
-
             <a
               href="/facilities/"
               className="inline-flex items-center gap-2 bg-[#173B2D] text-white font-semibold px-6 py-3 rounded-full hover:bg-[#245640] transition-colors"
@@ -638,7 +614,6 @@ export default function RoomsPage() {
               Contact Hotel
               <ArrowRight size={17} />
             </a>
-
           </div>
         </div>
       </section>
@@ -646,7 +621,6 @@ export default function RoomsPage() {
       {/* Location Section */}
       <section className="bg-[#123B2D] px-4 py-16">
         <div className="max-w-5xl mx-auto text-center text-white">
-
           <div className="w-16 h-16 bg-[#D8B66A] rounded-full flex items-center justify-center mx-auto mb-5">
             <MapPin className="w-8 h-8 text-[#173B2D]" />
           </div>
@@ -673,7 +647,6 @@ export default function RoomsPage() {
             View Hotel Location
             <ArrowRight size={18} />
           </a>
-
         </div>
       </section>
 
@@ -700,7 +673,6 @@ export default function RoomsPage() {
           }}
         />
       )}
-
     </main>
   );
 }
