@@ -59,7 +59,7 @@ const facilities = [
     subtitle: 'Enjoy the Pool Area',
     description:
       'Spend some time at the swimming pool area of Hotel Green Garden, Ludhiana. Please note that pool access is available at an additional charge.',
-    image: '/swimming-pool-ludhiana.webp',
+    image: '/swimming-pool-ludhiana.jpeg',
     imageAlt:
       'Swimming pool area at Hotel Green Garden, Tajpur Road, Ludhiana',
   },
