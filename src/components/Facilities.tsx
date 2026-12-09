@@ -59,7 +59,7 @@ const facilities = [
     subtitle: 'Enjoy the Pool Area',
     description:
       'Spend some time at the swimming pool area of Hotel Green Garden, Ludhiana. Please note that pool access is available at an additional charge.',
-  image: '/swimming-pool-ludhiana.webp',
+    image: '/swimming-pool-ludhiana.jpeg',
     imageAlt:
       'Swimming pool area at Hotel Green Garden, Tajpur Road, Ludhiana',
   },
@@ -120,7 +120,6 @@ export default function Facilities() {
 
   return (
     <main className="min-h-screen bg-[#F5F1E8] text-[#24372D]">
-
       {/* SEO Hero Section */}
       <section className="relative overflow-hidden bg-[#123B2D] px-4 py-20 text-center text-white md:py-28">
         <div
@@ -271,7 +270,6 @@ export default function Facilities() {
                         'Facility image failed to load:',
                         facility.image
                       );
-                      event.currentTarget.style.display = 'none';
                     }}
                   />
 
