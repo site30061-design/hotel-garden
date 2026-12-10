@@ -21,7 +21,7 @@ const facilities = [
     title: 'In-House Restaurant in Ludhiana',
     subtitle: 'Convenient Dining at the Hotel',
     description:
-      'Enjoy convenient dining at the in-house restaurant of Hotel Green Garden, Ludhiana. A dining option for hotel guests, families and visitors during their time at the property.',
+      'Enjoy convenient dining at the in-house restaurant of Hotel Green Garden, Ludhiana. A dining option for hotel guests, families and visitors during their time at our Tajpur Road property.',
     image: '/PROPERTY%20PHOTO.webp',
     imageAlt:
       'Hotel Green Garden property and in-house restaurant in Ludhiana, Punjab',
@@ -29,13 +29,13 @@ const facilities = [
   {
     icon: <CalendarDays className="h-7 w-7" />,
     number: '02',
-    title: 'Banquet Hall for Weddings and Events',
+    title: 'Banquet Hall for Weddings and Events in Ludhiana',
     subtitle: 'Celebrate Your Special Moments',
     description:
-      'Plan weddings, birthday parties, family functions and special occasions at the banquet hall of Hotel Green Garden on Tajpur Road, Ludhiana.',
+      'Looking for a banquet hall in Ludhiana for weddings, birthday parties, family functions or special celebrations? Explore the banquet hall at Hotel Green Garden, Tajpur Road. You can watch our banquet hall video and check guest reviews and customer feedback on Google to learn about visitors’ experiences. Contact our team for event enquiries and booking details.',
     image: '/banquet-hall-1.jpg.webp',
     imageAlt:
-      'Banquet hall at Hotel Green Garden for weddings and celebrations in Ludhiana',
+      'Banquet hall at Hotel Green Garden, a wedding and event venue on Tajpur Road, Ludhiana',
     video: '/banquet-hall-video.mp4.mp4',
     link: '/banquet-hall-ludhiana/',
     linkText: 'Explore Banquet Hall in Ludhiana',
@@ -70,7 +70,7 @@ const facilities = [
     title: 'Garden and Lawn',
     subtitle: 'Relax in Green Surroundings',
     description:
-      'Enjoy the garden and lawn surroundings at Hotel Green Garden. The outdoor setting offers space for relaxation and selected celebrations.',
+      'Enjoy the garden and lawn surroundings at Hotel Green Garden. The outdoor setting offers space for relaxation and selected celebrations in Ludhiana.',
     image: '/LAWN.webp',
     imageAlt:
       'Green garden and outdoor lawn at Hotel Green Garden in Ludhiana',
@@ -81,7 +81,7 @@ const facilities = [
     title: 'Live Singing and Entertainment',
     subtitle: 'Add Something Special to Your Occasion',
     description:
-      'Live singing and entertainment arrangements can add a special touch to celebrations and gatherings at Hotel Green Garden. Contact our team to enquire about arrangements.',
+      'Live singing and entertainment arrangements can add a special touch to celebrations and gatherings at Hotel Green Garden, Ludhiana. Contact our team to enquire about arrangements.',
     image: '/PROPERTY%20PHOTO.webp',
     imageAlt:
       'Hotel Green Garden property for celebrations and entertainment in Ludhiana',
@@ -116,7 +116,7 @@ export default function Facilities() {
   const whatsappNumber = '917814391779';
 
   const whatsappMessage = encodeURIComponent(
-    'Hello Hotel Green Garden, I would like to enquire about your hotel facilities, indoor parking and event arrangements in Ludhiana.'
+    'Hello Hotel Green Garden, I would like to enquire about your hotel facilities, banquet hall, indoor parking and event arrangements in Ludhiana.'
   );
 
   return (
@@ -284,7 +284,7 @@ export default function Facilities() {
                 </div>
 
                 {/* Banquet Hall Video */}
-                {'video' in facility && facility.video && (
+                {'video' in facility && typeof facility.video === 'string' && (
                   <div className="border-t border-[#E8E0D0] bg-[#FFFEFA] p-4">
                     <p className="mb-3 font-serif text-lg font-bold text-[#173B2D]">
                       Watch Our Banquet Hall Video
@@ -303,6 +303,13 @@ export default function Facilities() {
                       />
                       Your browser does not support HTML5 video.
                     </video>
+
+                    <p className="mt-3 text-sm leading-7 text-gray-600">
+                      Explore our banquet hall in Ludhiana through this video.
+                      You can also check guest reviews and customer feedback
+                      on Google to learn about visitors' experiences at
+                      Hotel Green Garden, Tajpur Road.
+                    </p>
                   </div>
                 )}
 
