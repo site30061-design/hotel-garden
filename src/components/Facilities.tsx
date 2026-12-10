@@ -36,6 +36,7 @@ const facilities = [
     image: '/banquet-hall-1.jpg.webp',
     imageAlt:
       'Banquet hall at Hotel Green Garden for weddings and celebrations in Ludhiana',
+    video: '/banquet-hall-video.mp4.mp4',
     link: '/banquet-hall-ludhiana/',
     linkText: 'Explore Banquet Hall in Ludhiana',
   },
@@ -120,6 +121,7 @@ export default function Facilities() {
 
   return (
     <main className="min-h-screen bg-[#F5F1E8] text-[#24372D]">
+
       {/* SEO Hero Section */}
       <section className="relative overflow-hidden bg-[#123B2D] px-4 py-20 text-center text-white md:py-28">
         <div
@@ -258,6 +260,7 @@ export default function Facilities() {
                 key={facility.title}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#E3D7C0] bg-[#FFFEFA] shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
+                {/* Facility Photo */}
                 <div className="relative h-60 overflow-hidden bg-[#E5E0D5]">
                   <img
                     src={facility.image}
@@ -265,7 +268,7 @@ export default function Facilities() {
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     loading="lazy"
                     decoding="async"
-                    onError={(event) => {
+                    onError={() => {
                       console.error(
                         'Facility image failed to load:',
                         facility.image
@@ -280,6 +283,30 @@ export default function Facilities() {
                   </span>
                 </div>
 
+                {/* Banquet Hall Video */}
+                {'video' in facility && facility.video && (
+                  <div className="border-t border-[#E8E0D0] bg-[#FFFEFA] p-4">
+                    <p className="mb-3 font-serif text-lg font-bold text-[#173B2D]">
+                      Watch Our Banquet Hall Video
+                    </p>
+
+                    <video
+                      className="w-full rounded-xl bg-black shadow-md"
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster={facility.image}
+                    >
+                      <source
+                        src={facility.video}
+                        type="video/mp4"
+                      />
+                      Your browser does not support HTML5 video.
+                    </video>
+                  </div>
+                )}
+
+                {/* Facility Details */}
                 <div className="flex flex-1 flex-col p-6">
                   <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E5D6B5] bg-[#F5F1E8] text-[#174B36]">
                     {facility.icon}
