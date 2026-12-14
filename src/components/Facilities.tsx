@@ -12,6 +12,7 @@ import {
   MessageCircle,
   MapPin,
   CarFront,
+  Camera,
 } from 'lucide-react';
 
 const facilities = [
@@ -110,17 +111,28 @@ const facilities = [
     imageAlt:
       'Indoor parking facility at Hotel Green Garden, Tajpur Road, Ludhiana, Punjab',
   },
+  {
+    icon: <Camera className="h-7 w-7" />,
+    number: '09',
+    title: 'Film City & Photoshoot Location in Ludhiana',
+    subtitle: 'Creative Backdrops for Photoshoots',
+    description:
+      'Discover Film City at Hotel Green Garden, Ludhiana, a creative location for photoshoots and video shoots. The photo-friendly backdrops offer an interesting setting for pre-wedding photography, couple shoots, fashion photography, bridal shoots, reels and memorable pictures. Contact our team to enquire about available setups, permissions, charges and booking details.',
+    image: '/film-city-ludhiana.webp',
+    imageAlt:
+      'Film City photoshoot location and photography backdrop at Hotel Green Garden, Ludhiana',
+  },
 ];
 
 export default function Facilities() {
   const whatsappNumber = '917814391779';
 
   const whatsappMessage = encodeURIComponent(
-    'Hello Hotel Green Garden, I would like to enquire about your hotel facilities, banquet hall, indoor parking and event arrangements in Ludhiana.'
+    'Hello Hotel Green Garden, I would like to enquire about your hotel facilities, banquet hall, Film City photoshoot location, indoor parking and event arrangements in Ludhiana.'
   );
 
   const googleMapsReviewsUrl =
-    'https://www.google.com/maps/search/?api=1&query=Hotel%20Green%20Garden%20Tajpur%20Road%20Ludhiana';
+    'https://g.page/r/CY15yI-6IZi4EAE/review';
 
   return (
     <main className="min-h-screen bg-[#F5F1E8] text-[#24372D]">
@@ -151,7 +163,7 @@ export default function Facilities() {
           <h1 className="font-serif text-3xl font-bold leading-tight md:text-6xl">
             Hotel Facilities in Ludhiana
             <span className="mt-3 block text-[#D8B66A]">
-              Dining, Business & Celebrations
+              Dining, Business, Events & Photoshoots
             </span>
           </h1>
 
@@ -161,9 +173,9 @@ export default function Facilities() {
             Discover the facilities at Hotel Green Garden, opposite HDFC Bank
             on Tajpur Road, Ludhiana. Explore our in-house restaurant, indoor
             parking facility, banquet hall, conference room, swimming pool
-            area, garden and lawn. Whether you are planning a hotel stay,
-            business gathering or family celebration, find out more about
-            what our property offers.
+            area, garden, lawn and Film City photoshoot location. Whether you
+            are planning a hotel stay, business gathering, family celebration
+            or photoshoot, find out more about what our property offers.
           </p>
 
           <a
@@ -192,16 +204,16 @@ export default function Facilities() {
 
             <p className="mt-6 text-base leading-8 text-gray-600">
               Whether you are visiting Ludhiana for a hotel stay, planning
-              a family celebration or arranging a business gathering,
-              Hotel Green Garden offers a range of facilities at its
-              Tajpur Road property.
+              a family celebration, arranging a business gathering or looking
+              for a photoshoot location, Hotel Green Garden offers a range
+              of facilities at its Tajpur Road property.
             </p>
 
             <p className="mt-4 text-base leading-8 text-gray-600">
               From comfortable accommodation and dining to indoor parking,
-              event spaces and outdoor surroundings, explore the facilities
-              and contact our team for booking details, availability and
-              access information.
+              event spaces, outdoor surroundings and Film City backdrops,
+              explore the facilities and contact our team for booking details,
+              availability and access information.
             </p>
 
             <a
@@ -250,8 +262,9 @@ export default function Facilities() {
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl leading-7 text-gray-600">
-              Explore the dining, indoor parking, event, business and outdoor
-              facilities available at Hotel Green Garden, Tajpur Road, Ludhiana.
+              Explore the dining, indoor parking, event, business, photoshoot
+              and outdoor facilities available at Hotel Green Garden,
+              Tajpur Road, Ludhiana.
             </p>
 
             <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-[#C5A15D]" />
@@ -306,7 +319,7 @@ export default function Facilities() {
 
                     <p className="mt-3 text-sm leading-7 text-gray-600">
                       Explore our banquet hall in Ludhiana through this video.
-                      You can also visit our Google Maps listing to read guest
+                      You can also visit our Google Reviews page to read guest
                       reviews and customer feedback about Hotel Green Garden,
                       Tajpur Road.
                     </p>
@@ -345,6 +358,14 @@ export default function Facilities() {
                     <p className="mt-4 rounded-xl border border-[#E5D6B5] bg-[#F5F1E8] px-4 py-3 text-xs font-semibold text-[#805F29]">
                       Pool access is available at an additional charge.
                     </p>
+                  )}
+
+                  {facility.title ===
+                    'Film City & Photoshoot Location in Ludhiana' && (
+                    <div className="mt-4 rounded-xl border border-[#E5D6B5] bg-[#F5F1E8] px-4 py-3 text-xs font-semibold leading-6 text-[#805F29]">
+                      Photoshoot and video shoot enquiries are subject to
+                      availability, permissions and applicable charges.
+                    </div>
                   )}
 
                   {facility.link && (
@@ -445,7 +466,8 @@ export default function Facilities() {
           <p className="mx-auto mt-5 max-w-2xl leading-8 text-[#E6E9E4]">
             Contact Hotel Green Garden for room bookings, indoor parking,
             banquet hall enquiries, conference room information, swimming
-            pool access and event arrangements in Ludhiana.
+            pool access, Film City photoshoot enquiries and event arrangements
+            in Ludhiana.
           </p>
 
           <a
