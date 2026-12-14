@@ -32,7 +32,7 @@ const facilities = [
     title: 'Banquet Hall for Weddings and Events in Ludhiana',
     subtitle: 'Celebrate Your Special Moments',
     description:
-      'Looking for a banquet hall in Ludhiana for weddings, birthday parties, family functions or special celebrations? Explore the banquet hall at Hotel Green Garden, Tajpur Road. You can watch our banquet hall video and check guest reviews and customer feedback on Google to learn about visitors’ experiences. Contact our team for event enquiries and booking details.',
+      'Looking for a banquet hall in Ludhiana for weddings, birthday parties, family functions or special celebrations? Explore the banquet hall at Hotel Green Garden, Tajpur Road. Watch our banquet hall video and visit our Google Maps listing to read guest reviews and customer feedback. Contact our team for event enquiries and booking details.',
     image: '/banquet-hall-1.jpg.webp',
     imageAlt:
       'Banquet hall at Hotel Green Garden, a wedding and event venue on Tajpur Road, Ludhiana',
@@ -118,6 +118,9 @@ export default function Facilities() {
   const whatsappMessage = encodeURIComponent(
     'Hello Hotel Green Garden, I would like to enquire about your hotel facilities, banquet hall, indoor parking and event arrangements in Ludhiana.'
   );
+
+  const googleMapsReviewsUrl =
+    'https://www.google.com/maps/search/?api=1&query=Hotel%20Green%20Garden%20Tajpur%20Road%20Ludhiana';
 
   return (
     <main className="min-h-screen bg-[#F5F1E8] text-[#24372D]">
@@ -283,7 +286,7 @@ export default function Facilities() {
                   </span>
                 </div>
 
-                {/* Banquet Hall Video */}
+                {/* Banquet Hall Video and Google Reviews */}
                 {'video' in facility && typeof facility.video === 'string' && (
                   <div className="border-t border-[#E8E0D0] bg-[#FFFEFA] p-4">
                     <p className="mb-3 font-serif text-lg font-bold text-[#173B2D]">
@@ -297,19 +300,26 @@ export default function Facilities() {
                       preload="metadata"
                       poster={facility.image}
                     >
-                      <source
-                        src={facility.video}
-                        type="video/mp4"
-                      />
+                      <source src={facility.video} type="video/mp4" />
                       Your browser does not support HTML5 video.
                     </video>
 
                     <p className="mt-3 text-sm leading-7 text-gray-600">
                       Explore our banquet hall in Ludhiana through this video.
-                      You can also check guest reviews and customer feedback
-                      on Google to learn about visitors' experiences at
-                      Hotel Green Garden, Tajpur Road.
+                      You can also visit our Google Maps listing to read guest
+                      reviews and customer feedback about Hotel Green Garden,
+                      Tajpur Road.
                     </p>
+
+                    <a
+                      href={googleMapsReviewsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#D8B66A] bg-[#F5F1E8] px-5 py-3 text-sm font-bold text-[#173B2D] transition hover:bg-[#EDE7D9]"
+                    >
+                      Read Guest Reviews on Google
+                      <ArrowRight size={17} />
+                    </a>
                   </div>
                 )}
 
