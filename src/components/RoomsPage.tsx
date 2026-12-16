@@ -12,6 +12,7 @@ import {
 
 import BookingModal from './BookingModal';
 import RoomDetailsModal from './RoomDetailsModal';
+import RoomsFAQ from '../components/RoomsFAQ';
 
 interface Room {
   id: number;
@@ -265,7 +266,6 @@ export default function RoomsPage() {
     }
   };
 
-  // Convert the RoomsPage room data to the format expected by RoomDetailsModal.
   const detailsModalRoom = selectedRoom
     ? {
         id: selectedRoom.id,
@@ -484,7 +484,6 @@ export default function RoomsPage() {
                   key={room.id}
                   className="bg-[#FFFEFA] rounded-2xl shadow-md overflow-hidden flex flex-col border border-[#E3D7C0] hover:shadow-xl transition-all duration-300"
                 >
-                  {/* Room Photograph */}
                   <div className="relative h-60 bg-gray-200 overflow-hidden">
                     <img
                       src={room.image}
@@ -517,7 +516,6 @@ export default function RoomsPage() {
                     )}
                   </div>
 
-                  {/* Room Information */}
                   <div className="p-6 flex flex-col flex-1">
                     <h3 className="text-xl font-bold text-[#173B2D] mb-2">
                       {room.name}
@@ -532,7 +530,6 @@ export default function RoomsPage() {
                       <span>Up to {room.maxGuests} guests</span>
                     </div>
 
-                    {/* Room Price */}
                     <div className="bg-[#F5F1E8] rounded-xl p-4 mb-4 border border-[#E9DFC9]">
                       <p className="text-xs text-gray-500 uppercase tracking-wider">
                         {breakfast[room.id]
@@ -558,7 +555,6 @@ export default function RoomsPage() {
                       )}
                     </div>
 
-                    {/* Optional Breakfast */}
                     <button
                       type="button"
                       onClick={() => toggleBreakfast(room.id)}
@@ -574,7 +570,6 @@ export default function RoomsPage() {
                         : '+ Add Breakfast ₹200/night'}
                     </button>
 
-                    {/* Room Actions */}
                     <div className="flex gap-3 mt-auto">
                       <button
                         type="button"
@@ -602,6 +597,9 @@ export default function RoomsPage() {
           </div>
         </div>
       </section>
+
+      {/* Frequently Asked Questions */}
+      <RoomsFAQ />
 
       {/* Hotel Facilities Internal Links */}
       <section className="bg-[#FFFEFA] px-4 py-14">
