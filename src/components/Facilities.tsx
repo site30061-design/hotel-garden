@@ -229,8 +229,11 @@ export default function Facilities() {
             <img
               src="/PROPERTY%20PHOTO.webp"
               alt="Hotel Green Garden hotel property on Tajpur Road in Ludhiana"
+              width={1200}
+              height={800}
               className="h-72 w-full rounded-2xl object-cover md:h-80"
               loading="lazy"
+              fetchPriority="low"
               decoding="async"
             />
 
@@ -281,14 +284,18 @@ export default function Facilities() {
                   <img
                     src={facility.image}
                     alt={facility.imageAlt}
+                    width={1200}
+                    height={800}
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     loading="lazy"
+                    fetchPriority="low"
                     decoding="async"
-                    onError={() => {
+                    onError={(event) => {
                       console.error(
                         'Facility image failed to load:',
                         facility.image
                       );
+                      event.currentTarget.style.visibility = 'hidden';
                     }}
                   />
 
