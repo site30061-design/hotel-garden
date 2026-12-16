@@ -85,7 +85,12 @@ export default function WeddingEvents() {
           <img
             src="/banquet-hall-ludhiana.webp"
             alt="Hotel Green Garden banquet hall in Ludhiana"
+            width={1920}
+            height={1080}
             className="w-full h-full object-cover opacity-35"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
           />
         </div>
 
@@ -171,12 +176,24 @@ export default function WeddingEvents() {
                 key={event.title}
                 className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow"
               >
-                <img
-                  src={event.image}
-                  alt={event.alt}
-                  loading="lazy"
-                  className="w-full h-52 object-cover"
-                />
+                <div className="h-52 overflow-hidden bg-slate-100">
+                  <img
+                    src={event.image}
+                    alt={event.alt}
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    fetchPriority="low"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      console.error(
+                        'Event image failed to load:',
+                        event.image
+                      );
+                    }}
+                  />
+                </div>
 
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-slate-900 mb-3">
@@ -278,19 +295,31 @@ export default function WeddingEvents() {
           </div>
 
           <div className="space-y-5">
-            <img
-              src="/LAWN.webp"
-              alt="Garden and lawn area at Hotel Green Garden Ludhiana"
-              loading="lazy"
-              className="w-full h-72 object-cover rounded-2xl shadow-md"
-            />
+            <div className="h-72 overflow-hidden rounded-2xl bg-slate-100 shadow-md">
+              <img
+                src="/LAWN.webp"
+                alt="Garden and lawn area at Hotel Green Garden Ludhiana"
+                width={1200}
+                height={800}
+                loading="lazy"
+                fetchPriority="low"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            </div>
 
-            <img
-              src="/banquet-hall-ludhiana.webp"
-              alt="Banquet hall at Hotel Green Garden Ludhiana"
-              loading="lazy"
-              className="w-full h-64 object-cover rounded-2xl shadow-md"
-            />
+            <div className="h-64 overflow-hidden rounded-2xl bg-slate-100 shadow-md">
+              <img
+                src="/banquet-hall-ludhiana.webp"
+                alt="Banquet hall at Hotel Green Garden Ludhiana"
+                width={1200}
+                height={800}
+                loading="lazy"
+                fetchPriority="low"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
