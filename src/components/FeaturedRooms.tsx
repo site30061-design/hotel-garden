@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Sparkles,
 } from 'lucide-react';
+
 import { supabase } from '../lib/supabase';
 import RoomDetailsModal from './RoomDetailsModal';
 import BookingModal from './BookingModal';
@@ -33,45 +34,7 @@ export default function FeaturedRooms() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    fetchRooms();
-  }, []);
-
-  const fetchRooms = async () => {
-    setLoading(true);
-    setError('');
-
-    try {
-      const { data, error } = await supabase
-        .from('rooms')
-        .select('*');
-
-      if (error) {
-        console.error('Error fetching rooms:', error);
-        setError('Unable to load rooms. Please try again later.');
-        return;
-      }
-
-      const sortedRooms = ((data || []) as FeaturedRoom[])
-        .map((room) => getUpdatedRoom(room))
-        .sort((a, b) =>
-          String(a.room_number || '').localeCompare(
-            String(b.room_number || ''),
-            undefined,
-            { numeric: true }
-          )
-        );
-
-      setRooms(sortedRooms);
-    } catch (err) {
-      console.error('Unexpected room loading error:', err);
-      setError('Unable to load rooms. Please try again later.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // OFFICIAL HOTEL GREEN GARDEN ROOM PRICING
+  // Official room categories and prices.
   const getUpdatedRoom = (
     room: FeaturedRoom
   ): FeaturedRoom => {
@@ -116,7 +79,7 @@ export default function FeaturedRooms() {
     return room;
   };
 
-  // OFFICIAL ROOM PHOTO MAPPING
+  // Official room photo mapping.
   const getBestImage = (room: FeaturedRoom): string => {
     const roomNumber = Number(room.room_number);
 
@@ -136,13 +99,24 @@ export default function FeaturedRooms() {
 
     if (
       Array.isArray(room.gallery_images) &&
-      room.gallery_images.length > 0 &&
-      room.gallery_images[0]
+      room.gallery_images.length > 0
     ) {
-      return room.gallery_images[0];
+      const firstGalleryImage = room.gallery_images.find(
+        (image) =>
+          typeof image === 'string' && image.trim().length > 0
+      );
+
+      if (firstGalleryImage) return firstGalleryImage;
     }
 
-    return room.image_url || FALLBACK_ROOM_IMAGE;
+    if (
+      room.image_url &&
+      room.image_url.trim().length > 0
+    ) {
+      return room.image_url;
+    }
+
+    return FALLBACK_ROOM_IMAGE;
   };
 
   const getRoomTitle = (room: FeaturedRoom) => {
@@ -155,6 +129,7 @@ export default function FeaturedRooms() {
 
   const getRoomAlt = (room: FeaturedRoom) => {
     const title = getRoomTitle(room);
+
     const roomNumber = room.room_number
       ? `Room ${room.room_number}`
       : '';
@@ -174,6 +149,69 @@ export default function FeaturedRooms() {
     return `Enjoy a comfortable ${type} stay at Hotel Green Garden, Tajpur Road, Ludhiana. Contact our hotel for room details and availability.`;
   };
 
+  // Fetch room information from Supabase.
+  const fetchRooms = async () => {
+    setLoading(true);
+    setError('');
+
+    try {
+      const { data, error } = await supabase
+        .from('rooms')
+        .select('*');
+
+      if (error) {
+        console.error('Error fetching rooms:', error);
+        setError(
+          'Unable to load rooms. Please try again later.'
+        );
+        return;
+      }
+
+      const sortedRooms = ((data || []) as FeaturedRoom[])
+        .map((room) => getUpdatedRoom(room))
+        .sort((a, b) =>
+          String(a.room_number || '').localeCompare(
+            String(b.room_number || ''),
+            undefined,
+            { numeric: true }
+          )
+        );
+
+      setRooms(sortedRooms);
+    } catch (err) {
+      console.error('Unexpected room loading error:', err);
+
+      setError(
+        'Unable to load rooms. Please try again later.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchRooms();
+  }, []);
+
+  // Always pass the card's selected image to the details modal.
+  const openRoomDetails = (room: FeaturedRoom) => {
+    setSelectedRoom({
+      ...room,
+      image_url: getBestImage(room),
+    });
+  };
+
+  const handleCardImageError = (
+    e: React.SyntheticEvent<HTMLImageElement>
+  ) => {
+    const image = e.currentTarget;
+
+    if (image.dataset.fallback !== 'true') {
+      image.dataset.fallback = 'true';
+      image.src = FALLBACK_ROOM_IMAGE;
+    }
+  };
+
   return (
     <section
       className="relative overflow-hidden bg-[#f7f5ef] py-20 md:py-28"
@@ -184,6 +222,8 @@ export default function FeaturedRooms() {
       <div className="pointer-events-none absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-[#173d32]/5 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        {/* Section Heading */}
         <div className="mx-auto mb-14 max-w-3xl text-center">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#c5a66b]/40 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#9a7841]">
             <Sparkles size={15} aria-hidden="true" />
@@ -210,10 +250,12 @@ export default function FeaturedRooms() {
           </p>
         </div>
 
+        {/* Loading State */}
         {loading ? (
           <div
             className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
             aria-label="Loading hotel rooms"
+            aria-busy="true"
           >
             {[1, 2, 3, 4, 5, 6].map((item) => (
               <div
@@ -228,6 +270,7 @@ export default function FeaturedRooms() {
             role="alert"
           >
             <p>{error}</p>
+
             <button
               type="button"
               onClick={fetchRooms}
@@ -242,6 +285,7 @@ export default function FeaturedRooms() {
             Please contact Hotel Green Garden for bookings.
           </div>
         ) : (
+          /* Room Cards */
           <div className="grid items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {rooms.map((room) => {
               const isAvailable =
@@ -257,26 +301,17 @@ export default function FeaturedRooms() {
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e7e0d2] bg-white shadow-[0_12px_40px_rgba(23,61,50,0.07)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_22px_55px_rgba(23,61,50,0.15)]"
                   aria-label={`${roomTitle} at Hotel Green Garden`}
                 >
+                  {/* Room Image */}
                   <div className="relative h-64 overflow-hidden bg-[#e9e5dc]">
                     <img
                       src={roomImage}
                       alt={roomAlt}
-                      width="800"
-                      height="600"
+                      width={800}
+                      height={600}
                       loading="lazy"
-                      fetchPriority="low"
                       decoding="async"
-                      onError={(e) => {
-                        const image = e.currentTarget;
-
-                        if (
-                          !image.dataset.fallback &&
-                          !image.src.endsWith(FALLBACK_ROOM_IMAGE)
-                        ) {
-                          image.dataset.fallback = 'true';
-                          image.src = FALLBACK_ROOM_IMAGE;
-                        }
-                      }}
+                      fetchPriority="low"
+                      onError={handleCardImageError}
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
 
@@ -312,6 +347,7 @@ export default function FeaturedRooms() {
                     </div>
                   </div>
 
+                  {/* Room Information */}
                   <div className="flex flex-grow flex-col p-6">
                     <p className="mb-5 flex-grow text-sm leading-7 text-[#70736c]">
                       {getRoomDescription(room)}
@@ -336,20 +372,27 @@ export default function FeaturedRooms() {
                       </div>
 
                       <div className="flex items-center gap-2 text-xs font-medium text-[#55765f]">
-                        <CheckCircle2 size={16} aria-hidden="true" />
+                        <CheckCircle2
+                          size={16}
+                          aria-hidden="true"
+                        />
                         Comfortable Stay
                       </div>
                     </div>
 
+                    {/* Action Buttons */}
                     <div className="mt-auto flex gap-3">
                       <button
                         type="button"
-                        onClick={() => setSelectedRoom(room)}
+                        onClick={() => openRoomDetails(room)}
                         aria-label={`View details of ${roomTitle}`}
                         className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#173d32] bg-white px-3 py-3 text-sm font-semibold text-[#173d32] transition-all duration-300 hover:bg-[#173d32] hover:text-white"
                       >
                         View More
-                        <ArrowRight size={16} aria-hidden="true" />
+                        <ArrowRight
+                          size={16}
+                          aria-hidden="true"
+                        />
                       </button>
 
                       <button
@@ -379,6 +422,7 @@ export default function FeaturedRooms() {
           </div>
         )}
 
+        {/* All Rooms Internal Link */}
         <div className="mt-14 text-center">
           <p className="mb-5 text-sm text-[#77786f]">
             Explore all 17 rooms at Hotel Green Garden,
@@ -391,11 +435,12 @@ export default function FeaturedRooms() {
             aria-label="Explore all hotel rooms in Ludhiana"
           >
             Explore All Rooms
-            <ArrowRight size={17} />
+            <ArrowRight size={17} aria-hidden="true" />
           </a>
         </div>
       </div>
 
+      {/* Room Details Modal */}
       {selectedRoom && (
         <RoomDetailsModal
           room={selectedRoom}
@@ -407,6 +452,7 @@ export default function FeaturedRooms() {
         />
       )}
 
+      {/* Booking Modal */}
       {bookingRoom && (
         <BookingModal
           room={bookingRoom}
