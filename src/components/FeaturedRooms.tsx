@@ -22,6 +22,8 @@ interface FeaturedRoom {
   available_rooms?: number | string;
 }
 
+const FALLBACK_ROOM_IMAGE = '/room-view-2.png';
+
 export default function FeaturedRooms() {
   const [rooms, setRooms] = useState<FeaturedRoom[]>([]);
   const [selectedRoom, setSelectedRoom] =
@@ -140,7 +142,7 @@ export default function FeaturedRooms() {
       return room.gallery_images[0];
     }
 
-    return room.image_url || '/hotel-room.jpg';
+    return room.image_url || FALLBACK_ROOM_IMAGE;
   };
 
   const getRoomTitle = (room: FeaturedRoom) => {
@@ -241,15 +243,13 @@ export default function FeaturedRooms() {
           </div>
         ) : (
           <div className="grid items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {rooms.map((room, index) => {
+            {rooms.map((room) => {
               const isAvailable =
                 Number(room.available_rooms) > 0;
 
               const roomTitle = getRoomTitle(room);
               const roomImage = getBestImage(room);
               const roomAlt = getRoomAlt(room);
-
-              const isPriorityImage = index < 3;
 
               return (
                 <article
@@ -263,18 +263,18 @@ export default function FeaturedRooms() {
                       alt={roomAlt}
                       width="800"
                       height="600"
-                      loading={isPriorityImage ? 'eager' : 'lazy'}
-                      fetchPriority={index === 0 ? 'high' : 'auto'}
+                      loading="lazy"
+                      fetchPriority="low"
                       decoding="async"
                       onError={(e) => {
                         const image = e.currentTarget;
 
                         if (
                           !image.dataset.fallback &&
-                          !image.src.endsWith('/hotel-room.jpg')
+                          !image.src.endsWith(FALLBACK_ROOM_IMAGE)
                         ) {
                           image.dataset.fallback = 'true';
-                          image.src = '/hotel-room.jpg';
+                          image.src = FALLBACK_ROOM_IMAGE;
                         }
                       }}
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
