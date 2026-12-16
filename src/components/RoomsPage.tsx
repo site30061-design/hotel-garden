@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import type { SyntheticEvent } from 'react';
 import {
   Users,
   Hotel,
@@ -24,6 +25,14 @@ interface Room {
   available: boolean;
 }
 
+interface BookingRoom extends Room {
+  selectedAmenitiesList: {
+    name: string;
+    price: number;
+    included: boolean;
+  }[];
+}
+
 const placeholderImage = '/room-view-2.png';
 
 const roomData: Room[] = [
@@ -34,7 +43,8 @@ const roomData: Room[] = [
     duration: 'night',
     image: '/ROOM%20NO%20201.JPG',
     galleryImages: ['/ROOM%20NO%20201.JPG'],
-    description: 'A comfortable Standard Room at Hotel Green Garden, Ludhiana, suitable for guests looking for a convenient and relaxing stay.',
+    description:
+      'A comfortable Standard Room at Hotel Green Garden, Ludhiana, suitable for guests looking for a convenient and relaxing stay.',
     maxGuests: 2,
     available: true
   },
@@ -45,7 +55,8 @@ const roomData: Room[] = [
     duration: 'night',
     image: '/ROOM%20NO%20202.JPG',
     galleryImages: ['/ROOM%20NO%20202.JPG'],
-    description: 'Enjoy a comfortable stay in Standard Room 202 at Hotel Green Garden on Tajpur Road, Ludhiana.',
+    description:
+      'Enjoy a comfortable stay in Standard Room 202 at Hotel Green Garden on Tajpur Road, Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -56,7 +67,8 @@ const roomData: Room[] = [
     duration: 'night',
     image: '/room-no-203.webp',
     galleryImages: ['/room-no-203.webp'],
-    description: 'Standard Room 203 offers a practical accommodation option for visitors to Ludhiana.',
+    description:
+      'Standard Room 203 offers a practical accommodation option for visitors to Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -67,7 +79,8 @@ const roomData: Room[] = [
     duration: 'night',
     image: '/room-no-204.webp',
     galleryImages: ['/room-no-204.webp'],
-    description: 'Choose Standard Room 204 for a comfortable hotel stay at Hotel Green Garden, Tajpur Road.',
+    description:
+      'Choose Standard Room 204 for a comfortable hotel stay at Hotel Green Garden, Tajpur Road.',
     maxGuests: 2,
     available: true
   },
@@ -78,7 +91,8 @@ const roomData: Room[] = [
     duration: 'night',
     image: '/Room%20No%20205.jpeg',
     galleryImages: ['/Room%20No%20205.jpeg'],
-    description: 'Deluxe Room 205 provides a comfortable accommodation choice for families and travellers visiting Ludhiana.',
+    description:
+      'Deluxe Room 205 provides a comfortable accommodation choice for families and travellers visiting Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -89,7 +103,8 @@ const roomData: Room[] = [
     duration: 'night',
     image: '/Room%20No%20206.png',
     galleryImages: ['/Room%20No%20206.png'],
-    description: 'Relax in Deluxe Room 206 at Hotel Green Garden, conveniently located on Tajpur Road, Ludhiana.',
+    description:
+      'Relax in Deluxe Room 206 at Hotel Green Garden, conveniently located on Tajpur Road, Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -100,7 +115,8 @@ const roomData: Room[] = [
     duration: 'night',
     image: '/Room%20No%20207.jpeg',
     galleryImages: ['/Room%20No%20207.jpeg'],
-    description: 'Deluxe Room 207 is one of the accommodation options available at Hotel Green Garden, Ludhiana.',
+    description:
+      'Deluxe Room 207 is one of the accommodation options available at Hotel Green Garden, Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -111,7 +127,8 @@ const roomData: Room[] = [
     duration: 'night',
     image: '/ROOM%20NO%20208.JPG',
     galleryImages: ['/ROOM%20NO%20208.JPG'],
-    description: 'Explore Deluxe Room 208 for a comfortable stay at our hotel on Tajpur Road.',
+    description:
+      'Explore Deluxe Room 208 for a comfortable stay at our hotel on Tajpur Road.',
     maxGuests: 2,
     available: true
   },
@@ -122,7 +139,8 @@ const roomData: Room[] = [
     duration: 'night',
     image: '/Room%20No%20209.jpeg',
     galleryImages: ['/Room%20No%20209.jpeg'],
-    description: 'Deluxe Room 209 offers another comfortable room option for guests staying in Ludhiana.',
+    description:
+      'Deluxe Room 209 offers another comfortable room option for guests staying in Ludhiana.',
     maxGuests: 2,
     available: true
   },
@@ -133,11 +151,11 @@ const roomData: Room[] = [
     duration: 'night',
     image: '/Room%20No%20210.jpg',
     galleryImages: ['/Room%20No%20210.jpg'],
-    description: 'Book Deluxe Room 210 at Hotel Green Garden for your visit to Tajpur Road, Ludhiana.',
+    description:
+      'Book Deluxe Room 210 at Hotel Green Garden for your visit to Tajpur Road, Ludhiana.',
     maxGuests: 2,
     available: true
   },
-
   ...Array.from({ length: 7 }, (_, index): Room => {
     const roomNumber = 211 + index;
     const isPremium = roomNumber >= 216;
@@ -200,16 +218,15 @@ const roomCategories = [
 ];
 
 export default function RoomsPage() {
-  // Rooms are available immediately; no extra useEffect render is needed.
   const [rooms] = useState<Room[]>(roomData);
 
-  const [selectedRoom, setSelectedRoom] = useState<any>(null);
+  const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
+  const [bookingRoom, setBookingRoom] = useState<BookingRoom | null>(null);
+
   const [showBookingModal, setShowBookingModal] = useState(false);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
 
-  const [breakfast, setBreakfast] = useState<{
-    [roomId: number]: boolean;
-  }>({});
+  const [breakfast, setBreakfast] = useState<Record<number, boolean>>({});
 
   const toggleBreakfast = (roomId: number) => {
     setBreakfast(prev => ({
@@ -219,10 +236,11 @@ export default function RoomsPage() {
   };
 
   const handleBookNow = (room: Room) => {
-    setSelectedRoom({
+    const includeBreakfast = !!breakfast[room.id];
+
+    setBookingRoom({
       ...room,
-      basePrice: room.basePrice,
-      selectedAmenitiesList: breakfast[room.id]
+      selectedAmenitiesList: includeBreakfast
         ? [
             {
               name: 'Breakfast',
@@ -236,9 +254,8 @@ export default function RoomsPage() {
     setShowBookingModal(true);
   };
 
-  // Prevent repeated fallback attempts if an image fails.
   const handleImageError = (
-    event: React.SyntheticEvent<HTMLImageElement>
+    event: SyntheticEvent<HTMLImageElement>
   ) => {
     const img = event.currentTarget;
 
@@ -247,6 +264,28 @@ export default function RoomsPage() {
       img.src = placeholderImage;
     }
   };
+
+  // Convert the RoomsPage room data to the format expected by RoomDetailsModal.
+  const detailsModalRoom = selectedRoom
+    ? {
+        id: selectedRoom.id,
+        room_number: selectedRoom.id,
+        room_name: selectedRoom.name,
+        room_type:
+          selectedRoom.id <= 204
+            ? 'Standard'
+            : selectedRoom.id <= 210
+              ? 'Deluxe'
+              : selectedRoom.id <= 215
+                ? 'Luxury Suite'
+                : 'Premium',
+        description: selectedRoom.description,
+        image_url: selectedRoom.image,
+        gallery_images: selectedRoom.galleryImages,
+        price_per_night: selectedRoom.basePrice,
+        available_rooms: selectedRoom.available ? 1 : 0
+      }
+    : null;
 
   return (
     <main className="min-h-screen bg-[#F5F1E8] text-[#24372D]">
@@ -394,9 +433,7 @@ export default function RoomsPage() {
                 <p className="text-2xl font-bold text-[#173B2D]">
                   ₹{category.price.toLocaleString('en-IN')}
                 </p>
-                <p className="text-xs text-gray-500">
-                  Per night
-                </p>
+                <p className="text-xs text-gray-500">Per night</p>
               </div>
             </div>
           ))}
@@ -447,7 +484,7 @@ export default function RoomsPage() {
                   key={room.id}
                   className="bg-[#FFFEFA] rounded-2xl shadow-md overflow-hidden flex flex-col border border-[#E3D7C0] hover:shadow-xl transition-all duration-300"
                 >
-                  {/* Optimized Room Photograph */}
+                  {/* Room Photograph */}
                   <div className="relative h-60 bg-gray-200 overflow-hidden">
                     <img
                       src={room.image}
@@ -455,7 +492,6 @@ export default function RoomsPage() {
                       width={800}
                       height={600}
                       loading="lazy"
-                      fetchPriority="low"
                       decoding="async"
                       draggable={false}
                       className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
@@ -522,7 +558,7 @@ export default function RoomsPage() {
                       )}
                     </div>
 
-                    {/* Optional Breakfast Selection */}
+                    {/* Optional Breakfast */}
                     <button
                       type="button"
                       onClick={() => toggleBreakfast(room.id)}
@@ -645,10 +681,10 @@ export default function RoomsPage() {
       </section>
 
       {/* Booking Modal */}
-      {showBookingModal && selectedRoom && (
+      {showBookingModal && bookingRoom && (
         <BookingModal
-          room={selectedRoom}
-          selectedAmenities={selectedRoom.selectedAmenitiesList || []}
+          room={bookingRoom}
+          selectedAmenities={bookingRoom.selectedAmenitiesList}
           checkIn=""
           checkOut=""
           guests={2}
@@ -657,11 +693,11 @@ export default function RoomsPage() {
       )}
 
       {/* Room Details Modal */}
-      {showDetailsModal && selectedRoom && (
+      {showDetailsModal && selectedRoom && detailsModalRoom && (
         <RoomDetailsModal
-          room={selectedRoom}
+          room={detailsModalRoom}
           onClose={() => setShowDetailsModal(false)}
-          onBookNow={() => {
+          onBook={() => {
             setShowDetailsModal(false);
             handleBookNow(selectedRoom);
           }}
