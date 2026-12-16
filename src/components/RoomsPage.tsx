@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   Users,
   Hotel,
@@ -142,7 +142,6 @@ const roomData: Room[] = [
     const roomNumber = 211 + index;
     const isPremium = roomNumber >= 216;
 
-    // OFFICIAL ROOM PHOTO MAPPING
     const roomImages: Record<number, string> = {
       211: '/ROOM%20NO%20211.jpg.PNG',
       212: '/ROOM%20NO%20212.jpg.PNG',
@@ -153,8 +152,7 @@ const roomData: Room[] = [
       217: '/ROOM%20NO%20217.jpg.PNG'
     };
 
-    const roomImage =
-      roomImages[roomNumber] || placeholderImage;
+    const roomImage = roomImages[roomNumber] || placeholderImage;
 
     return {
       id: roomNumber,
@@ -202,7 +200,9 @@ const roomCategories = [
 ];
 
 export default function RoomsPage() {
-  const [rooms, setRooms] = useState<Room[]>([]);
+  // Rooms are available immediately; no extra useEffect render is needed.
+  const [rooms] = useState<Room[]>(roomData);
+
   const [selectedRoom, setSelectedRoom] = useState<any>(null);
   const [showBookingModal, setShowBookingModal] = useState(false);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
@@ -211,10 +211,6 @@ export default function RoomsPage() {
     [roomId: number]: boolean;
   }>({});
 
-  useEffect(() => {
-    setRooms(roomData);
-  }, []);
-
   const toggleBreakfast = (roomId: number) => {
     setBreakfast(prev => ({
       ...prev,
@@ -222,8 +218,6 @@ export default function RoomsPage() {
     }));
   };
 
-  // Breakfast remains a separate optional charge.
-  // Do not add breakfast to the original room base price here.
   const handleBookNow = (room: Room) => {
     setSelectedRoom({
       ...room,
@@ -240,6 +234,18 @@ export default function RoomsPage() {
     });
 
     setShowBookingModal(true);
+  };
+
+  // Prevent repeated fallback attempts if an image fails.
+  const handleImageError = (
+    event: React.SyntheticEvent<HTMLImageElement>
+  ) => {
+    const img = event.currentTarget;
+
+    if (!img.dataset.fallback) {
+      img.dataset.fallback = 'true';
+      img.src = placeholderImage;
+    }
   };
 
   return (
@@ -305,11 +311,9 @@ export default function RoomsPage() {
             <div className="w-14 h-14 rounded-full bg-[#EAF0E9] flex items-center justify-center mx-auto mb-4">
               <Hotel className="w-7 h-7 text-[#174C37]" />
             </div>
-
             <h2 className="font-bold text-xl text-[#183D2E]">
               17 Hotel Rooms
             </h2>
-
             <p className="text-sm text-gray-600 mt-2">
               Room numbers 201 to 217
             </p>
@@ -319,11 +323,9 @@ export default function RoomsPage() {
             <div className="w-14 h-14 rounded-full bg-[#F5EEDC] flex items-center justify-center mx-auto mb-4">
               <Leaf className="w-7 h-7 text-[#B18A43]" />
             </div>
-
             <h2 className="font-bold text-xl text-[#183D2E]">
               Garden View Options
             </h2>
-
             <p className="text-sm text-gray-600 mt-2">
               Explore our garden view accommodation options
             </p>
@@ -333,11 +335,9 @@ export default function RoomsPage() {
             <div className="w-14 h-14 rounded-full bg-[#EAF0E9] flex items-center justify-center mx-auto mb-4">
               <Sparkles className="w-7 h-7 text-[#174C37]" />
             </div>
-
             <h2 className="font-bold text-xl text-[#183D2E]">
               Premium Rooms
             </h2>
-
             <p className="text-sm text-gray-600 mt-2">
               Rooms 216 and 217
             </p>
@@ -394,7 +394,6 @@ export default function RoomsPage() {
                 <p className="text-2xl font-bold text-[#173B2D]">
                   ₹{category.price.toLocaleString('en-IN')}
                 </p>
-
                 <p className="text-xs text-gray-500">
                   Per night
                 </p>
@@ -448,24 +447,19 @@ export default function RoomsPage() {
                   key={room.id}
                   className="bg-[#FFFEFA] rounded-2xl shadow-md overflow-hidden flex flex-col border border-[#E3D7C0] hover:shadow-xl transition-all duration-300"
                 >
-                  {/* Room Photograph */}
+                  {/* Optimized Room Photograph */}
                   <div className="relative h-60 bg-gray-200 overflow-hidden">
                     <img
                       src={room.image}
                       alt={`${room.name} at Hotel Green Garden, Tajpur Road, Ludhiana, Punjab`}
-                      width="800"
-                      height="600"
-                      className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                      width={800}
+                      height={600}
                       loading="lazy"
+                      fetchPriority="low"
                       decoding="async"
-                      onError={(e) => {
-                        const img = e.currentTarget;
-
-                        if (!img.dataset.fallback) {
-                          img.dataset.fallback = 'true';
-                          img.src = placeholderImage;
-                        }
-                      }}
+                      draggable={false}
+                      className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                      onError={handleImageError}
                     />
 
                     <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10 pointer-events-none" />
