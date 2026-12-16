@@ -52,7 +52,6 @@ const getLocalDate = (date: Date) => {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
-
   return `${year}-${month}-${day}`;
 };
 
@@ -95,7 +94,13 @@ export default function Hero({ onSearch }: HeroProps) {
 
   const today = getLocalDate(new Date());
 
-  // Preload the next slideshow image and show it only when ready.
+  // Preload the first hero image and the next slideshow image.
+  useEffect(() => {
+    const firstImage = new Image();
+    firstImage.src = images[0].src;
+  }, []);
+
+  // Load the next slide before displaying it.
   useEffect(() => {
     let cancelled = false;
     let imageReady = false;
@@ -105,7 +110,7 @@ export default function Hero({ onSearch }: HeroProps) {
     const nextImage = new Image();
 
     const showNextImage = () => {
-      if (!cancelled && timerFinished) {
+      if (!cancelled && timerFinished && imageReady) {
         setCurrentImageIndex(nextIndex);
       }
     };
@@ -125,9 +130,11 @@ export default function Hero({ onSearch }: HeroProps) {
     const timer = window.setTimeout(() => {
       timerFinished = true;
 
-      if (imageReady || nextImage.complete) {
-        showNextImage();
+      if (nextImage.complete) {
+        imageReady = true;
       }
+
+      showNextImage();
     }, 5000);
 
     return () => {
@@ -270,8 +277,8 @@ export default function Hero({ onSearch }: HeroProps) {
           key={currentImage.src}
           src={currentImage.src}
           alt={currentImage.alt}
-          loading="eager"
-          fetchPriority={currentImageIndex === 0 ? 'high' : 'auto'}
+          loading={currentImageIndex === 0 ? 'eager' : 'lazy'}
+          fetchPriority={currentImageIndex === 0 ? 'high' : 'low'}
           decoding="async"
           width="1600"
           height="900"
@@ -556,6 +563,8 @@ export default function Hero({ onSearch }: HeroProps) {
               alt="Conference room at Hotel Green Garden, Ludhiana for business meetings and professional gatherings"
               loading="lazy"
               decoding="async"
+              width="1200"
+              height="700"
               className="w-full h-[250px] sm:h-[380px] md:h-[480px] object-cover object-center"
             />
 
