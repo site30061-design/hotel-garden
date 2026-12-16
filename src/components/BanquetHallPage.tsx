@@ -16,12 +16,19 @@ export default function BanquetHallPage() {
 
   const whatsappLink = `https://wa.me/917814391779?text=${whatsappMessage}`;
 
+  const handleImageError = (
+    event: React.SyntheticEvent<HTMLImageElement>
+  ) => {
+    console.error('Banquet image failed to load:', event.currentTarget.src);
+  };
+
   return (
     <main className="min-h-screen bg-[#F5F1E8] text-[#24372D]">
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-[#123B2D] px-4 py-20 text-center text-white md:py-28">
-        <div className="absolute inset-0 opacity-10"
+        <div
+          className="absolute inset-0 opacity-10"
           style={{
             backgroundImage:
               'radial-gradient(circle at 15% 20%, #D8B66A 0, transparent 35%), radial-gradient(circle at 85% 80%, #D8B66A 0, transparent 30%)',
@@ -102,6 +109,12 @@ export default function BanquetHallPage() {
               src="/banquet-hall-1.jpg.webp"
               alt="Banquet hall at Hotel Green Garden in Ludhiana"
               className="h-72 w-full rounded-2xl object-cover md:h-96"
+              width={1200}
+              height={800}
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
+              onError={handleImageError}
             />
           </div>
         </div>
@@ -183,14 +196,24 @@ export default function BanquetHallPage() {
             src="/banquet-hall-1.jpg.webp"
             alt="Hotel Green Garden banquet hall in Ludhiana"
             className="h-72 w-full rounded-2xl border border-[#DCC99F] object-cover shadow-md"
+            width={1200}
+            height={800}
             loading="lazy"
+            decoding="async"
+            fetchPriority="low"
+            onError={handleImageError}
           />
 
           <img
             src="/BANQUET%20HALL.webp"
             alt="Banquet hall venue for celebrations at Hotel Green Garden"
             className="h-72 w-full rounded-2xl border border-[#DCC99F] object-cover shadow-md"
+            width={1200}
+            height={800}
             loading="lazy"
+            decoding="async"
+            fetchPriority="low"
+            onError={handleImageError}
           />
         </div>
       </section>
