@@ -1,7 +1,13 @@
 
 import { useState, useRef } from 'react';
 import type { FormEvent } from 'react';
-import { Mail, Phone, MapPin, Send, MessageCircle } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  MessageCircle,
+} from 'lucide-react';
 import emailjs from '@emailjs/browser';
 
 const EMAILJS_SERVICE_ID = 'service_12y6xre';
@@ -10,37 +16,60 @@ const EMAILJS_PUBLIC_KEY = 'bsmrGxOAEmpS7_WtU';
 
 export default function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
-  const sendEmail = (e: FormEvent<HTMLFormElement>) => {
+  const sendEmail = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!formRef.current) return;
+    if (!formRef.current || isSubmitting) return;
 
     setIsSubmitting(true);
     setSubmitError('');
     setSubmitSuccess(false);
 
-    emailjs
-      .sendForm(
+    try {
+      const response = await emailjs.sendForm(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
         formRef.current,
-        EMAILJS_PUBLIC_KEY
-      )
-      .then(() => {
-        setSubmitSuccess(true);
-        formRef.current?.reset();
-      })
-      .catch((error) => {
-        console.error('Email sending error:', error);
-        setSubmitError('Failed to send your message. Please try again or contact us by phone.');
-      })
-      .finally(() => {
-        setIsSubmitting(false);
-      });
+        {
+          publicKey: EMAILJS_PUBLIC_KEY,
+        }
+      );
+
+      console.log('EmailJS Success:', response.status, response.text);
+
+      setSubmitSuccess(true);
+      formRef.current.reset();
+    } catch (error: unknown) {
+      console.error('EmailJS Error Details:', error);
+
+      let errorMessage = 'Unknown error. Please try again later.';
+
+      if (error instanceof Error) {
+        errorMessage = error.message;
+      } else if (typeof error === 'object' && error !== null) {
+        const emailError = error as {
+          text?: string;
+          message?: string;
+          status?: number;
+        };
+
+        errorMessage =
+          emailError.text ||
+          emailError.message ||
+          `EmailJS request failed. Status: ${emailError.status || 'Unknown'}`;
+      }
+
+      setSubmitError(
+        `Your message could not be sent. Error: ${errorMessage}`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const mapsUrl =
@@ -264,10 +293,15 @@ export default function ContactForm() {
             {submitError && (
               <div
                 role="alert"
+                aria-live="assertive"
                 className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg"
               >
-                <p className="text-red-800 font-medium">
+                <p className="text-red-800 font-medium break-words">
                   {submitError}
+                </p>
+                <p className="text-red-700 text-sm mt-2">
+                  You can also contact us directly at 78143-91779
+                  or through WhatsApp.
                 </p>
               </div>
             )}
