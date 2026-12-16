@@ -43,6 +43,15 @@ const facilities = [
   },
 ];
 
+const handleImageError = (
+  event: React.SyntheticEvent<HTMLImageElement>
+) => {
+  console.error(
+    'Conference room image failed to load:',
+    event.currentTarget.src
+  );
+};
+
 export default function ConferenceRoomPage() {
   return (
     <main className="bg-[#faf9f5] text-[#26352b]">
@@ -53,6 +62,12 @@ export default function ConferenceRoomPage() {
           src="/CONFERENCE%20ROOM.jpg.PNG"
           alt="Conference room at Hotel Green Garden Ludhiana"
           className="absolute inset-0 h-full w-full object-cover"
+          width={1920}
+          height={1080}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          onError={handleImageError}
         />
 
         <div className="absolute inset-0 bg-gradient-to-r from-[#102b20]/95 via-[#102b20]/75 to-[#102b20]/35" />
@@ -140,7 +155,12 @@ export default function ConferenceRoomPage() {
             src="/CONFERENCE%20ROOM.jpg.PNG"
             alt="Conference room facilities at Hotel Green Garden"
             className="h-[350px] w-full object-cover md:h-[430px]"
+            width={1200}
+            height={800}
             loading="lazy"
+            decoding="async"
+            fetchPriority="low"
+            onError={handleImageError}
           />
         </div>
 
@@ -198,7 +218,12 @@ export default function ConferenceRoomPage() {
               src="/CONFERENCE%20ROOM.jpg.PNG"
               alt="Hotel Green Garden conference room in Ludhiana"
               className="h-[320px] w-full object-cover md:h-[400px]"
+              width={1200}
+              height={800}
               loading="lazy"
+              decoding="async"
+              fetchPriority="low"
+              onError={handleImageError}
             />
           </div>
 
