@@ -49,6 +49,7 @@
       property="og:image"
       content="https://hotelgreengarden.in/PROPERTY%20PHOTO.webp"
     />
+
     <meta
       property="og:image:alt"
       content="Hotel Green Garden property in Ludhiana"
@@ -72,55 +73,73 @@
       content="https://hotelgreengarden.in/PROPERTY%20PHOTO.webp"
     />
 
-    <!-- Hotel Structured Data -->
+    <!-- Hotel Structured Data: JSON-LD -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Hotel",
-      "@id": "https://hotelgreengarden.in/#hotel",
-      "name": "Hotel Green Garden",
-      "url": "https://hotelgreengarden.in/",
-      "image": "https://hotelgreengarden.in/PROPERTY%20PHOTO.webp",
-      "description": "Hotel Green Garden is located on Tajpur Road, Ludhiana, Punjab. The property offers 17 rooms, restaurant, banquet hall, conference facilities, garden views and a pool area.",
-      "numberOfRooms": 17,
-      "telephone": "+91-78143-91779",
-      "priceRange": "₹1,500–₹3,000",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Opp. HDFC Bank, Tajpur Road, Guru Ram Das Nagar, Bhamian Khurd",
-        "addressLocality": "Ludhiana",
-        "addressRegion": "Punjab",
-        "postalCode": "141015",
-        "addressCountry": "IN"
-      },
-      "amenityFeature": [
-        {
-          "@type": "LocationFeatureSpecification",
-          "name": "Restaurant",
-          "value": true
+      {
+        "@context": "https://schema.org",
+        "@type": "Hotel",
+        "@id": "https://hotelgreengarden.in/#hotel",
+        "name": "Hotel Green Garden",
+        "url": "https://hotelgreengarden.in/",
+        "image": [
+          "https://hotelgreengarden.in/PROPERTY%20PHOTO.webp",
+          "https://hotelgreengarden.in/banquet-hall-ludhiana.webp"
+        ],
+        "description": "Hotel Green Garden is located opposite HDFC Bank on Tajpur Road, Ludhiana, Punjab. The property offers 17 rooms, an in-house restaurant, banquet hall, conference facilities, garden views and a pool area.",
+        "email": "hotelgreengarden0112@gmail.com",
+        "telephone": "+91-78143-91779",
+        "numberOfRooms": 17,
+        "priceRange": "₹1,500–₹3,000",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Opp. HDFC Bank, Tajpur Road, Guru Ram Das Nagar, Bhamian Khurd",
+          "addressLocality": "Ludhiana",
+          "addressRegion": "Punjab",
+          "postalCode": "141015",
+          "addressCountry": "IN"
         },
-        {
-          "@type": "LocationFeatureSpecification",
-          "name": "Banquet Hall",
-          "value": true
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 30.9184379,
+          "longitude": 75.9141743
         },
-        {
-          "@type": "LocationFeatureSpecification",
-          "name": "Conference Facilities",
-          "value": true
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          "name": "Garden Views",
-          "value": true
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          "name": "Pool Area",
-          "value": true
-        }
-      ]
-    }
+        "hasMap": "https://www.google.com/maps/place/Hotel+Green+Garden/@30.9184379,75.9141743",
+        "amenityFeature": [
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "In-house Restaurant",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Banquet Hall",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Conference Facilities",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Garden Views",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Swimming Pool",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Indoor Parking",
+            "value": true
+          }
+        ],
+        "sameAs": [
+          "https://www.google.com/maps/place/Hotel+Green+Garden/@30.9184379,75.9141743"
+        ]
+      }
     </script>
   </head>
 
