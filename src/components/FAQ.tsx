@@ -12,76 +12,93 @@ import {
 interface FAQItem {
   question: string;
   answer: string;
-  featured?: boolean;
 }
 
 const faqs: FAQItem[] = [
   {
     question: 'Where is Hotel Green Garden located in Ludhiana?',
     answer:
-      'Hotel Green Garden is located on Tajpur Road, opposite HDFC Bank, Guru Ram Das Nagar, Bhamian Khurd, Ludhiana, Punjab, India. Contact our team if you need directions or assistance reaching the hotel.',
-    featured: true,
+      'Hotel Green Garden is located opposite HDFC Bank, Tajpur Road, Guru Ram Das Nagar, Bhamian Khurd, Ludhiana, Punjab 141015, India. Contact our team if you need directions or assistance reaching the hotel.',
   },
   {
     question: 'How many rooms does Hotel Green Garden have?',
     answer:
-      'Hotel Green Garden offers 17 rooms in Ludhiana, including comfortable room options, luxury rooms and garden view rooms. Please contact us to check room availability and current rates for your dates.',
-    featured: true,
+      'Hotel Green Garden offers 17 rooms, numbered 201 to 217, across Standard, Deluxe, Luxury Suite and Premium categories. Contact us to check room availability for your travel dates.',
+  },
+  {
+    question: 'What are the room prices at Hotel Green Garden?',
+    answer:
+      'Our room rates per night are: Standard Room ₹1,500, Deluxe Room ₹1,700, Luxury Suite ₹2,500 and Premium Room ₹3,000. Rates and availability should be confirmed with the hotel for your selected dates.',
   },
   {
     question: 'Does Hotel Green Garden have a restaurant?',
     answer:
-      'Yes, Hotel Green Garden has an in-house restaurant where guests can enjoy food during their visit. Contact the hotel for current menu details and restaurant information.',
-    featured: true,
+      'Yes, Hotel Green Garden has an in-house pure vegetarian restaurant. Please contact the hotel for current menu information, food options and restaurant details.',
   },
   {
     question: 'Does the hotel have a banquet hall in Ludhiana?',
     answer:
-      'Yes, Hotel Green Garden has a banquet hall for celebrations and gatherings. Contact our team to discuss your event requirements, arrangements and availability.',
-    featured: true,
+      'Yes, Hotel Green Garden has a banquet hall for weddings, receptions, ring ceremonies, birthdays and other celebrations. Contact our team to discuss event requirements, arrangements and availability.',
   },
   {
     question: 'Does Hotel Green Garden offer conference facilities?',
     answer:
-      'Yes, Hotel Green Garden has a conference room for business meetings and professional gatherings. Please contact us for details about availability and arrangements.',
-    featured: true,
+      'Yes, Hotel Green Garden has a conference room for business meetings and professional gatherings. Contact us for information about availability and arrangements.',
   },
   {
     question: 'Does Hotel Green Garden have a swimming pool?',
     answer:
-      'Hotel Green Garden has a pool area. Pool access is available at an additional charge. Please contact the hotel for current access details and applicable charges.',
+      'Yes, Hotel Green Garden has a swimming pool. Pool access is available at an additional charge. Please contact the hotel for current access details and applicable charges.',
   },
   {
-    question: 'Are garden view and luxury rooms available?',
+    question: 'Are garden view rooms available?',
     answer:
-      'Yes, Hotel Green Garden offers luxury room options and garden view rooms. Room availability and prices may vary depending on your selected dates. Contact us to enquire about your preferred room.',
+      'Hotel Green Garden offers rooms with garden views. Please contact our team to enquire about the availability of a preferred room category for your dates.',
+  },
+  {
+    question: 'What is the difference between Luxury Suite and Premium Room?',
+    answer:
+      'Hotel Green Garden offers Luxury Suites priced at ₹2,500 per night for up to 2 guests and Premium Rooms priced at ₹3,000 per night for up to 4 guests. Contact us to check availability and room details.',
+  },
+  {
+    question: 'Is breakfast included in the room price?',
+    answer:
+      'Breakfast is optional and available at an additional charge of ₹200 per room per night. Please confirm your breakfast requirement while making your reservation.',
   },
   {
     question: 'How can I book a room at Hotel Green Garden?',
     answer:
-      'You can enquire about room availability and reservations through our website or contact Hotel Green Garden directly by phone or email. Our team can help you with room options and booking details.',
+      'You can enquire about room availability and reservations through the booking section of our website or contact Hotel Green Garden directly by calling +91 78143 91779 or emailing hotelgreengarden0112@gmail.com.',
   },
   {
-    question: 'What is the check-in process?',
+    question: 'What documents are required at check-in?',
     answer:
-      'Guests are required to present a valid government-approved identity document at check-in. For check-in timing and other arrival-related information, please contact the hotel before your visit.',
+      'Guests are required to present a valid government-approved identity document at check-in. Contact the hotel before arrival if you have questions about check-in requirements.',
   },
   {
     question: 'Can I book multiple rooms for my family or group?',
     answer:
-      'Yes, you can contact Hotel Green Garden to enquire about multiple rooms for family stays, group visits or other requirements. Reservations are subject to room availability.',
+      'Yes, you can contact Hotel Green Garden to enquire about multiple rooms for family stays and group visits. Reservations are subject to room availability.',
   },
   {
-    question: 'How can I enquire about room prices?',
+    question: 'Does Hotel Green Garden have parking facilities?',
     answer:
-      'Room prices depend on the selected room category and booking dates. Contact Hotel Green Garden directly for current rates and availability.',
+      'Yes, Hotel Green Garden provides indoor parking facilities for guests. Please contact the hotel if you need additional information about parking arrangements.',
+  },
+  {
+    question: 'Can I organise wedding and family functions at the hotel?',
+    answer:
+      'Hotel Green Garden offers a banquet hall and lawn area for wedding-related functions, Haldi, Mehndi, receptions, birthdays and family celebrations. Contact our team to discuss your event requirements and availability.',
   },
   {
     question: 'How can I contact Hotel Green Garden?',
     answer:
-      'You can contact Hotel Green Garden by calling +91 78143 91779 or emailing hotelgreengarden0112@gmail.com for room enquiries, reservations, restaurant information and event-related questions.',
+      'Call Hotel Green Garden at +91 78143 91779 or email hotelgreengarden0112@gmail.com for room reservations, restaurant enquiries, banquet bookings and conference facilities.',
   },
 ];
+
+const phoneNumber = '+917814391779';
+const emailAddress = 'hotelgreengarden0112@gmail.com';
 
 export default function FAQ() {
   const [openQuestion, setOpenQuestion] = useState<string | null>(null);
@@ -96,9 +113,7 @@ export default function FAQ() {
   const filteredFAQs = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    if (!query) {
-      return faqs.filter((faq) => faq.featured);
-    }
+    if (!query) return faqs;
 
     return faqs.filter(
       (faq) =>
@@ -107,11 +122,35 @@ export default function FAQ() {
     );
   }, [searchQuery]);
 
+  // FAQ structured data for search engines.
+  const faqSchema = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    }),
+    []
+  );
+
   return (
     <section
       className="bg-gradient-to-br from-emerald-50 via-white to-green-50 py-20"
       aria-labelledby="faq-heading"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c'),
+        }}
+      />
+
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* FAQ INTRODUCTION */}
@@ -120,14 +159,14 @@ export default function FAQ() {
             id="faq-heading"
             className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
           >
-            Hotel Green Garden Ludhiana – FAQs
+            Hotel Green Garden Ludhiana – Frequently Asked Questions
           </h2>
 
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Find answers to common questions about hotel rooms,
-            restaurant, banquet hall, conference facilities,
-            pool access and reservations at Hotel Green Garden,
-            Tajpur Road, Ludhiana.
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+            Find answers about hotel rooms, room prices, restaurant,
+            banquet hall, conference room, swimming pool, parking
+            and reservations at Hotel Green Garden, Tajpur Road,
+            Ludhiana, Punjab.
           </p>
         </div>
 
@@ -157,41 +196,51 @@ export default function FAQ() {
         {/* FAQ QUESTIONS */}
         <div className="space-y-4">
           {filteredFAQs.length > 0 ? (
-            filteredFAQs.map((faq) => {
+            filteredFAQs.map((faq, index) => {
               const isOpen = openQuestion === faq.question;
+
+              const answerId = `faq-answer-${index}`;
 
               return (
                 <article
                   key={faq.question}
                   className="bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl border border-gray-100"
                 >
-                  <button
-                    type="button"
-                    onClick={() => toggleFAQ(faq.question)}
-                    aria-expanded={isOpen}
-                    className="w-full px-6 md:px-8 py-6 flex items-center justify-between text-left group"
-                  >
-                    <span className="text-base md:text-lg font-semibold text-gray-900 pr-4 group-hover:text-emerald-700 transition-colors">
-                      {faq.question}
-                    </span>
+                  <h3 className="m-0">
+                    <button
+                      type="button"
+                      onClick={() => toggleFAQ(faq.question)}
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      className="w-full px-6 md:px-8 py-6 flex items-center justify-between text-left group"
+                    >
+                      <span className="text-base md:text-lg font-semibold text-gray-900 pr-4 group-hover:text-emerald-700 transition-colors">
+                        {faq.question}
+                      </span>
 
-                    <span className="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center group-hover:bg-emerald-100 transition-colors">
-                      {isOpen ? (
-                        <ChevronUp
-                          className="text-emerald-600"
-                          size={20}
-                        />
-                      ) : (
-                        <ChevronDown
-                          className="text-emerald-600"
-                          size={20}
-                        />
-                      )}
-                    </span>
-                  </button>
+                      <span className="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center group-hover:bg-emerald-100 transition-colors">
+                        {isOpen ? (
+                          <ChevronUp
+                            className="text-emerald-600"
+                            size={20}
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <ChevronDown
+                            className="text-emerald-600"
+                            size={20}
+                            aria-hidden="true"
+                          />
+                        )}
+                      </span>
+                    </button>
+                  </h3>
 
                   {isOpen && (
-                    <div className="px-6 md:px-8 pb-6">
+                    <div
+                      id={answerId}
+                      className="px-6 md:px-8 pb-6"
+                    >
                       <div className="pt-4 border-t border-gray-100">
                         <p className="text-gray-700 leading-relaxed text-base mt-2">
                           {faq.answer}
@@ -207,6 +256,7 @@ export default function FAQ() {
               <MessageCircle
                 className="mx-auto mb-4 text-gray-400"
                 size={48}
+                aria-hidden="true"
               />
 
               <p className="text-gray-600 text-lg">
@@ -234,23 +284,25 @@ export default function FAQ() {
 
           <div className="flex flex-wrap justify-center gap-4">
             <a
-              href="mailto:hotelgreengarden0112@gmail.com"
+              href={`mailto:${emailAddress}`}
               className="group bg-white text-emerald-700 px-7 py-4 rounded-xl hover:bg-emerald-50 transition-all font-semibold shadow-lg flex items-center gap-3"
             >
               <Mail
                 className="group-hover:scale-110 transition-transform"
                 size={20}
+                aria-hidden="true"
               />
               Email Us
             </a>
 
             <a
-              href="tel:+917814391779"
+              href={`tel:${phoneNumber}`}
               className="group bg-emerald-800 text-white px-7 py-4 rounded-xl hover:bg-emerald-900 transition-all font-semibold shadow-lg flex items-center gap-3"
             >
               <Phone
                 className="group-hover:scale-110 transition-transform"
                 size={20}
+                aria-hidden="true"
               />
               Call Us
             </a>
