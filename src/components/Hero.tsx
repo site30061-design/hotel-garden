@@ -94,13 +94,13 @@ export default function Hero({ onSearch }: HeroProps) {
 
   const today = getLocalDate(new Date());
 
-  // Preload the first hero image and the next slideshow image.
+  // Preload the first hero image.
   useEffect(() => {
     const firstImage = new Image();
     firstImage.src = images[0].src;
   }, []);
 
-  // Load the next slide before displaying it.
+  // Preload the next slideshow image before changing slides.
   useEffect(() => {
     let cancelled = false;
     let imageReady = false;
@@ -524,7 +524,7 @@ export default function Hero({ onSearch }: HeroProps) {
         </div>
       </div>
 
-      {/* WEDDING, MARRIAGE & FUNCTION SEO SECTION */}
+      {/* WEDDING AND EVENTS SECTION */}
       <section
         className="bg-[#faf8f2] px-5 py-14 sm:py-16"
         aria-labelledby="wedding-events-heading"
@@ -548,39 +548,13 @@ export default function Hero({ onSearch }: HeroProps) {
 
           <p className="text-stone-700 text-sm sm:text-base leading-8 max-w-4xl mx-auto">
             Planning a marriage, Haldi function, Mehndi ceremony, wedding
-            reception, Ring Ceremony, engagement party or any special family
-            function in Ludhiana? Celebrate your memorable occasions at
-            Hotel Green Garden, Tajpur Road, Ludhiana. Our property offers
-            a banquet hall, lawn area, comfortable guest rooms and spaces
-            for celebrations and gatherings. Contact us to discuss your
-            event requirements and booking availability.
+            reception, Ring Ceremony, engagement party or special family
+            function in Ludhiana? Celebrate your occasions at Hotel Green
+            Garden, Tajpur Road, Ludhiana. Our property offers a banquet hall,
+            lawn area and comfortable guest rooms for celebrations and
+            gatherings. Contact us to discuss your event requirements and
+            booking availability.
           </p>
-
-          {/* CONFERENCE ROOM PHOTO */}
-          <div className="mt-10 overflow-hidden rounded-2xl border border-amber-200 shadow-xl">
-            <img
-              src="/CONFERENCE%20ROOM.jpg.PNG"
-              alt="Conference room at Hotel Green Garden, Ludhiana for business meetings and professional gatherings"
-              loading="lazy"
-              decoding="async"
-              width="1200"
-              height="700"
-              className="w-full h-[250px] sm:h-[380px] md:h-[480px] object-cover object-center"
-            />
-
-            <div className="bg-emerald-950 px-5 py-6 text-white">
-              <p className="text-amber-300 text-xs font-bold uppercase tracking-[0.2em] mb-2">
-                Business & Corporate Facilities
-              </p>
-              <h3 className="font-serif text-2xl sm:text-3xl">
-                Conference Room at Hotel Green Garden
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-white/80 max-w-3xl mx-auto">
-                A venue option for business meetings, corporate gatherings
-                and professional events in Ludhiana.
-              </p>
-            </div>
-          </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 mt-9 text-left">
             {celebrationEvents.map((event) => (
@@ -596,20 +570,34 @@ export default function Hero({ onSearch }: HeroProps) {
             ))}
           </div>
 
-          {/* EVENT BOOKING CALL TO ACTION */}
+          <div className="flex flex-wrap justify-center gap-3 mt-9">
+            <a
+              href="/wedding-and-events/"
+              className="inline-flex items-center justify-center bg-emerald-950 text-white font-semibold px-6 py-3 rounded-xl hover:bg-emerald-800 transition-colors"
+            >
+              Explore Wedding & Events
+            </a>
+
+            <a
+              href="/banquet-hall-ludhiana/"
+              className="inline-flex items-center justify-center border border-emerald-900 text-emerald-950 font-semibold px-6 py-3 rounded-xl hover:bg-emerald-50 transition-colors"
+            >
+              View Banquet Hall
+            </a>
+          </div>
+
           <div className="mt-10 bg-emerald-950 rounded-2xl p-7 sm:p-9 text-white shadow-xl">
             <p className="text-amber-300 text-xs font-bold uppercase tracking-[0.2em] mb-3">
               Your Celebration Starts Here
             </p>
 
             <h3 className="font-serif text-2xl sm:text-3xl mb-3">
-              Book Hotel Green Garden for Your Special Occasion
+              Enquire About Your Special Occasion
             </h3>
 
             <p className="text-white/85 text-sm sm:text-base leading-7 max-w-2xl mx-auto mb-6">
-              Make your wedding celebrations and special functions memorable.
               Contact our team for venue details, availability and booking
-              enquiries in Ludhiana.
+              enquiries for weddings and special functions in Ludhiana.
             </p>
 
             <a
@@ -622,6 +610,98 @@ export default function Hero({ onSearch }: HeroProps) {
             <p className="text-white/70 text-xs mt-5">
               Hotel Green Garden · Opp. HDFC Bank · Tajpur Road · Ludhiana, Punjab
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* SEPARATE CONFERENCE ROOM SECTION */}
+      <section
+        className="bg-white px-5 py-14 sm:py-16"
+        aria-labelledby="conference-room-heading"
+      >
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center">
+            <p className="text-emerald-800 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] mb-3">
+              Business Meetings • Corporate Gatherings
+            </p>
+
+            <h2
+              id="conference-room-heading"
+              className="font-serif text-3xl sm:text-4xl md:text-5xl text-emerald-950 leading-tight"
+            >
+              Conference Room in Ludhiana
+              <span className="block italic text-amber-700 mt-2">
+                Hotel Green Garden
+              </span>
+            </h2>
+
+            <div className="w-20 h-px bg-amber-500 mx-auto my-6" />
+
+            <p className="text-stone-700 text-sm sm:text-base leading-8 max-w-4xl mx-auto">
+              Looking for a conference room in Ludhiana for a business
+              meeting, corporate gathering or professional event? Hotel Green
+              Garden on Tajpur Road offers a conference room option for
+              business and meeting requirements. Contact us to discuss
+              availability and your event arrangements.
+            </p>
+          </div>
+
+          <div className="mt-9 overflow-hidden rounded-2xl border border-amber-200 shadow-xl">
+            <img
+              src="/CONFERENCE%20ROOM.jpg.PNG"
+              alt="Conference room at Hotel Green Garden, Tajpur Road, Ludhiana"
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="700"
+              className="w-full h-[250px] sm:h-[380px] md:h-[480px] object-cover object-center"
+            />
+
+            <div className="bg-emerald-950 px-5 py-7 sm:py-9 text-center text-white">
+              <p className="text-amber-300 text-xs font-bold uppercase tracking-[0.2em] mb-2">
+                Business & Corporate Facilities
+              </p>
+
+              <h3 className="font-serif text-2xl sm:text-3xl">
+                Plan Your Business Meeting
+              </h3>
+
+              <p className="mt-3 text-sm leading-7 text-white/80 max-w-3xl mx-auto">
+                Enquire about the conference room, meeting arrangements and
+                availability at Hotel Green Garden, Ludhiana.
+              </p>
+
+              <div className="flex flex-wrap justify-center gap-3 mt-6">
+                <a
+                  href="/conference-room-ludhiana/"
+                  className="inline-flex items-center justify-center bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-6 py-3 rounded-xl transition-colors"
+                >
+                  Explore Conference Room
+                </a>
+
+                <a
+                  href="https://wa.me/917814391779?text=Hello%20Hotel%20Green%20Garden!%20I%20want%20to%20enquire%20about%20your%20conference%20room%20in%20Ludhiana."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center border border-white/60 text-white font-semibold px-6 py-3 rounded-xl hover:bg-white/10 transition-colors"
+                >
+                  Enquire on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 text-center">
+            <p className="text-stone-600 text-sm mb-4">
+              Need accommodation for your visit or business trip?
+            </p>
+
+            <a
+              href="/rooms/"
+              className="inline-flex items-center justify-center border border-emerald-900 text-emerald-950 font-semibold px-6 py-3 rounded-xl hover:bg-emerald-50 transition-colors"
+            >
+              Explore Hotel Rooms
+            </a>
           </div>
         </div>
       </section>
