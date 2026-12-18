@@ -71,6 +71,7 @@ function updateSEO(
   noIndex = false
 ) {
   const baseUrl = 'https://hotelgreengarden.in';
+
   const normalizedPath = canonicalPath.startsWith('/')
     ? canonicalPath
     : `/${canonicalPath}`;
@@ -135,6 +136,7 @@ function updateSEO(
   setMeta('meta[property="og:description"]', 'content', description);
   setMeta('meta[property="og:url"]', 'content', canonicalUrl);
   setMeta('meta[property="og:image"]', 'content', socialImage);
+
   setMeta(
     'meta[property="og:image:alt"]',
     'content',
@@ -147,9 +149,11 @@ function updateSEO(
     'content',
     'summary_large_image'
   );
+
   setMeta('meta[name="twitter:title"]', 'content', title);
   setMeta('meta[name="twitter:description"]', 'content', description);
   setMeta('meta[name="twitter:image"]', 'content', socialImage);
+
   setMeta(
     'meta[name="twitter:image:alt"]',
     'content',
@@ -272,7 +276,7 @@ function App() {
     }
   }, [currentPage]);
 
-  // Page-specific SEO metadata.
+  // Centralized page-specific SEO metadata.
   useEffect(() => {
     const path =
       window.location.pathname.replace(/\/+$/, '') || '/';
@@ -335,17 +339,19 @@ function App() {
         canonical: '/wedding-and-events/',
       },
 
+      // Banquet Hall SEO.
       '/banquet-hall-ludhiana': {
-        title: 'Banquet Hall in Ludhiana | Hotel Green Garden',
+        title: 'Banquet Halls in Ludhiana | Hotel Green Garden',
         description:
-          'Enquire about the banquet hall at Hotel Green Garden, Tajpur Road, Ludhiana for weddings, birthdays, family functions and special celebrations. Call 78143-91779.',
+          'Looking for a banquet hall in Ludhiana? Enquire about weddings, marriage functions, Haldi, Mehndi, engagements, receptions, birthdays and family celebrations at Hotel Green Garden, Tajpur Road, Ludhiana.',
         canonical: '/banquet-hall-ludhiana/',
       },
 
+      // Conference Room SEO.
       '/conference-room-ludhiana': {
         title: 'Conference Room in Ludhiana | Hotel Green Garden',
         description:
-          'Explore the conference room at Hotel Green Garden, Tajpur Road, Ludhiana for business meetings, conferences and corporate gatherings. Call 78143-91779.',
+          'Looking for a conference room in Ludhiana? Enquire about business meetings, corporate gatherings, professional discussions and presentations at Hotel Green Garden, Tajpur Road, opposite HDFC Bank, Ludhiana.',
         canonical: '/conference-room-ludhiana/',
       },
 
