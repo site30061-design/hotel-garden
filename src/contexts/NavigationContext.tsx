@@ -19,7 +19,8 @@ type Page =
   | 'around'
   | 'wedding-and-events'
   | 'banquet-hall-ludhiana'
-  | 'conference-room-ludhiana';
+  | 'conference-room-ludhiana'
+  | 'not-found';
 
 interface NavigationContextType {
   currentPage: Page;
@@ -45,6 +46,7 @@ const pagePaths: Record<Page, string> = {
   'wedding-and-events': '/wedding-and-events/',
   'banquet-hall-ludhiana': '/banquet-hall-ludhiana/',
   'conference-room-ludhiana': '/conference-room-ludhiana/',
+  'not-found': '/404/',
 };
 
 function getPageFromPath(pathname: string): Page {
@@ -53,7 +55,11 @@ function getPageFromPath(pathname: string): Page {
   const pathPages: Record<string, Page> = {
     '/': 'home',
     '/rooms': 'rooms',
+
+    // Both URLs are supported for compatibility.
     '/hotel-details': 'hotel-details',
+    '/room-details': 'hotel-details',
+
     '/search': 'search-results',
     '/contact': 'contact',
     '/about': 'about',
@@ -62,9 +68,10 @@ function getPageFromPath(pathname: string): Page {
     '/wedding-and-events': 'wedding-and-events',
     '/banquet-hall-ludhiana': 'banquet-hall-ludhiana',
     '/conference-room-ludhiana': 'conference-room-ludhiana',
+    '/404': 'not-found',
   };
 
-  return pathPages[path] || 'home';
+  return pathPages[path] || 'not-found';
 }
 
 export function NavigationProvider({
@@ -81,8 +88,15 @@ export function NavigationProvider({
   ]);
 
   const navigateTo = useCallback((page: Page) => {
-    if (page === getPageFromPath(window.location.pathname)) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+    const currentPathPage = getPageFromPath(
+      window.location.pathname
+    );
+
+    if (page === currentPathPage) {
+      window.scrollTo({
+        top: 0,
+        behavior: 'auto',
+      });
       return;
     }
 
@@ -96,20 +110,23 @@ export function NavigationProvider({
 
     setHistory((previous) => [...previous, page]);
 
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({
+      top: 0,
+      behavior: 'auto',
+    });
   }, []);
 
   const goBack = useCallback(() => {
-    if (window.history.state?.appPage) {
-      window.history.back();
-    } else if (history.length > 1) {
+    if (window.history.length > 1) {
       window.history.back();
     }
-  }, [history.length]);
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
-      const page = getPageFromPath(window.location.pathname);
+      const page = getPageFromPath(
+        window.location.pathname
+      );
 
       setCurrentPage(page);
 
@@ -123,7 +140,10 @@ export function NavigationProvider({
         return [page];
       });
 
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      window.scrollTo({
+        top: 0,
+        behavior: 'auto',
+      });
     };
 
     window.addEventListener('popstate', handlePopState);
