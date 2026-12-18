@@ -13,10 +13,14 @@ import FAQ from './components/FAQ';
 import FeaturedRooms from './components/FeaturedRooms';
 import EventFacilitiesLinks from './components/EventFacilitiesLinks';
 
-import { useNavigation } from './contexts/NavigationContext';
+import {
+  useNavigation,
+  type Page,
+} from './contexts/NavigationContext';
+
 import type { Hotel } from './lib/database.types';
 
-// Load secondary pages only when required
+// Secondary pages are loaded only when required.
 const RoomsPage = lazy(() => import('./components/RoomsPage'));
 const RoomDetailsPage = lazy(() => import('./components/RoomDetailsPage'));
 const ContactForm = lazy(() => import('./components/ContactForm'));
@@ -36,13 +40,13 @@ type ViewMode =
   | 'search'
   | 'facilities'
   | 'around'
-  | 'room-details'
   | 'wedding-events'
   | 'banquet-hall'
-  | 'conference-room';
+  | 'conference-room'
+  | 'not-found';
 
-function getViewFromPage(page: string): ViewMode {
-  const pageMap: Record<string, ViewMode> = {
+function getViewFromPage(page: Page): ViewMode {
+  const pageMap: Record<Page, ViewMode> = {
     home: 'home',
     rooms: 'hotels',
     'hotel-details': 'details',
@@ -54,9 +58,10 @@ function getViewFromPage(page: string): ViewMode {
     'wedding-and-events': 'wedding-events',
     'banquet-hall-ludhiana': 'banquet-hall',
     'conference-room-ludhiana': 'conference-room',
+    'not-found': 'not-found',
   };
 
-  return pageMap[page] || 'home';
+  return pageMap[page];
 }
 
 function updateSEO(
@@ -66,7 +71,11 @@ function updateSEO(
   noIndex = false
 ) {
   const baseUrl = 'https://hotelgreengarden.in';
-  const canonicalUrl = `${baseUrl}${canonicalPath}`;
+  const normalizedPath = canonicalPath.startsWith('/')
+    ? canonicalPath
+    : `/${canonicalPath}`;
+
+  const canonicalUrl = `${baseUrl}${normalizedPath}`;
   const socialImage = `${baseUrl}/PROPERTY%20PHOTO.webp`;
 
   document.title = title;
@@ -74,27 +83,29 @@ function updateSEO(
   const setMeta = (
     selector: string,
     attribute: string,
-    value: string,
-    createTag?: string
-  ) => {
-    let element = document.querySelector(selector);
-
-    if (!element && createTag) {
-      element = document.createElement(createTag);
-      document.head.appendChild(element);
-    }
-
-    if (element) {
-      element.setAttribute(attribute, value);
-    }
-  };
-
-  const setLink = (
-    selector: string,
-    attribute: string,
     value: string
   ) => {
     let element = document.querySelector(selector);
+
+    if (!element) {
+      element = document.createElement('meta');
+
+      const match = selector.match(/\[(name|property)="([^"]+)"\]/);
+
+      if (match) {
+        element.setAttribute(match[1], match[2]);
+      }
+
+      document.head.appendChild(element);
+    }
+
+    element.setAttribute(attribute, value);
+  };
+
+  const setCanonical = (url: string) => {
+    let element = document.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]'
+    );
 
     if (!element) {
       element = document.createElement('link');
@@ -102,60 +113,47 @@ function updateSEO(
       document.head.appendChild(element);
     }
 
-    element.setAttribute(attribute, value);
+    element.setAttribute('href', url);
   };
 
-  // Basic SEO
-  setMeta(
-    'meta[name="description"]',
-    'content',
-    description,
-    'meta'
-  );
+  // Basic SEO metadata.
+  setMeta('meta[name="description"]', 'content', description);
 
   setMeta(
     'meta[name="robots"]',
     'content',
-    noIndex ? 'noindex, follow' : 'index, follow',
-    'meta'
+    noIndex ? 'noindex, follow' : 'index, follow'
   );
 
-  setLink(
-    'link[rel="canonical"]',
-    'href',
-    canonicalUrl
-  );
+  setCanonical(canonicalUrl);
 
-  // Open Graph metadata
-  setMeta('meta[property="og:type"]', 'content', 'website', 'meta');
-  setMeta('meta[property="og:site_name"]', 'content', 'Hotel Green Garden', 'meta');
-  setMeta('meta[property="og:locale"]', 'content', 'en_IN', 'meta');
-  setMeta('meta[property="og:title"]', 'content', title, 'meta');
-  setMeta('meta[property="og:description"]', 'content', description, 'meta');
-  setMeta('meta[property="og:url"]', 'content', canonicalUrl, 'meta');
-  setMeta('meta[property="og:image"]', 'content', socialImage, 'meta');
+  // Open Graph metadata.
+  setMeta('meta[property="og:type"]', 'content', 'website');
+  setMeta('meta[property="og:site_name"]', 'content', 'Hotel Green Garden');
+  setMeta('meta[property="og:locale"]', 'content', 'en_IN');
+  setMeta('meta[property="og:title"]', 'content', title);
+  setMeta('meta[property="og:description"]', 'content', description);
+  setMeta('meta[property="og:url"]', 'content', canonicalUrl);
+  setMeta('meta[property="og:image"]', 'content', socialImage);
   setMeta(
     'meta[property="og:image:alt"]',
     'content',
-    'Hotel Green Garden, Ludhiana',
-    'meta'
+    'Hotel Green Garden, Tajpur Road, Ludhiana'
   );
 
-  // Twitter metadata
+  // Twitter metadata.
   setMeta(
     'meta[name="twitter:card"]',
     'content',
-    'summary_large_image',
-    'meta'
+    'summary_large_image'
   );
-  setMeta('meta[name="twitter:title"]', 'content', title, 'meta');
-  setMeta('meta[name="twitter:description"]', 'content', description, 'meta');
-  setMeta('meta[name="twitter:image"]', 'content', socialImage, 'meta');
+  setMeta('meta[name="twitter:title"]', 'content', title);
+  setMeta('meta[name="twitter:description"]', 'content', description);
+  setMeta('meta[name="twitter:image"]', 'content', socialImage);
   setMeta(
     'meta[name="twitter:image:alt"]',
     'content',
-    'Hotel Green Garden, Ludhiana',
-    'meta'
+    'Hotel Green Garden, Ludhiana'
   );
 }
 
@@ -168,11 +166,41 @@ function PageLoading() {
     >
       <div className="text-center">
         <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#d8bd83] border-t-[#193729]" />
+
         <p className="mt-4 font-medium text-[#193729]">
           Loading Hotel Green Garden...
         </p>
       </div>
     </div>
+  );
+}
+
+function NotFoundPage() {
+  return (
+    <main className="flex min-h-[60vh] items-center justify-center bg-[#faf9f5] px-4 py-16">
+      <div className="max-w-xl text-center">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#B38B42]">
+          Error 404
+        </p>
+
+        <h1 className="mt-4 text-3xl font-bold text-[#123B2D] sm:text-4xl">
+          Page Not Found
+        </h1>
+
+        <p className="mt-4 leading-7 text-gray-600">
+          The page you are looking for may have been moved or is
+          no longer available. Visit Hotel Green Garden's homepage
+          to explore our rooms and facilities in Ludhiana.
+        </p>
+
+        <a
+          href="/"
+          className="mt-7 inline-flex rounded-lg bg-[#123B2D] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#1D5943]"
+        >
+          Back to Homepage
+        </a>
+      </div>
+    </main>
   );
 }
 
@@ -199,20 +227,19 @@ function App() {
 
   const handleSearch = (filters: SearchFilters) => {
     setSearchFilters(filters);
-    setCurrentView('search');
+    setSelectedHotel(null);
     navigateTo('search-results');
   };
 
   const handleHotelSelect = (hotel: Hotel) => {
     setSelectedHotel(hotel);
-    setCurrentView('details');
     navigateTo('hotel-details');
   };
 
   const handleNavigate = (section: string) => {
     setSelectedHotel(null);
 
-    const pageMap: Record<string, string> = {
+    const pageMap: Record<string, Page> = {
       home: 'home',
       hotels: 'rooms',
       search: 'search-results',
@@ -228,22 +255,7 @@ function App() {
     const page = pageMap[section];
 
     if (page) {
-      setCurrentView(getViewFromPage(page));
-
-      navigateTo(
-        page as
-          | 'home'
-          | 'rooms'
-          | 'hotel-details'
-          | 'search-results'
-          | 'contact'
-          | 'about'
-          | 'facilities'
-          | 'around'
-          | 'wedding-and-events'
-          | 'banquet-hall-ludhiana'
-          | 'conference-room-ludhiana'
-      );
+      navigateTo(page);
     }
   };
 
@@ -251,6 +263,7 @@ function App() {
     goBack();
   };
 
+  // Keep the visible page synchronized with browser navigation.
   useEffect(() => {
     setCurrentView(getViewFromPage(currentPage));
 
@@ -259,6 +272,7 @@ function App() {
     }
   }, [currentPage]);
 
+  // Page-specific SEO metadata.
   useEffect(() => {
     const path =
       window.location.pathname.replace(/\/+$/, '') || '/';
@@ -269,54 +283,55 @@ function App() {
         title: string;
         description: string;
         canonical: string;
+        noIndex?: boolean;
       }
     > = {
       '/': {
         title: 'Hotel in Ludhiana | Hotel Green Garden, Tajpur Road',
         description:
-          'Looking for a hotel in Ludhiana? Hotel Green Garden on Tajpur Road offers 17 rooms, an in-house restaurant, banquet hall, conference facilities and garden views.',
+          'Looking for a hotel in Ludhiana? Hotel Green Garden on Tajpur Road offers 17 rooms, a pure vegetarian restaurant, banquet hall, conference facilities, swimming pool and garden area.',
         canonical: '/',
       },
 
       '/rooms': {
         title: 'Hotel Rooms in Ludhiana | Hotel Green Garden',
         description:
-          'Explore Standard, Deluxe and Luxury rooms at Hotel Green Garden, Tajpur Road, Ludhiana. Check room options and booking details.',
+          'Explore Standard, Deluxe, Luxury Suite and Premium rooms at Hotel Green Garden, Tajpur Road, Ludhiana. View room options, facilities and booking details.',
         canonical: '/rooms/',
       },
 
       '/about': {
         title: 'About Hotel Green Garden | Ludhiana',
         description:
-          'Learn about Hotel Green Garden on Tajpur Road, Ludhiana, and its rooms, hospitality, restaurant and event facilities.',
+          'Learn about Hotel Green Garden on Tajpur Road, Ludhiana, including its accommodation, pure vegetarian restaurant and event facilities.',
         canonical: '/about/',
       },
 
       '/facilities': {
         title: 'Hotel Facilities in Ludhiana | Hotel Green Garden',
         description:
-          'Explore the facilities at Hotel Green Garden, Ludhiana, including its restaurant, banquet hall, conference facilities and pool area.',
+          'Explore Hotel Green Garden facilities in Ludhiana, including a pure vegetarian restaurant, banquet hall, conference room, swimming pool, lawn and indoor parking.',
         canonical: '/facilities/',
       },
 
       '/around-us': {
         title: 'Places Around Hotel Green Garden | Ludhiana',
         description:
-          'Explore the location of Hotel Green Garden on Tajpur Road, Ludhiana, and nearby areas and places of interest.',
+          'Find Hotel Green Garden on Tajpur Road, Ludhiana, and explore nearby areas, landmarks and places of interest around the hotel.',
         canonical: '/around-us/',
       },
 
       '/contact': {
         title: 'Contact Hotel Green Garden | Ludhiana',
         description:
-          'Contact Hotel Green Garden, Opp. HDFC Bank, Tajpur Road, Ludhiana, Punjab 141015. Call 78143-91779 for enquiries.',
+          'Contact Hotel Green Garden, Opp. HDFC Bank, Tajpur Road, Guru Ram Das Nagar, Bhamian Khurd, Ludhiana, Punjab 141015. Call 78143-91779.',
         canonical: '/contact/',
       },
 
       '/wedding-and-events': {
         title: 'Wedding & Events Venue in Ludhiana | Hotel Green Garden',
         description:
-          'Enquire about wedding venues, marriage functions, Haldi, Mehndi, reception, ring ceremonies, birthdays and family events at Hotel Green Garden, Tajpur Road, Ludhiana.',
+          'Enquire about wedding functions, Haldi, Mehndi, receptions, ring ceremonies, birthdays and family events at Hotel Green Garden, Tajpur Road, Ludhiana.',
         canonical: '/wedding-and-events/',
       },
 
@@ -333,6 +348,24 @@ function App() {
           'Explore the conference room at Hotel Green Garden, Tajpur Road, Ludhiana for business meetings, conferences and corporate gatherings. Call 78143-91779.',
         canonical: '/conference-room-ludhiana/',
       },
+
+      // Internal search results are not intended as Google landing pages.
+      '/search': {
+        title: 'Hotel Search Results | Hotel Green Garden',
+        description:
+          'View hotel room search results from Hotel Green Garden, Ludhiana.',
+        canonical: '/search/',
+        noIndex: true,
+      },
+
+      // Individual room details are handled separately.
+      '/hotel-details': {
+        title: 'Hotel Room Details | Hotel Green Garden',
+        description:
+          'View room details and booking information at Hotel Green Garden, Ludhiana.',
+        canonical: '/hotel-details/',
+        noIndex: true,
+      },
     };
 
     const pageSEO = seoPages[path];
@@ -341,23 +374,23 @@ function App() {
       updateSEO(
         pageSEO.title,
         pageSEO.description,
-        pageSEO.canonical
+        pageSEO.canonical,
+        pageSEO.noIndex ?? false
       );
     } else {
       const fallbackCanonical =
         path === '/' ? '/' : `${path}/`;
 
       updateSEO(
-        'Hotel Green Garden | Ludhiana',
-        'Hotel Green Garden, Tajpur Road, Ludhiana.',
+        'Page Not Found | Hotel Green Garden',
+        'The requested page could not be found on the Hotel Green Garden website.',
         fallbackCanonical,
         true
       );
     }
   }, [currentPage]);
 
-  const isRoomDetailsPage =
-    window.location.pathname.replace(/\/+$/, '') === '/room-details';
+  const isRoomDetailsPage = currentPage === 'hotel-details';
 
   const whatsappMessage =
     'Hello Hotel Green Garden! I want to enquire about room availability and direct booking rates. Please share the details.';
@@ -369,8 +402,17 @@ function App() {
     canGoBack &&
     (currentView === 'details' || currentPage === 'hotel-details');
 
+  // Match Header navigation item IDs.
   const headerSection =
-    currentView === 'wedding-events' ? 'wedding' : currentView;
+    currentView === 'wedding-events'
+      ? 'wedding'
+      : currentView === 'banquet-hall'
+        ? 'banquet'
+        : currentView === 'conference-room'
+          ? 'conference'
+          : currentView === 'hotels'
+            ? 'hotels'
+            : currentView;
 
   if (isRoomDetailsPage) {
     return (
@@ -385,14 +427,17 @@ function App() {
 
       {showBackButton && (
         <button
+          type="button"
           onClick={handleBackClick}
-          className="fixed top-24 left-4 z-40 flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2 text-gray-700 shadow-lg transition-all hover:bg-gray-50 hover:shadow-xl"
+          className="fixed left-4 top-24 z-40 flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2 text-gray-700 shadow-lg transition-all hover:bg-gray-50 hover:shadow-xl"
+          aria-label="Go back to previous page"
         >
           <svg
             className="h-5 w-5"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               strokeLinecap="round"
@@ -401,6 +446,7 @@ function App() {
               d="M10 19l-7-7m0 0l7-7m-7 7h18"
             />
           </svg>
+
           <span className="font-medium">Back</span>
         </button>
       )}
@@ -444,6 +490,8 @@ function App() {
         {currentView === 'banquet-hall' && <BanquetHallPage />}
 
         {currentView === 'conference-room' && <ConferenceRoomPage />}
+
+        {currentView === 'not-found' && <NotFoundPage />}
 
       </Suspense>
 
