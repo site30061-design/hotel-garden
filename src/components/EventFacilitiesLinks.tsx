@@ -11,7 +11,7 @@ const eventLinks = [
   {
     title: 'Banquet Hall in Ludhiana',
     description:
-      'Explore the banquet hall at Hotel Green Garden, Tajpur Road, Ludhiana for weddings, birthdays, family functions and special celebrations.',
+      'Explore the banquet hall at Hotel Green Garden, Tajpur Road, Ludhiana. Enquire about wedding functions, marriage ceremonies, receptions, birthdays, Haldi, Mehndi and family celebrations.',
     link: '/banquet-hall-ludhiana/',
     label: 'Explore Our Banquet Hall',
     icon: CalendarDays,
@@ -19,7 +19,7 @@ const eventLinks = [
   {
     title: 'Conference Room in Ludhiana',
     description:
-      'Find out about our conference facilities for business meetings, conferences and corporate gatherings at Hotel Green Garden.',
+      'Discover the conference room facilities at Hotel Green Garden, Ludhiana for business meetings, corporate gatherings, professional discussions and presentations.',
     link: '/conference-room-ludhiana/',
     label: 'Explore Our Conference Room',
     icon: Briefcase,
@@ -27,7 +27,7 @@ const eventLinks = [
   {
     title: 'Wedding & Events Venue in Ludhiana',
     description:
-      'Enquire about wedding functions, receptions, Haldi, Mehndi, ring ceremonies and family celebrations at our property.',
+      'Explore Hotel Green Garden for wedding events and family celebrations in Ludhiana, including receptions, Haldi, Mehndi, ring ceremonies and other special occasions.',
     link: '/wedding-and-events/',
     label: 'Explore Wedding & Events',
     icon: Heart,
@@ -55,10 +55,11 @@ export default function EventFacilitiesLinks() {
           </h2>
 
           <p className="text-base leading-7 text-gray-600">
-            Hotel Green Garden on Tajpur Road, Ludhiana offers
-            accommodation and facilities for celebrations,
-            family functions and business gatherings.
-            Explore our event and business facilities below.
+            Hotel Green Garden, Opp. HDFC Bank, Tajpur Road,
+            Ludhiana offers accommodation and facilities for
+            celebrations, family functions and business gatherings.
+            Explore our banquet hall, conference room and wedding
+            event facilities below.
           </p>
         </div>
 
@@ -82,13 +83,13 @@ export default function EventFacilitiesLinks() {
                   {item.title}
                 </h3>
 
-                <p className="mb-6 min-h-[84px] text-sm leading-7 text-gray-600">
+                <p className="mb-6 min-h-[110px] text-sm leading-7 text-gray-600">
                   {item.description}
                 </p>
 
                 <a
                   href={item.link}
-                  aria-label={`${item.label} at Hotel Green Garden, Ludhiana`}
+                  aria-label={`${item.label} at Hotel Green Garden, Tajpur Road, Ludhiana`}
                   className="inline-flex items-center gap-2 font-semibold text-[#9b7936] transition-colors hover:text-[#173d2d]"
                 >
                   {item.label}
