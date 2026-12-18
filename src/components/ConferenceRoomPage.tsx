@@ -1,5 +1,4 @@
 
-import { useEffect } from 'react';
 import type { SyntheticEvent } from 'react';
 
 import {
@@ -89,39 +88,6 @@ const handleImageError = (
 };
 
 export default function ConferenceRoomPage() {
-  useEffect(() => {
-    document.title =
-      'Conference Room in Ludhiana | Hotel Green Garden';
-
-    const description =
-      'Looking for a conference room in Ludhiana? Enquire about business meetings, corporate gatherings and professional events at Hotel Green Garden, Tajpur Road.';
-
-    let metaDescription = document.querySelector(
-      'meta[name="description"]'
-    ) as HTMLMetaElement | null;
-
-    if (!metaDescription) {
-      metaDescription = document.createElement('meta');
-      metaDescription.name = 'description';
-      document.head.appendChild(metaDescription);
-    }
-
-    metaDescription.content = description;
-
-    let canonical = document.querySelector(
-      'link[rel="canonical"]'
-    ) as HTMLLinkElement | null;
-
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-
-    canonical.href =
-      'https://hotelgreengarden.in/conference-room-ludhiana/';
-  }, []);
-
   return (
     <main className="bg-[#F5F1E8] text-[#26352b]">
 
@@ -136,8 +102,8 @@ export default function ConferenceRoomPage() {
               Home
             </a>
           </li>
-          <li>/</li>
-          <li className="font-semibold text-[#193729]">
+          <li aria-hidden="true">/</li>
+          <li className="font-semibold text-[#193729]" aria-current="page">
             Conference Room in Ludhiana
           </li>
         </ol>
