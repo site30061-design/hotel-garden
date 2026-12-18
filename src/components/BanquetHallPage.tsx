@@ -1,5 +1,4 @@
 
-import { useEffect } from 'react';
 import type { SyntheticEvent } from 'react';
 
 import {
@@ -13,6 +12,7 @@ import {
   Hotel,
   Phone,
   ChevronDown,
+  Building2,
 } from 'lucide-react';
 
 const WHATSAPP_NUMBER = '917814391779';
@@ -340,9 +340,15 @@ export default function BanquetHallPage() {
             <h2 className="font-serif text-3xl font-bold text-[#173B2D] md:text-4xl">
               Guest Rooms and Other Facilities
             </h2>
+
+            <p className="mx-auto mt-4 max-w-3xl leading-7 text-gray-600">
+              Explore accommodation, business facilities and other
+              services at Hotel Green Garden, Tajpur Road, Ludhiana.
+            </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
             <a
               href="/rooms/"
               className="rounded-2xl border border-[#E3D7C0] bg-[#FFFEFA] p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
@@ -390,7 +396,7 @@ export default function BanquetHallPage() {
               <Users size={30} className="mb-4 text-[#A17A38]" />
 
               <h3 className="text-xl font-bold text-[#173B2D]">
-                Conference Room
+                Conference Room in Ludhiana
               </h3>
 
               <p className="mt-3 text-sm leading-7 text-gray-600">
@@ -399,9 +405,30 @@ export default function BanquetHallPage() {
               </p>
 
               <span className="mt-5 inline-flex items-center gap-2 font-bold text-[#A17A38]">
-                View Facilities <ArrowRight size={17} />
+                View Conference Room <ArrowRight size={17} />
               </span>
             </a>
+
+            <a
+              href="/facilities/"
+              className="rounded-2xl border border-[#E3D7C0] bg-[#FFFEFA] p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+            >
+              <Building2 size={30} className="mb-4 text-[#A17A38]" />
+
+              <h3 className="text-xl font-bold text-[#173B2D]">
+                Hotel Facilities in Ludhiana
+              </h3>
+
+              <p className="mt-3 text-sm leading-7 text-gray-600">
+                Discover the restaurant, swimming pool, lawn,
+                indoor parking and other hotel facilities.
+              </p>
+
+              <span className="mt-5 inline-flex items-center gap-2 font-bold text-[#A17A38]">
+                Explore Facilities <ArrowRight size={17} />
+              </span>
+            </a>
+
           </div>
         </div>
       </section>
