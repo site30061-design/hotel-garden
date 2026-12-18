@@ -12,7 +12,6 @@ import {
   Heart,
   Hotel,
   Phone,
-  Utensils,
   ChevronDown,
 } from 'lucide-react';
 
@@ -93,39 +92,6 @@ export default function BanquetHallPage() {
 
   const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
 
-  useEffect(() => {
-    document.title =
-      'Banquet Hall in Ludhiana | Wedding & Event Venue – Hotel Green Garden';
-
-    const description =
-      'Looking for a banquet hall in Ludhiana? Enquire about weddings, Haldi, Mehndi, receptions, birthdays and family functions at Hotel Green Garden, Tajpur Road.';
-
-    let metaDescription = document.querySelector(
-      'meta[name="description"]'
-    ) as HTMLMetaElement | null;
-
-    if (!metaDescription) {
-      metaDescription = document.createElement('meta');
-      metaDescription.name = 'description';
-      document.head.appendChild(metaDescription);
-    }
-
-    metaDescription.content = description;
-
-    let canonical = document.querySelector(
-      'link[rel="canonical"]'
-    ) as HTMLLinkElement | null;
-
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-
-    canonical.href =
-      'https://hotelgreengarden.in/banquet-hall-ludhiana/';
-  }, []);
-
   const handleImageError = (
     event: SyntheticEvent<HTMLImageElement>
   ) => {
@@ -138,7 +104,7 @@ export default function BanquetHallPage() {
   return (
     <main className="min-h-screen bg-[#F5F1E8] text-[#24372D]">
 
-      {/* Breadcrumb Navigation */}
+      {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
         className="mx-auto max-w-6xl px-4 py-4 text-sm text-gray-600"
@@ -149,8 +115,8 @@ export default function BanquetHallPage() {
               Home
             </a>
           </li>
-          <li>/</li>
-          <li className="font-semibold text-[#173B2D]">
+          <li aria-hidden="true">/</li>
+          <li className="font-semibold text-[#173B2D]" aria-current="page">
             Banquet Hall in Ludhiana
           </li>
         </ol>
@@ -160,6 +126,7 @@ export default function BanquetHallPage() {
       <section className="relative overflow-hidden bg-[#123B2D] px-4 py-20 text-center text-white md:py-28">
         <div
           className="absolute inset-0 opacity-10"
+          aria-hidden="true"
           style={{
             backgroundImage:
               'radial-gradient(circle at 15% 20%, #D8B66A 0, transparent 35%), radial-gradient(circle at 85% 80%, #D8B66A 0, transparent 30%)',
@@ -168,11 +135,11 @@ export default function BanquetHallPage() {
 
         <div className="relative mx-auto max-w-5xl">
           <div className="mb-6 flex items-center justify-center gap-3 text-[#D8B66A]">
-            <Sparkles size={18} />
+            <Sparkles size={18} aria-hidden="true" />
             <p className="text-xs font-bold uppercase tracking-[0.25em]">
               Hotel Green Garden · Ludhiana
             </p>
-            <Sparkles size={18} />
+            <Sparkles size={18} aria-hidden="true" />
           </div>
 
           <p className="mb-5 text-sm uppercase tracking-[0.2em] text-[#E5D6B5]">
@@ -203,16 +170,16 @@ export default function BanquetHallPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 rounded-full bg-[#D8B66A] px-8 py-4 font-bold text-[#173B2D] shadow-lg transition hover:bg-[#E6C987]"
             >
-              <MessageCircle size={20} />
+              <MessageCircle size={20} aria-hidden="true" />
               Enquire About Banquet Hall
-              <ArrowRight size={18} />
+              <ArrowRight size={18} aria-hidden="true" />
             </a>
 
             <a
               href={`tel:${PHONE_NUMBER}`}
               className="inline-flex items-center gap-3 rounded-full border border-[#D8B66A] px-8 py-4 font-bold text-white transition hover:bg-white/10"
             >
-              <Phone size={19} />
+              <Phone size={19} aria-hidden="true" />
               Call 78143-91779
             </a>
           </div>
@@ -257,7 +224,7 @@ export default function BanquetHallPage() {
               className="mt-6 inline-flex items-center gap-2 font-bold text-[#A17A38] hover:text-[#173B2D]"
             >
               Explore Wedding & Event Facilities
-              <ArrowRight size={18} />
+              <ArrowRight size={18} aria-hidden="true" />
             </a>
           </div>
 
@@ -381,13 +348,16 @@ export default function BanquetHallPage() {
               className="rounded-2xl border border-[#E3D7C0] bg-[#FFFEFA] p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
               <Hotel size={30} className="mb-4 text-[#A17A38]" />
+
               <h3 className="text-xl font-bold text-[#173B2D]">
                 Hotel Rooms in Ludhiana
               </h3>
+
               <p className="mt-3 text-sm leading-7 text-gray-600">
                 Explore Standard, Deluxe, Luxury Suite and Premium
                 room categories for guest accommodation.
               </p>
+
               <span className="mt-5 inline-flex items-center gap-2 font-bold text-[#A17A38]">
                 View Rooms <ArrowRight size={17} />
               </span>
@@ -398,13 +368,16 @@ export default function BanquetHallPage() {
               className="rounded-2xl border border-[#E3D7C0] bg-[#FFFEFA] p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
               <Heart size={30} className="mb-4 text-[#A17A38]" />
+
               <h3 className="text-xl font-bold text-[#173B2D]">
                 Wedding & Events
               </h3>
+
               <p className="mt-3 text-sm leading-7 text-gray-600">
                 Explore information about wedding celebrations,
                 family functions and event enquiries.
               </p>
+
               <span className="mt-5 inline-flex items-center gap-2 font-bold text-[#A17A38]">
                 Explore Events <ArrowRight size={17} />
               </span>
@@ -415,13 +388,16 @@ export default function BanquetHallPage() {
               className="rounded-2xl border border-[#E3D7C0] bg-[#FFFEFA] p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
               <Users size={30} className="mb-4 text-[#A17A38]" />
+
               <h3 className="text-xl font-bold text-[#173B2D]">
                 Conference Room
               </h3>
+
               <p className="mt-3 text-sm leading-7 text-gray-600">
                 Find out more about conference facilities and
                 business event enquiries.
               </p>
+
               <span className="mt-5 inline-flex items-center gap-2 font-bold text-[#A17A38]">
                 View Facilities <ArrowRight size={17} />
               </span>
@@ -452,9 +428,11 @@ export default function BanquetHallPage() {
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#173B2D]">
                 {faq.question}
+
                 <ChevronDown
                   size={20}
                   className="shrink-0 text-[#A17A38] transition group-open:rotate-180"
+                  aria-hidden="true"
                 />
               </summary>
 
@@ -470,7 +448,7 @@ export default function BanquetHallPage() {
       <section className="bg-[#123B2D] px-4 py-16 text-center text-white md:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#D8B66A] text-[#173B2D]">
-            <MessageCircle size={30} />
+            <MessageCircle size={30} aria-hidden="true" />
           </div>
 
           <h2 className="font-serif text-3xl font-bold md:text-4xl">
@@ -490,22 +468,22 @@ export default function BanquetHallPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 rounded-full bg-[#D8B66A] px-8 py-4 font-bold text-[#173B2D] shadow-lg transition hover:bg-[#E6C987]"
             >
-              <MessageCircle size={20} />
+              <MessageCircle size={20} aria-hidden="true" />
               Enquire on WhatsApp
-              <ArrowRight size={18} />
+              <ArrowRight size={18} aria-hidden="true" />
             </a>
 
             <a
               href={`tel:${PHONE_NUMBER}`}
               className="inline-flex items-center gap-3 rounded-full border border-[#D8B66A] px-8 py-4 font-bold text-white transition hover:bg-white/10"
             >
-              <Phone size={19} />
+              <Phone size={19} aria-hidden="true" />
               Call Hotel
             </a>
           </div>
 
           <div className="mt-9 flex items-center justify-center gap-2 text-sm text-[#E5D6B5]">
-            <MapPin size={18} />
+            <MapPin size={18} aria-hidden="true" />
             Opposite HDFC Bank, Tajpur Road, Ludhiana, Punjab 141015
           </div>
 
@@ -518,11 +496,10 @@ export default function BanquetHallPage() {
             className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#D8B66A] underline underline-offset-4 hover:text-white"
           >
             Visit Contact Page
-            <ArrowRight size={16} />
+            <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
       </section>
-
     </main>
   );
 }
