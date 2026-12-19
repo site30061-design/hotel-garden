@@ -5,6 +5,7 @@ import {
   Briefcase,
   Heart,
   Building2,
+  BedDouble,
 } from 'lucide-react';
 
 const eventLinks = [
@@ -32,6 +33,14 @@ const eventLinks = [
     label: 'Explore Wedding & Events',
     icon: Heart,
   },
+  {
+    title: 'Hotel Rooms in Ludhiana',
+    description:
+      'Explore Standard, Deluxe, Luxury Suite and Premium rooms at Hotel Green Garden, Tajpur Road, Ludhiana. View room options, facilities and booking details.',
+    link: '/rooms/',
+    label: 'Explore Our Hotel Rooms',
+    icon: BedDouble,
+  },
 ];
 
 export default function EventFacilitiesLinks() {
@@ -44,26 +53,26 @@ export default function EventFacilitiesLinks() {
 
         <div className="mx-auto mb-12 max-w-3xl text-center">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#a88945]">
-            Celebrations & Business Gatherings
+            Celebrations, Accommodation & Business Gatherings
           </p>
 
           <h2
             id="event-facilities-heading"
             className="mb-4 text-3xl font-bold text-[#173d2d] md:text-4xl"
           >
-            Banquet Hall, Wedding & Conference Facilities in Ludhiana
+            Hotel Rooms, Banquet Hall & Conference Facilities in Ludhiana
           </h2>
 
           <p className="text-base leading-7 text-gray-600">
             Hotel Green Garden, Opp. HDFC Bank, Tajpur Road,
             Ludhiana offers accommodation and facilities for
             celebrations, family functions and business gatherings.
-            Explore our banquet hall, conference room and wedding
-            event facilities below.
+            Explore our hotel rooms, banquet hall, conference room
+            and wedding event facilities below.
           </p>
         </div>
 
-        <div className="grid gap-7 md:grid-cols-3">
+        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
           {eventLinks.map((item) => {
             const Icon = item.icon;
 
@@ -83,7 +92,7 @@ export default function EventFacilitiesLinks() {
                   {item.title}
                 </h3>
 
-                <p className="mb-6 min-h-[110px] text-sm leading-7 text-gray-600">
+                <p className="mb-6 min-h-[140px] text-sm leading-7 text-gray-600">
                   {item.description}
                 </p>
 
