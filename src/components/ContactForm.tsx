@@ -1,4 +1,3 @@
-
 import { useState, useRef } from 'react';
 import type { FormEvent } from 'react';
 import {
@@ -7,6 +6,7 @@ import {
   MapPin,
   Send,
   MessageCircle,
+  Navigation,
 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 
@@ -72,8 +72,14 @@ export default function ContactForm() {
     }
   };
 
-  const mapsUrl =
-    'https://www.google.com/maps/search/?api=1&query=Hotel+Green+Garden+Opposite+HDFC+Bank+Tajpur+Road+Ludhiana+Punjab+141015';
+  const mapsSearchUrl =
+    'https://www.google.com/maps/search/?api=1&query=Hotel+Green+Garden+Opposite+HDFC+Bank+Tajpur+Road+Bhamian+Khurd+Ludhiana+Punjab+141015';
+
+  const mapsDirectionsUrl =
+    'https://www.google.com/maps/dir/?api=1&destination=Hotel+Green+Garden%2C+Opp.+HDFC+Bank%2C+Tajpur+Road%2C+Bhamian+Khurd%2C+Ludhiana%2C+Punjab+141015';
+
+  const mapEmbedUrl =
+    'https://maps.google.com/maps?q=Hotel%20Green%20Garden%2C%20Opposite%20HDFC%20Bank%2C%20Tajpur%20Road%2C%20Bhamian%20Khurd%2C%20Ludhiana%2C%20Punjab%20141015&t=&z=15&ie=UTF8&iwloc=&output=embed';
 
   const whatsappMessage =
     'Hello Hotel Green Garden! I would like to enquire about room availability, bookings and hotel facilities. Please share the details.';
@@ -85,7 +91,7 @@ export default function ContactForm() {
     <main className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-16 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Page Introduction */}
+        {/* PAGE INTRODUCTION */}
         <header className="text-center mb-14 md:mb-16">
           <p className="text-emerald-700 uppercase tracking-widest text-sm font-semibold mb-4">
             Hotel Green Garden | Ludhiana, Punjab
@@ -109,10 +115,10 @@ export default function ContactForm() {
           </p>
         </header>
 
-        {/* Contact Information and Form */}
+        {/* CONTACT INFORMATION AND FORM */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
 
-          {/* Contact Details */}
+          {/* CONTACT DETAILS */}
           <section
             className="bg-white rounded-2xl shadow-xl p-7 md:p-8"
             aria-labelledby="contact-details-heading"
@@ -134,7 +140,7 @@ export default function ContactForm() {
 
             <div className="space-y-8">
 
-              {/* Address */}
+              {/* ADDRESS */}
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
                   <MapPin className="text-emerald-700" size={24} />
@@ -156,18 +162,19 @@ export default function ContactForm() {
                   </address>
 
                   <a
-                    href={mapsUrl}
+                    href={mapsDirectionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block text-emerald-700 font-semibold mt-3 hover:text-emerald-900"
+                    className="inline-flex items-center gap-2 text-emerald-700 font-semibold mt-3 hover:text-emerald-900"
                     aria-label="Get directions to Hotel Green Garden in Ludhiana on Google Maps"
                   >
-                    Get Directions on Google Maps →
+                    <Navigation size={17} />
+                    Get Directions on Google Maps
                   </a>
                 </div>
               </div>
 
-              {/* Phone */}
+              {/* PHONE */}
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
                   <Phone className="text-emerald-700" size={24} />
@@ -192,7 +199,7 @@ export default function ContactForm() {
                 </div>
               </div>
 
-              {/* Email */}
+              {/* EMAIL */}
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
                   <Mail className="text-emerald-700" size={24} />
@@ -216,7 +223,7 @@ export default function ContactForm() {
                 </div>
               </div>
 
-              {/* WhatsApp */}
+              {/* WHATSAPP */}
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
                   <MessageCircle className="text-emerald-700" size={24} />
@@ -243,7 +250,7 @@ export default function ContactForm() {
               </div>
             </div>
 
-            {/* Location Information */}
+            {/* LOCATION INFORMATION */}
             <div className="mt-9 pt-7 border-t border-gray-200">
               <h3 className="font-semibold text-gray-900 mb-3">
                 Find Our Hotel on Tajpur Road, Ludhiana
@@ -258,7 +265,7 @@ export default function ContactForm() {
             </div>
           </section>
 
-          {/* Contact Form */}
+          {/* CONTACT FORM */}
           <section
             className="bg-white rounded-2xl shadow-xl p-7 md:p-8"
             aria-labelledby="contact-form-heading"
@@ -411,7 +418,68 @@ export default function ContactForm() {
           </section>
         </div>
 
-        {/* Internal Navigation Links */}
+        {/* GOOGLE MAP SECTION */}
+        <section
+          className="mt-14 md:mt-16 bg-white rounded-2xl shadow-xl overflow-hidden"
+          aria-labelledby="hotel-map-heading"
+        >
+          <div className="p-7 md:p-9 text-center">
+            <p className="text-emerald-700 uppercase tracking-widest text-sm font-semibold mb-3">
+              Our Location
+            </p>
+
+            <h2
+              id="hotel-map-heading"
+              className="text-2xl md:text-3xl font-bold text-gray-900 mb-3"
+              style={{ fontFamily: "'Gilda Display', serif" }}
+            >
+              Find Hotel Green Garden on Google Maps
+            </h2>
+
+            <p className="text-gray-600 max-w-2xl mx-auto leading-relaxed">
+              Visit Hotel Green Garden on Tajpur Road, opposite HDFC Bank,
+              Bhamian Khurd, Ludhiana, Punjab 141015.
+              Use the map below to view our location.
+            </p>
+          </div>
+
+          <div className="w-full h-[320px] sm:h-[400px] md:h-[450px]">
+            <iframe
+              src={mapEmbedUrl}
+              title="Google Map showing Hotel Green Garden, Tajpur Road, Ludhiana"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+
+          <div className="p-6 md:p-7 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href={mapsDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-emerald-700 text-white px-7 py-3 rounded-lg font-semibold hover:bg-emerald-800 transition-all"
+            >
+              <Navigation size={19} />
+              Get Directions
+            </a>
+
+            <a
+              href={mapsSearchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto border border-emerald-700 text-emerald-800 px-7 py-3 rounded-lg font-semibold hover:bg-emerald-50 transition-all"
+            >
+              <MapPin size={19} />
+              View on Google Maps
+            </a>
+          </div>
+        </section>
+
+        {/* INTERNAL NAVIGATION LINKS */}
         <section
           className="mt-14 md:mt-16 bg-white rounded-2xl shadow-lg p-7 md:p-9"
           aria-labelledby="explore-hotel-heading"
@@ -507,7 +575,7 @@ export default function ContactForm() {
           </div>
         </section>
 
-        {/* Final Contact CTA */}
+        {/* FINAL CONTACT CTA */}
         <section className="text-center mt-12">
           <h2
             className="text-2xl md:text-3xl font-bold text-gray-900 mb-3"
