@@ -13,6 +13,7 @@ import {
   Hotel,
   Phone,
   ChevronDown,
+  Building2,
 } from 'lucide-react';
 
 const whatsappLink =
@@ -329,24 +330,33 @@ export default function ConferenceRoomPage() {
             </p>
 
             <h2 className="text-3xl font-bold text-[#193729] md:text-4xl">
-              Hotel Rooms, Banquet Hall and Events
+              Hotel Rooms, Banquet Hall and Other Facilities
             </h2>
+
+            <p className="mx-auto mt-4 max-w-3xl leading-7 text-gray-600">
+              Explore accommodation, wedding and event facilities
+              and other services at Hotel Green Garden, Tajpur Road,
+              Ludhiana.
+            </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
 
             <a
               href="/rooms/"
               className="rounded-2xl border border-[#e3dccb] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
               <Hotel className="mb-4 h-8 w-8 text-[#a7864f]" />
+
               <h3 className="text-xl font-bold text-[#193729]">
                 Hotel Rooms in Ludhiana
               </h3>
+
               <p className="mt-3 text-sm leading-7 text-gray-600">
                 Explore Standard, Deluxe, Luxury Suite and Premium
                 room categories at Hotel Green Garden.
               </p>
+
               <span className="mt-5 inline-flex items-center gap-2 font-semibold text-[#98763f]">
                 View Rooms <ArrowRight className="h-4 w-4" />
               </span>
@@ -357,13 +367,16 @@ export default function ConferenceRoomPage() {
               className="rounded-2xl border border-[#e3dccb] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
               <Users className="mb-4 h-8 w-8 text-[#a7864f]" />
+
               <h3 className="text-xl font-bold text-[#193729]">
                 Banquet Hall in Ludhiana
               </h3>
+
               <p className="mt-3 text-sm leading-7 text-gray-600">
                 Enquire about weddings, birthday parties and
                 family celebrations at our banquet hall.
               </p>
+
               <span className="mt-5 inline-flex items-center gap-2 font-semibold text-[#98763f]">
                 Explore Banquet Hall <ArrowRight className="h-4 w-4" />
               </span>
@@ -374,15 +387,38 @@ export default function ConferenceRoomPage() {
               className="rounded-2xl border border-[#e3dccb] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
               <CalendarDays className="mb-4 h-8 w-8 text-[#a7864f]" />
+
               <h3 className="text-xl font-bold text-[#193729]">
                 Wedding & Events
               </h3>
+
               <p className="mt-3 text-sm leading-7 text-gray-600">
                 Explore wedding functions, family occasions
                 and event enquiries.
               </p>
+
               <span className="mt-5 inline-flex items-center gap-2 font-semibold text-[#98763f]">
                 Explore Events <ArrowRight className="h-4 w-4" />
+              </span>
+            </a>
+
+            <a
+              href="/facilities/"
+              className="rounded-2xl border border-[#e3dccb] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+            >
+              <Building2 className="mb-4 h-8 w-8 text-[#a7864f]" />
+
+              <h3 className="text-xl font-bold text-[#193729]">
+                Hotel Facilities in Ludhiana
+              </h3>
+
+              <p className="mt-3 text-sm leading-7 text-gray-600">
+                Discover the restaurant, swimming pool, lawn,
+                indoor parking and other hotel facilities.
+              </p>
+
+              <span className="mt-5 inline-flex items-center gap-2 font-semibold text-[#98763f]">
+                Explore Facilities <ArrowRight className="h-4 w-4" />
               </span>
             </a>
 
