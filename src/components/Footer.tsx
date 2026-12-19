@@ -1,4 +1,3 @@
-
 import {
   Mail,
   Phone,
@@ -15,8 +14,8 @@ import {
   CalendarDays,
   Presentation,
   Home,
-  Hotel,
   ArrowUpRight,
+  Navigation,
 } from 'lucide-react';
 
 interface FooterProps {
@@ -32,6 +31,12 @@ const whatsappLink =
   encodeURIComponent(
     'Hello Hotel Green Garden! I would like to enquire about room availability, booking rates and hotel facilities in Ludhiana.'
   );
+
+const mapsDirectionsUrl =
+  'https://www.google.com/maps/dir/?api=1&destination=Hotel+Green+Garden%2C+Opp.+HDFC+Bank%2C+Tajpur+Road%2C+Bhamian+Khurd%2C+Ludhiana%2C+Punjab+141015';
+
+const mapsSearchUrl =
+  'https://www.google.com/maps/search/?api=1&query=Hotel+Green+Garden+Opp+HDFC+Bank+Tajpur+Road+Bhamian+Khurd+Ludhiana+Punjab+141015';
 
 const quickLinks = [
   { label: 'Home', href: '/', icon: Home },
@@ -239,7 +244,7 @@ export default function Footer(_props: FooterProps = {}) {
             </ul>
           </div>
 
-          {/* CONSISTENT HOTEL CONTACT DETAILS */}
+          {/* HOTEL CONTACT DETAILS */}
           <address className="not-italic">
             <h2 className="text-lg font-bold mb-6 text-[#D8B66A]">
               Contact Hotel Green Garden
@@ -247,6 +252,7 @@ export default function Footer(_props: FooterProps = {}) {
 
             <ul className="space-y-5">
 
+              {/* PHONE */}
               <li className="flex items-start gap-3">
                 <Phone
                   size={19}
@@ -268,6 +274,7 @@ export default function Footer(_props: FooterProps = {}) {
                 </div>
               </li>
 
+              {/* EMAIL */}
               <li className="flex items-start gap-3">
                 <Mail
                   size={19}
@@ -289,6 +296,7 @@ export default function Footer(_props: FooterProps = {}) {
                 </div>
               </li>
 
+              {/* ADDRESS AND GOOGLE MAPS */}
               <li className="flex items-start gap-3">
                 <MapPin
                   size={19}
@@ -309,12 +317,25 @@ export default function Footer(_props: FooterProps = {}) {
                   </p>
 
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=Hotel+Green+Garden+Opp+HDFC+Bank+Tajpur+Road+Bhamian+Khurd+Ludhiana+Punjab+141015"
+                    href={mapsDirectionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block mt-3 text-sm font-semibold text-[#D8B66A] hover:text-white transition-colors"
+                    aria-label="Get directions to Hotel Green Garden on Google Maps"
+                    className="inline-flex items-center gap-2 mt-3 text-sm font-semibold text-[#D8B66A] hover:text-white transition-colors"
                   >
-                    Get Directions →
+                    <Navigation size={16} />
+                    Get Directions
+                    <ArrowUpRight size={14} />
+                  </a>
+
+                  <a
+                    href={mapsSearchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 mt-3 text-sm text-gray-300 hover:text-[#D8B66A] transition-colors"
+                  >
+                    <MapPin size={16} />
+                    View on Google Maps
                   </a>
                 </div>
               </li>
@@ -332,6 +353,19 @@ export default function Footer(_props: FooterProps = {}) {
             dining, banquet bookings, conference facilities and
             wedding events.
           </p>
+
+          <div className="flex justify-center mt-5">
+            <a
+              href={mapsDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#D8B66A] px-6 py-3 text-sm font-bold text-[#123B2D] hover:bg-[#E7CB8B] transition-colors"
+            >
+              <Navigation size={18} />
+              Get Directions to Our Hotel
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
         </div>
 
         {/* COPYRIGHT AND PRIMARY NAVIGATION */}
