@@ -404,6 +404,10 @@ function App() {
   const whatsappLink =
     `https://wa.me/917814391779?text=${encodeURIComponent(whatsappMessage)}`;
 
+  // Google Maps directions for Hotel Green Garden.
+  const directionsLink =
+    'https://www.google.com/maps/dir/?api=1&destination=Hotel+Green+Garden%2C+Opp.+HDFC+Bank%2C+Tajpur+Road%2C+Guru+Ram+Das+Nagar%2C+Bhamian+Khurd%2C+Ludhiana%2C+Punjab+141015';
+
   const showBackButton =
     canGoBack &&
     (currentView === 'details' || currentPage === 'hotel-details');
@@ -465,6 +469,52 @@ function App() {
       {currentView === 'home' && (
         <>
           <Hero onSearch={handleSearch} />
+
+          {/* Homepage Google Maps Directions Button */}
+          <section className="bg-[#faf9f5] px-4 py-8 sm:py-10">
+            <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 rounded-2xl border border-[#D8BD83] bg-white px-6 py-7 shadow-sm sm:flex-row sm:px-10">
+              <div className="text-center sm:text-left">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B38B42]">
+                  Visit Hotel Green Garden
+                </p>
+
+                <h2 className="mt-2 text-xl font-bold text-[#123B2D] sm:text-2xl">
+                  Find Us on Google Maps
+                </h2>
+
+                <p className="mt-2 text-sm leading-6 text-gray-600">
+                  Opp. HDFC Bank, Tajpur Road, Bhamian Khurd,
+                  Ludhiana, Punjab 141015.
+                </p>
+              </div>
+
+              <a
+                href={directionsLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Get directions to Hotel Green Garden on Google Maps"
+                className="inline-flex shrink-0 items-center justify-center gap-3 rounded-lg bg-[#123B2D] px-7 py-4 font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1D5943] hover:shadow-lg"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                  aria-hidden="true"
+                >
+                  <path d="M3 11l19-9-9 19-2-8-8-2z" />
+                  <path d="M11 13l5-5" />
+                </svg>
+
+                Get Directions
+              </a>
+            </div>
+          </section>
+
           <FeaturedRooms />
           <EventFacilitiesLinks />
           <FAQ />
