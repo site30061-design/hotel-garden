@@ -6,6 +6,7 @@ import {
   Phone,
   MessageCircle,
   ChevronRight,
+  CalendarDays,
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -14,51 +15,15 @@ interface HeaderProps {
 }
 
 const navigationItems = [
-  {
-    id: 'home',
-    label: 'Home',
-    href: '/',
-  },
-  {
-    id: 'about',
-    label: 'About Hotel',
-    href: '/about/',
-  },
-  {
-    id: 'hotels',
-    label: 'Hotel Rooms',
-    href: '/rooms/',
-  },
-  {
-    id: 'facilities',
-    label: 'Hotel Facilities',
-    href: '/facilities/',
-  },
-  {
-    id: 'banquet',
-    label: 'Banquet Hall',
-    href: '/banquet-hall-ludhiana/',
-  },
-  {
-    id: 'conference',
-    label: 'Conference Room',
-    href: '/conference-room-ludhiana/',
-  },
-  {
-    id: 'wedding',
-    label: 'Wedding & Events',
-    href: '/wedding-and-events/',
-  },
-  {
-    id: 'around',
-    label: 'Around Us',
-    href: '/around-us/',
-  },
-  {
-    id: 'contact',
-    label: 'Contact',
-    href: '/contact/',
-  },
+  { id: 'home', label: 'Home', href: '/' },
+  { id: 'about', label: 'About Hotel', href: '/about/' },
+  { id: 'hotels', label: 'Hotel Rooms', href: '/rooms/' },
+  { id: 'facilities', label: 'Hotel Facilities', href: '/facilities/' },
+  { id: 'banquet', label: 'Banquet Hall', href: '/banquet-hall-ludhiana/' },
+  { id: 'conference', label: 'Conference Room', href: '/conference-room-ludhiana/' },
+  { id: 'wedding', label: 'Wedding & Events', href: '/wedding-and-events/' },
+  { id: 'around', label: 'Around Us', href: '/around-us/' },
+  { id: 'contact', label: 'Contact', href: '/contact/' },
 ];
 
 const phoneNumber = '+917814391779';
@@ -68,6 +33,8 @@ const whatsappLink =
   encodeURIComponent(
     'Hello Hotel Green Garden! I would like to enquire about room availability, booking rates and hotel facilities in Ludhiana.'
   );
+
+const bookingLink = '/#booking';
 
 export default function Header({
   currentSection,
@@ -129,7 +96,7 @@ export default function Header({
             onClick={() =>
               setMobileMenuOpen((previous) => !previous)
             }
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-gray-200 text-[#123B2D] transition-colors hover:bg-emerald-50 md:hidden"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-gray-200 text-[#123B2D] transition-colors hover:bg-emerald-50 md:hidden"
             aria-label={
               mobileMenuOpen
                 ? 'Close main navigation'
@@ -139,9 +106,9 @@ export default function Header({
             aria-controls="hotel-main-mobile-navigation"
           >
             {mobileMenuOpen ? (
-              <X size={25} aria-hidden="true" />
+              <X size={24} aria-hidden="true" />
             ) : (
-              <Menu size={25} aria-hidden="true" />
+              <Menu size={24} aria-hidden="true" />
             )}
           </button>
 
@@ -201,8 +168,26 @@ export default function Header({
 
           </div>
 
-          {/* MOBILE RIGHT SPACER */}
-          <div className="w-11 shrink-0 md:hidden" />
+          {/* DESKTOP BOOK NOW BUTTON */}
+          <a
+            href={bookingLink}
+            className="hidden shrink-0 items-center justify-center gap-2 rounded-lg bg-[#D8B66A] px-3 py-3 text-xs font-extrabold tracking-wide text-[#123B2D] shadow-md transition-all hover:bg-[#E7CB8B] hover:shadow-lg lg:px-4 md:inline-flex"
+            aria-label="Book a room at Hotel Green Garden"
+          >
+            <CalendarDays size={17} aria-hidden="true" />
+            BOOK NOW
+          </a>
+
+          {/* MOBILE BOOK NOW BUTTON */}
+          <a
+            href={bookingLink}
+            onClick={closeMobileMenu}
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#D8B66A] px-3 py-3 text-[11px] font-extrabold tracking-wide text-[#123B2D] shadow-md transition-colors hover:bg-[#E7CB8B] md:hidden"
+            aria-label="Book a room at Hotel Green Garden"
+          >
+            <CalendarDays size={16} aria-hidden="true" />
+            BOOK NOW
+          </a>
 
         </div>
 
