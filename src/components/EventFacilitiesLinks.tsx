@@ -12,33 +12,34 @@ const eventLinks = [
   {
     title: 'Banquet Hall in Ludhiana',
     description:
-      'Explore the banquet hall at Hotel Green Garden, Tajpur Road, Ludhiana. Enquire about wedding functions, marriage ceremonies, receptions, birthdays, Haldi, Mehndi and family celebrations.',
+      'Looking for a banquet hall in Ludhiana? Explore Hotel Green Garden on Tajpur Road for weddings, marriage functions, receptions, birthdays, Haldi, Mehndi and family celebrations.',
     link: '/banquet-hall-ludhiana/',
-    label: 'Explore Our Banquet Hall',
+    label: 'Explore Banquet Hall in Ludhiana',
     icon: CalendarDays,
-  },
-  {
-    title: 'Conference Room in Ludhiana',
-    description:
-      'Discover the conference room facilities at Hotel Green Garden, Ludhiana for business meetings, corporate gatherings, professional discussions and presentations.',
-    link: '/conference-room-ludhiana/',
-    label: 'Explore Our Conference Room',
-    icon: Briefcase,
+    featured: true,
   },
   {
     title: 'Wedding & Events Venue in Ludhiana',
     description:
-      'Explore Hotel Green Garden for wedding events and family celebrations in Ludhiana, including receptions, Haldi, Mehndi, ring ceremonies and other special occasions.',
+      'Explore Hotel Green Garden for wedding events and family celebrations, including receptions, Haldi, Mehndi, ring ceremonies and other special occasions.',
     link: '/wedding-and-events/',
     label: 'Explore Wedding & Events',
     icon: Heart,
   },
   {
+    title: 'Conference Room in Ludhiana',
+    description:
+      'Discover conference room facilities for business meetings, corporate gatherings, professional discussions and presentations at Hotel Green Garden.',
+    link: '/conference-room-ludhiana/',
+    label: 'Explore Conference Room',
+    icon: Briefcase,
+  },
+  {
     title: 'Hotel Rooms in Ludhiana',
     description:
-      'Explore Standard, Deluxe, Luxury Suite and Premium rooms at Hotel Green Garden, Tajpur Road, Ludhiana. View room options, facilities and booking details.',
+      'Explore Standard, Deluxe, Luxury Suite and Premium rooms at Hotel Green Garden, Tajpur Road, Ludhiana. View room options and booking details.',
     link: '/rooms/',
-    label: 'Explore Our Hotel Rooms',
+    label: 'Explore Hotel Rooms',
     icon: BedDouble,
   },
 ];
@@ -53,22 +54,22 @@ export default function EventFacilitiesLinks() {
 
         <div className="mx-auto mb-12 max-w-3xl text-center">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#a88945]">
-            Celebrations, Accommodation & Business Gatherings
+            Weddings, Functions & Celebrations
           </p>
 
           <h2
             id="event-facilities-heading"
             className="mb-4 text-3xl font-bold text-[#173d2d] md:text-4xl"
           >
-            Hotel Rooms, Banquet Hall & Conference Facilities in Ludhiana
+            Banquet Hall in Ludhiana for Weddings & Family Functions
           </h2>
 
           <p className="text-base leading-7 text-gray-600">
-            Hotel Green Garden, Opp. HDFC Bank, Tajpur Road,
-            Ludhiana offers accommodation and facilities for
-            celebrations, family functions and business gatherings.
-            Explore our hotel rooms, banquet hall, conference room
-            and wedding event facilities below.
+            Celebrate special occasions at Hotel Green Garden,
+            Opp. HDFC Bank, Tajpur Road, Ludhiana. Explore our
+            banquet hall for weddings, marriage functions,
+            receptions, birthdays and family celebrations.
+            We also offer hotel rooms and conference facilities.
           </p>
         </div>
 
@@ -79,7 +80,11 @@ export default function EventFacilitiesLinks() {
             return (
               <article
                 key={item.link}
-                className="group rounded-2xl border border-[#e8e0ce] bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className={`group rounded-2xl border bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
+                  item.featured
+                    ? 'border-[#c9a85f] ring-1 ring-[#e8d8b2]'
+                    : 'border-[#e8e0ce]'
+                }`}
               >
                 <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-[#173d2d] text-[#e5c77d]">
                   <Icon
