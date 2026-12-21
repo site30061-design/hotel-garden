@@ -18,80 +18,85 @@ import {
 const WHATSAPP_NUMBER = '917814391779';
 const PHONE_NUMBER = '7814391779';
 
+const whatsappMessage = encodeURIComponent(
+  'Hello Hotel Green Garden, I would like to enquire about your banquet hall in Ludhiana. Please share availability, pricing and event arrangements. Event type: ____. Event date: ____. Approximate guests: ____.'
+);
+
+const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
+
 const events = [
   {
-    icon: <Heart size={30} />,
-    title: 'Wedding Functions',
+    icon: <Heart size={28} />,
+    title: 'Wedding & Marriage Functions',
     description:
-      'Enquire about wedding celebrations and family functions at Hotel Green Garden, Ludhiana.',
+      'Enquire about wedding celebrations, marriage functions and special family occasions at Hotel Green Garden.',
   },
   {
-    icon: <Sparkles size={30} />,
-    title: 'Haldi & Mehndi',
+    icon: <Sparkles size={28} />,
+    title: 'Haldi & Mehndi Ceremonies',
     description:
       'Discuss arrangements for Haldi, Mehndi and other pre-wedding celebrations.',
   },
   {
-    icon: <Users size={30} />,
+    icon: <Users size={28} />,
     title: 'Family Functions',
     description:
-      'A venue to enquire about family gatherings and special occasions.',
+      'Enquire about a venue for family gatherings and special celebrations.',
   },
   {
-    icon: <CalendarDays size={30} />,
+    icon: <CalendarDays size={28} />,
     title: 'Birthday Parties',
     description:
-      'Plan birthday celebrations and get in touch to discuss your requirements.',
+      'Plan a birthday celebration and contact our team to discuss your requirements.',
   },
   {
-    icon: <Heart size={30} />,
+    icon: <Heart size={28} />,
     title: 'Engagement & Reception',
     description:
-      'Enquire about arrangements for engagement ceremonies and wedding receptions.',
+      'Discuss arrangements for engagement ceremonies, ring ceremonies and wedding receptions.',
   },
   {
-    icon: <Hotel size={30} />,
+    icon: <Building2 size={28} />,
     title: 'Corporate Events',
     description:
-      'Contact our team to discuss your business and corporate event requirements.',
+      'Contact our team to discuss your business functions and corporate event requirements.',
   },
 ];
 
 const faqs = [
   {
-    question: 'Where is Hotel Green Garden banquet hall located?',
+    question: 'Where is Hotel Green Garden banquet hall located in Ludhiana?',
     answer:
       'Hotel Green Garden is located opposite HDFC Bank, Tajpur Road, Guru Ram Das Nagar, Bhamian Khurd, Ludhiana, Punjab 141015.',
   },
   {
     question: 'What types of functions can I enquire about?',
     answer:
-      'You can enquire about weddings, Haldi and Mehndi ceremonies, engagement functions, receptions, birthdays, family gatherings and corporate events.',
+      'You can enquire about weddings, marriage functions, Haldi, Mehndi, engagement ceremonies, ring ceremonies, receptions, birthday parties, family gatherings and corporate events.',
   },
   {
     question: 'How can I check banquet hall availability?',
     answer:
-      'Contact Hotel Green Garden by WhatsApp or phone at 78143-91779 to discuss your event date, availability and arrangements.',
+      'Call 78143-91779 or contact Hotel Green Garden on WhatsApp. Share your preferred event date and approximate guest count to discuss availability.',
   },
   {
-    question: 'Can guests book rooms for wedding functions?',
+    question: 'How can I enquire about banquet hall prices?',
     answer:
-      'Yes. Hotel Green Garden also has guest accommodation. Visit our Rooms page to explore room categories and enquire about availability.',
+      'Contact our team with your event date, function type and approximate guest count to discuss applicable pricing and arrangements.',
   },
   {
-    question: 'How can I enquire about banquet hall pricing?',
+    question: 'Can I visit the banquet hall before booking?',
     answer:
-      'Contact our team directly with your event date and requirements to discuss applicable pricing and arrangements.',
+      'You can contact Hotel Green Garden to discuss your event requirements and arrange a visit to see the venue.',
+  },
+  {
+    question: 'Are guest rooms also available at the hotel?',
+    answer:
+      'Yes. Hotel Green Garden also offers guest accommodation. Visit our Rooms page to explore room categories and enquire about room availability.',
   },
 ];
 
 export default function BanquetHallPage() {
-  const whatsappMessage = encodeURIComponent(
-    'Hello Hotel Green Garden, I would like to enquire about your banquet hall in Ludhiana. Please share availability, pricing and event details.'
-  );
-
-  const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
-
   const handleImageError = (
     event: SyntheticEvent<HTMLImageElement>
   ) => {
@@ -143,13 +148,13 @@ export default function BanquetHallPage() {
           </div>
 
           <p className="mb-5 text-sm uppercase tracking-[0.2em] text-[#E5D6B5]">
-            Tajpur Road · Punjab
+            Tajpur Road · Bhamian Khurd · Punjab
           </p>
 
           <h1 className="font-serif text-3xl font-bold leading-tight md:text-6xl">
             Banquet Hall in Ludhiana
             <span className="mt-3 block text-[#D8B66A]">
-              Wedding & Event Venue
+              Wedding & Marriage Function Venue
             </span>
           </h1>
 
@@ -157,10 +162,10 @@ export default function BanquetHallPage() {
 
           <p className="mx-auto max-w-3xl text-base leading-8 text-[#E6E9E4] md:text-lg">
             Looking for a banquet hall in Ludhiana for a wedding,
-            birthday party, engagement, reception or family function?
-            Enquire with Hotel Green Garden, opposite HDFC Bank,
-            Tajpur Road, Ludhiana, about event availability and
-            arrangements.
+            marriage function, birthday party, engagement or reception?
+            Enquire with Hotel Green Garden on Tajpur Road, opposite
+            HDFC Bank, Ludhiana, about event availability, pricing
+            and arrangements.
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -191,32 +196,33 @@ export default function BanquetHallPage() {
         <div className="grid items-center gap-10 md:grid-cols-2">
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-[#A17A38]">
-              Weddings · Functions · Celebrations
+              Weddings · Marriage · Celebrations
             </p>
 
             <h2 className="font-serif text-3xl font-bold leading-tight text-[#173B2D] md:text-4xl">
-              Banquet Hall for Weddings and Family Functions in Ludhiana
+              Wedding and Marriage Function Banquet Hall in Ludhiana
             </h2>
 
             <div className="mt-5 h-1 w-20 rounded-full bg-[#C5A15D]" />
 
             <p className="mt-6 leading-8 text-gray-600">
-              Hotel Green Garden offers a banquet hall in Ludhiana
-              for people planning weddings, marriage functions,
-              birthday parties, engagement ceremonies and other
-              special occasions.
+              Hotel Green Garden has a banquet hall for customers
+              planning weddings, marriage functions, birthday parties,
+              engagement ceremonies, receptions and other special
+              occasions in Ludhiana.
             </p>
 
             <p className="mt-4 leading-8 text-gray-600">
-              Whether you are planning a wedding reception, Haldi,
-              Mehndi or a family celebration, contact our team to
-              discuss your event date, requirements and available
-              arrangements.
+              Whether you are organising a wedding reception,
+              Haldi, Mehndi, ring ceremony or a family celebration,
+              contact our team to discuss your event date,
+              guest requirements and available arrangements.
             </p>
 
             <p className="mt-4 leading-8 text-gray-600">
-              Our hotel is situated on Tajpur Road, opposite HDFC
-              Bank, in Guru Ram Das Nagar, Bhamian Khurd, Ludhiana.
+              Our hotel is situated opposite HDFC Bank on Tajpur Road,
+              Guru Ram Das Nagar, Bhamian Khurd, Ludhiana,
+              Punjab 141015.
             </p>
 
             <a
@@ -231,7 +237,7 @@ export default function BanquetHallPage() {
           <div className="overflow-hidden rounded-3xl border border-[#DCC99F] bg-white p-3 shadow-xl">
             <img
               src="/banquet-hall-1.jpg.webp"
-              alt="Banquet hall at Hotel Green Garden, Tajpur Road, Ludhiana"
+              alt="Hotel Green Garden banquet hall for wedding and marriage functions in Ludhiana"
               className="h-72 w-full rounded-2xl object-cover md:h-96"
               width={1200}
               height={800}
@@ -253,14 +259,14 @@ export default function BanquetHallPage() {
             </p>
 
             <h2 className="font-serif text-3xl font-bold text-[#173B2D] md:text-4xl">
-              Weddings, Parties and Events
+              Wedding, Marriage, Birthday and Party Hall Enquiries
             </h2>
 
             <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-[#C5A15D]" />
 
             <p className="mx-auto mt-5 max-w-3xl leading-8 text-gray-600">
-              Explore the types of functions you can enquire about
-              at Hotel Green Garden banquet hall in Ludhiana.
+              Planning a special occasion? Contact Hotel Green Garden
+              to discuss the venue and arrangements for your function.
             </p>
           </div>
 
@@ -295,19 +301,20 @@ export default function BanquetHallPage() {
           </p>
 
           <h2 className="font-serif text-3xl font-bold text-[#173B2D] md:text-4xl">
-            Banquet Hall Photos in Ludhiana
+            Hotel Green Garden Banquet Hall Photos
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl leading-7 text-gray-600">
-            View photographs of the banquet hall at Hotel Green Garden
-            and contact us to discuss your event requirements.
+            View photographs of our banquet hall in Ludhiana.
+            Contact us to discuss your wedding, party or event
+            requirements and arrange a venue visit.
           </p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
           <img
             src="/banquet-hall-1.jpg.webp"
-            alt="Wedding and event banquet hall at Hotel Green Garden Ludhiana"
+            alt="Banquet hall venue at Hotel Green Garden, Tajpur Road, Ludhiana"
             className="h-72 w-full rounded-2xl border border-[#DCC99F] object-cover shadow-md md:h-96"
             width={1200}
             height={800}
@@ -318,7 +325,7 @@ export default function BanquetHallPage() {
 
           <img
             src="/BANQUET%20HALL.webp"
-            alt="Banquet hall interior at Hotel Green Garden on Tajpur Road Ludhiana"
+            alt="Banquet hall interior at Hotel Green Garden in Bhamian Khurd, Ludhiana"
             className="h-72 w-full rounded-2xl border border-[#DCC99F] object-cover shadow-md md:h-96"
             width={1200}
             height={800}
@@ -329,7 +336,7 @@ export default function BanquetHallPage() {
         </div>
       </section>
 
-      {/* Related Hotel Facilities */}
+      {/* Related Facilities */}
       <section className="bg-[#EDE7D9] px-4 py-16">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 text-center">
@@ -338,12 +345,12 @@ export default function BanquetHallPage() {
             </p>
 
             <h2 className="font-serif text-3xl font-bold text-[#173B2D] md:text-4xl">
-              Guest Rooms and Other Facilities
+              Hotel Rooms and Other Facilities in Ludhiana
             </h2>
 
             <p className="mx-auto mt-4 max-w-3xl leading-7 text-gray-600">
-              Explore accommodation, business facilities and other
-              services at Hotel Green Garden, Tajpur Road, Ludhiana.
+              Explore accommodation, conference facilities,
+              restaurant and other services at Hotel Green Garden.
             </p>
           </div>
 
@@ -356,7 +363,7 @@ export default function BanquetHallPage() {
               <Hotel size={30} className="mb-4 text-[#A17A38]" />
 
               <h3 className="text-xl font-bold text-[#173B2D]">
-                Hotel Rooms in Ludhiana
+                Hotel Rooms
               </h3>
 
               <p className="mt-3 text-sm leading-7 text-gray-600">
@@ -380,8 +387,8 @@ export default function BanquetHallPage() {
               </h3>
 
               <p className="mt-3 text-sm leading-7 text-gray-600">
-                Explore information about wedding celebrations,
-                family functions and event enquiries.
+                Explore wedding celebrations, family functions
+                and event enquiries.
               </p>
 
               <span className="mt-5 inline-flex items-center gap-2 font-bold text-[#A17A38]">
@@ -396,7 +403,7 @@ export default function BanquetHallPage() {
               <Users size={30} className="mb-4 text-[#A17A38]" />
 
               <h3 className="text-xl font-bold text-[#173B2D]">
-                Conference Room in Ludhiana
+                Conference Room
               </h3>
 
               <p className="mt-3 text-sm leading-7 text-gray-600">
@@ -416,7 +423,7 @@ export default function BanquetHallPage() {
               <Building2 size={30} className="mb-4 text-[#A17A38]" />
 
               <h3 className="text-xl font-bold text-[#173B2D]">
-                Hotel Facilities in Ludhiana
+                Hotel Facilities
               </h3>
 
               <p className="mt-3 text-sm leading-7 text-gray-600">
@@ -441,7 +448,7 @@ export default function BanquetHallPage() {
           </p>
 
           <h2 className="font-serif text-3xl font-bold text-[#173B2D] md:text-4xl">
-            Banquet Hall FAQs
+            Banquet Hall in Ludhiana – FAQs
           </h2>
 
           <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-[#C5A15D]" />
@@ -471,7 +478,7 @@ export default function BanquetHallPage() {
         </div>
       </section>
 
-      {/* Location and CTA */}
+      {/* Final CTA */}
       <section className="bg-[#123B2D] px-4 py-16 text-center text-white md:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#D8B66A] text-[#173B2D]">
@@ -479,13 +486,14 @@ export default function BanquetHallPage() {
           </div>
 
           <h2 className="font-serif text-3xl font-bold md:text-4xl">
-            Enquire About Banquet Hall Availability
+            Enquire About Banquet Hall Booking in Ludhiana
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl leading-8 text-[#E6E9E4]">
-            Planning a wedding, birthday party, engagement or family
-            function in Ludhiana? Contact Hotel Green Garden to discuss
-            your event date, pricing and arrangements.
+            Planning a wedding, marriage function, birthday party,
+            engagement or reception? Contact Hotel Green Garden
+            to discuss your event date, guest count, pricing
+            and arrangements.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
