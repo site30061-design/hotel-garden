@@ -313,8 +313,9 @@ export default function Hero({ onSearch }: HeroProps) {
           <p className="text-white/95 text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl drop-shadow-md px-2">
             Hotel Green Garden is a hotel on Tajpur Road, Ludhiana, offering
             17 comfortable rooms, restaurant dining, banquet hall, conference
-            facilities, garden views and spaces for family celebrations and
-            business gatherings.
+            facilities and spaces for family celebrations and business
+            gatherings. Guests can also enquire about swimming pool access,
+            which is available at an additional charge.
           </p>
 
           <div className="flex items-center justify-center gap-2 mt-5 text-amber-100 text-xs sm:text-sm tracking-wide">
