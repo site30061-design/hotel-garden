@@ -16,6 +16,26 @@ interface FAQItem {
 
 const faqs: FAQItem[] = [
   {
+    question: 'Where can I find a hotel near me in Ludhiana?',
+    answer:
+      'If you are looking for a hotel near you in Ludhiana, Hotel Green Garden is located opposite HDFC Bank on Tajpur Road, Guru Ram Das Nagar, Bhamian Khurd, Ludhiana, Punjab 141015. You can contact us to check room availability and directions.',
+  },
+  {
+    question: 'Which are the best hotels in Ludhiana?',
+    answer:
+      'The best hotel depends on your location, budget and travel requirements. Hotel Green Garden in Ludhiana offers 17 rooms, a pure vegetarian restaurant, banquet hall, conference room, indoor parking and swimming pool access at an additional charge.',
+  },
+  {
+    question: 'Is Hotel Green Garden a good option when searching for the best hotel around me?',
+    answer:
+      'Hotel Green Garden is an accommodation option on Tajpur Road, Bhamian Khurd, Ludhiana. Guests can explore Standard, Deluxe, Luxury Suite and Premium rooms, along with the hotel restaurant and event facilities. Contact us to confirm availability and suitability for your stay.',
+  },
+  {
+    question: 'Which hotel is available on Tajpur Road, Ludhiana?',
+    answer:
+      'Hotel Green Garden is located on Tajpur Road, opposite HDFC Bank, near Guru Ram Das Nagar, Bhamian Khurd, Ludhiana, Punjab 141015. Call us to enquire about room availability and reservations.',
+  },
+  {
     question: 'Where is Hotel Green Garden located in Ludhiana?',
     answer:
       'Hotel Green Garden is located opposite HDFC Bank, Tajpur Road, Guru Ram Das Nagar, Bhamian Khurd, Ludhiana, Punjab 141015, India. Contact our team if you need directions or assistance reaching the hotel.',
@@ -159,14 +179,14 @@ export default function FAQ() {
             id="faq-heading"
             className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
           >
-            Hotel Green Garden Ludhiana – Frequently Asked Questions
+            Hotel in Ludhiana – Hotel Green Garden FAQs
           </h2>
 
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Find answers about hotel rooms, room prices, restaurant,
-            banquet hall, conference room, swimming pool, parking
-            and reservations at Hotel Green Garden, Tajpur Road,
-            Ludhiana, Punjab.
+            Looking for a hotel near you or exploring hotels in Ludhiana?
+            Find answers about Hotel Green Garden's location on Tajpur Road,
+            room prices, pure vegetarian restaurant, banquet hall,
+            conference room, swimming pool, parking and reservations.
           </p>
         </div>
 
@@ -198,7 +218,6 @@ export default function FAQ() {
           {filteredFAQs.length > 0 ? (
             filteredFAQs.map((faq, index) => {
               const isOpen = openQuestion === faq.question;
-
               const answerId = `faq-answer-${index}`;
 
               return (
