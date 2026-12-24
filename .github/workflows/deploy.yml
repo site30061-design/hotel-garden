@@ -1,4 +1,4 @@
-
+```yaml
 name: Deploy Hotel Green Garden
 
 on:
@@ -50,14 +50,18 @@ jobs:
 
           const baseUrl = 'https://hotelgreengarden.in';
           const socialImage = `${baseUrl}/PROPERTY%20PHOTO.webp`;
-
           const baseHtml = readFileSync('dist/index.html', 'utf8');
 
           const pages = [
             {
+              path: '',
+              title: 'Hotel in Ludhiana | Hotel Near Me | Hotel Green Garden',
+              description: 'Book Hotel Green Garden on Tajpur Road, Ludhiana. Explore 17 rooms, pure vegetarian restaurant, banquet hall, conference room and swimming pool. Call 78143-91779.'
+            },
+            {
               path: 'rooms',
               title: 'Hotel Rooms in Ludhiana | Hotel Green Garden',
-              description: 'Explore Standard, Deluxe and Luxury rooms at Hotel Green Garden, Tajpur Road, Ludhiana. Check room options and booking details.'
+              description: 'Explore Standard, Deluxe, Luxury and Premium rooms at Hotel Green Garden, Tajpur Road, Ludhiana. Check room options and booking details.'
             },
             {
               path: 'about',
@@ -67,7 +71,7 @@ jobs:
             {
               path: 'facilities',
               title: 'Hotel Facilities in Ludhiana | Hotel Green Garden',
-              description: 'Explore the facilities at Hotel Green Garden, Ludhiana, including its restaurant, banquet hall, conference facilities and pool area.'
+              description: 'Explore Hotel Green Garden facilities in Ludhiana, including its restaurant, banquet hall, conference facilities and swimming pool.'
             },
             {
               path: 'around-us',
@@ -81,7 +85,7 @@ jobs:
             },
             {
               path: 'banquet-hall-ludhiana',
-              title: 'Banquet Hall in Ludhiana | Hotel Green Garden',
+              title: 'Banquet Hall in Ludhiana | Wedding & Marriage Venue – Hotel Green Garden',
               description: 'Enquire about the banquet hall at Hotel Green Garden, Tajpur Road, Ludhiana for weddings, birthdays, family functions and special celebrations. Call 78143-91779.'
             },
             {
@@ -139,15 +143,15 @@ jobs:
 
             const existing = tags.find(([tag]) => keyPattern.test(tag));
 
+            const newTag =
+              `<meta ${keyAttribute}="${escapeAttribute(key)}" content="${escapeAttribute(content)}" />`;
+
             if (existing) {
               return html.replace(
                 existing[0],
                 setAttribute(existing[0], 'content', content)
               );
             }
-
-            const newTag =
-              `<meta ${keyAttribute}="${escapeAttribute(key)}" content="${escapeAttribute(content)}" />`;
 
             return html.replace(
               /<\/head>/i,
@@ -158,15 +162,21 @@ jobs:
           function updateCanonical(html, canonicalUrl) {
             const tags = [...html.matchAll(/<link\b[^>]*>/gi)];
 
-            const existing = tags.find(([tag]) =>
+            const canonicalTags = tags.filter(([tag]) =>
               /\brel\s*=\s*(["'])canonical\1/i.test(tag)
             );
 
             const newTag =
               `<link rel="canonical" href="${escapeAttribute(canonicalUrl)}" />`;
 
-            if (existing) {
-              return html.replace(existing[0], newTag);
+            if (canonicalTags.length > 0) {
+              html = html.replace(canonicalTags[0][0], newTag);
+
+              for (const duplicate of canonicalTags.slice(1)) {
+                html = html.replace(duplicate[0], '');
+              }
+
+              return html;
             }
 
             return html.replace(
@@ -175,14 +185,10 @@ jobs:
             );
           }
 
-          function applySEO(html, page) {
-            const canonicalUrl = page.canonical
-              ? `${baseUrl}${page.canonical}`
-              : '';
-
+          function applySEO(html, page, canonicalUrl) {
             html = html.replace(
               /<title>[\s\S]*?<\/title>/i,
-              `<title>${page.title.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</title>`
+              `<title>${escapeAttribute(page.title)}</title>`
             );
 
             html = updateMeta(
@@ -203,7 +209,7 @@ jobs:
               html = updateCanonical(html, canonicalUrl);
             } else {
               html = html.replace(
-                /<link\b(?=[^>]*\brel\s*=\s*(["'])canonical\1)[^>]*>\s*/i,
+                /<link\b(?=[^>]*\brel\s*=\s*(["'])canonical\1)[^>]*>\s*/gi,
                 ''
               );
             }
@@ -232,12 +238,19 @@ jobs:
           }
 
           for (const page of pages) {
-            const pageHtml = applySEO(baseHtml, {
-              ...page,
-              canonical: `/${page.path}/`
-            });
+            const canonicalUrl = page.path
+              ? `${baseUrl}/${page.path}/`
+              : `${baseUrl}/`;
 
-            const outputDirectory = path.join('dist', page.path);
+            const pageHtml = applySEO(
+              baseHtml,
+              page,
+              canonicalUrl
+            );
+
+            const outputDirectory = page.path
+              ? path.join('dist', page.path)
+              : 'dist';
 
             mkdirSync(outputDirectory, { recursive: true });
 
@@ -247,19 +260,22 @@ jobs:
               'utf8'
             );
 
-            console.log(`SEO HTML generated: /${page.path}/`);
+            console.log(`SEO HTML generated: ${canonicalUrl}`);
           }
 
-          const notFoundHtml = applySEO(baseHtml, {
-            title: 'Page Not Found | Hotel Green Garden',
-            description: 'The requested page could not be found on Hotel Green Garden website.',
-            canonical: null,
-            noIndex: true
-          });
+          const notFoundHtml = applySEO(
+            baseHtml,
+            {
+              title: 'Page Not Found | Hotel Green Garden',
+              description: 'The requested page could not be found on Hotel Green Garden website.',
+              noIndex: true
+            },
+            null
+          );
 
           writeFileSync('dist/404.html', notFoundHtml, 'utf8');
 
-          console.log('SEO pages and 404 page generated successfully.');
+          console.log('All SEO HTML pages generated successfully.');
           NODE
 
       - name: Setup GitHub Pages
@@ -286,3 +302,4 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+```
