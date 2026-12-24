@@ -1,4 +1,4 @@
-
+```yaml
 name: Deploy Hotel Green Garden
 
 on:
@@ -38,8 +38,9 @@ jobs:
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
 
       - name: Generate SEO HTML pages
+        shell: bash
         run: |
-          node --input-type=module <<'NODE'
+          cat > generate-seo.mjs <<'NODE'
           import {
             readFileSync,
             writeFileSync,
@@ -50,6 +51,7 @@ jobs:
 
           const baseUrl = 'https://hotelgreengarden.in';
           const socialImage = `${baseUrl}/PROPERTY%20PHOTO.webp`;
+
           const baseHtml = readFileSync('dist/index.html', 'utf8');
 
           const pages = [
@@ -277,6 +279,8 @@ jobs:
 
           console.log('All SEO HTML pages generated successfully.');
           NODE
+
+          node generate-seo.mjs
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
