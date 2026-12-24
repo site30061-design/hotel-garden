@@ -1,4 +1,4 @@
-```yaml
+
 name: Deploy Hotel Green Garden
 
 on:
@@ -51,7 +51,6 @@ jobs:
 
           const baseUrl = 'https://hotelgreengarden.in';
           const socialImage = `${baseUrl}/PROPERTY%20PHOTO.webp`;
-
           const baseHtml = readFileSync('dist/index.html', 'utf8');
 
           const pages = [
@@ -306,4 +305,3 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
-```
