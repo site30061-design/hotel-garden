@@ -45,6 +45,8 @@ type ViewMode =
   | 'conference-room'
   | 'not-found';
 
+const BASE_URL = 'https://hotelgreengarden.in';
+
 function getViewFromPage(page: Page): ViewMode {
   const pageMap: Record<Page, ViewMode> = {
     home: 'home',
@@ -70,14 +72,13 @@ function updateSEO(
   canonicalPath: string,
   noIndex = false
 ) {
-  const baseUrl = 'https://hotelgreengarden.in';
+  const normalizedPath =
+    canonicalPath === '/'
+      ? '/'
+      : `/${canonicalPath.replace(/^\/+|\/+$/g, '')}/`;
 
-  const normalizedPath = canonicalPath.startsWith('/')
-    ? canonicalPath
-    : `/${canonicalPath}`;
-
-  const canonicalUrl = `${baseUrl}${normalizedPath}`;
-  const socialImage = `${baseUrl}/PROPERTY%20PHOTO.webp`;
+  const canonicalUrl = `${BASE_URL}${normalizedPath}`;
+  const socialImage = `${BASE_URL}/PROPERTY%20PHOTO.webp`;
 
   document.title = title;
 
@@ -86,7 +87,7 @@ function updateSEO(
     attribute: string,
     value: string
   ) => {
-    let element = document.querySelector(selector);
+    let element = document.querySelector<HTMLMetaElement>(selector);
 
     if (!element) {
       element = document.createElement('meta');
@@ -103,18 +104,28 @@ function updateSEO(
     element.setAttribute(attribute, value);
   };
 
+  // Set exactly one canonical link.
   const setCanonical = (url: string) => {
-    let element = document.querySelector<HTMLLinkElement>(
+    const canonicalElements = document.querySelectorAll<HTMLLinkElement>(
       'link[rel="canonical"]'
     );
 
-    if (!element) {
-      element = document.createElement('link');
-      element.setAttribute('rel', 'canonical');
-      document.head.appendChild(element);
+    let canonicalElement = canonicalElements[0];
+
+    if (!canonicalElement) {
+      canonicalElement = document.createElement('link');
+      canonicalElement.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalElement);
     }
 
-    element.setAttribute('href', url);
+    canonicalElement.setAttribute('href', url);
+
+    // Remove any accidental duplicate canonical elements.
+    canonicalElements.forEach((element, index) => {
+      if (index > 0) {
+        element.remove();
+      }
+    });
   };
 
   // Basic SEO metadata.
@@ -267,7 +278,7 @@ function App() {
     goBack();
   };
 
-  // Keep the visible page synchronized with browser navigation.
+  // Keep visible page synchronized with browser navigation.
   useEffect(() => {
     setCurrentView(getViewFromPage(currentPage));
 
@@ -339,15 +350,13 @@ function App() {
         canonical: '/wedding-and-events/',
       },
 
-      // Banquet Hall SEO.
       '/banquet-hall-ludhiana': {
-        title: 'Banquet Halls in Ludhiana | Hotel Green Garden',
+        title: 'Banquet Hall in Ludhiana | Wedding & Marriage Venue – Hotel Green Garden',
         description:
           'Looking for a banquet hall in Ludhiana? Enquire about weddings, marriage functions, Haldi, Mehndi, engagements, receptions, birthdays and family celebrations at Hotel Green Garden, Tajpur Road, Ludhiana.',
         canonical: '/banquet-hall-ludhiana/',
       },
 
-      // Conference Room SEO.
       '/conference-room-ludhiana': {
         title: 'Conference Room in Ludhiana | Hotel Green Garden',
         description:
@@ -355,7 +364,6 @@ function App() {
         canonical: '/conference-room-ludhiana/',
       },
 
-      // Internal search results are not intended as Google landing pages.
       '/search': {
         title: 'Hotel Search Results | Hotel Green Garden',
         description:
@@ -364,7 +372,6 @@ function App() {
         noIndex: true,
       },
 
-      // Individual room details are handled separately.
       '/hotel-details': {
         title: 'Hotel Room Details | Hotel Green Garden',
         description:
@@ -384,13 +391,10 @@ function App() {
         pageSEO.noIndex ?? false
       );
     } else {
-      const fallbackCanonical =
-        path === '/' ? '/' : `${path}/`;
-
       updateSEO(
         'Page Not Found | Hotel Green Garden',
         'The requested page could not be found on the Hotel Green Garden website.',
-        fallbackCanonical,
+        path === '/' ? '/' : `${path}/`,
         true
       );
     }
@@ -404,7 +408,6 @@ function App() {
   const whatsappLink =
     `https://wa.me/917814391779?text=${encodeURIComponent(whatsappMessage)}`;
 
-  // Google Maps directions for Hotel Green Garden.
   const directionsLink =
     'https://www.google.com/maps/dir/?api=1&destination=Hotel+Green+Garden%2C+Opp.+HDFC+Bank%2C+Tajpur+Road%2C+Guru+Ram+Das+Nagar%2C+Bhamian+Khurd%2C+Ludhiana%2C+Punjab+141015';
 
@@ -412,7 +415,6 @@ function App() {
     canGoBack &&
     (currentView === 'details' || currentPage === 'hotel-details');
 
-  // Match Header navigation item IDs.
   const headerSection =
     currentView === 'wedding-events'
       ? 'wedding'
@@ -470,7 +472,6 @@ function App() {
         <>
           <Hero onSearch={handleSearch} />
 
-          {/* Homepage Google Maps Directions Button */}
           <section className="bg-[#faf9f5] px-4 py-8 sm:py-10">
             <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 rounded-2xl border border-[#D8BD83] bg-white px-6 py-7 shadow-sm sm:flex-row sm:px-10">
               <div className="text-center sm:text-left">
