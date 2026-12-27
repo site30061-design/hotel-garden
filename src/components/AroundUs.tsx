@@ -118,7 +118,7 @@ export default function AroundUs() {
     'https://www.google.com/maps/search/?api=1&query=Hotel+Green+Garden%2C+Opposite+HDFC+Bank%2C+Tajpur+Road%2C+Ludhiana%2C+Punjab%2C+India';
 
   return (
-    <main className="bg-[#f7f5ef] text-[#183b2d]">
+    <div className="bg-[#f7f5ef] text-[#183b2d]">
 
       {/* SEO Hero Section */}
       <section className="relative overflow-hidden bg-[#102d23] py-20 sm:py-24 lg:py-28">
@@ -163,7 +163,7 @@ export default function AroundUs() {
       {/* Introduction */}
       <section className="mx-auto max-w-7xl px-4 pb-8 pt-16 sm:px-6 lg:px-8 lg:pt-20">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#a4874f]">
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#765516]">
             Around the Hotel
           </span>
 
@@ -171,13 +171,13 @@ export default function AroundUs() {
             Explore Ludhiana During Your Stay
           </h2>
 
-          <p className="mt-5 text-base leading-8 text-[#68766d]">
+          <p className="mt-5 text-base leading-8 text-[#595A54]">
             Whether you are visiting Ludhiana for business, leisure or a
             family trip, Hotel Green Garden on Tajpur Road offers a place
             to stay while you explore different parts of the city.
           </p>
 
-          <p className="mt-4 text-base leading-8 text-[#68766d]">
+          <p className="mt-4 text-base leading-8 text-[#595A54]">
             From shopping and dining to local attractions, transport points
             and business areas, discover useful information to help plan
             your time in Ludhiana.
@@ -188,7 +188,7 @@ export default function AroundUs() {
       {/* Location Categories */}
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
         <div className="mb-10 text-center">
-          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#a4874f]">
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#765516]">
             Explore the City
           </span>
 
@@ -196,7 +196,7 @@ export default function AroundUs() {
             Shopping, Transport and Attractions in Ludhiana
           </h2>
 
-          <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-[#68766d]">
+          <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-[#595A54]">
             Explore different categories of places and services across
             Ludhiana. Check maps for current routes, distances and travel
             times before starting your journey.
@@ -215,7 +215,7 @@ export default function AroundUs() {
                 </div>
 
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a4874f]">
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#765516]">
                     0{index + 1}
                   </span>
 
@@ -223,7 +223,7 @@ export default function AroundUs() {
                     {section.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-6 text-[#7a857e]">
+                  <p className="mt-2 text-sm leading-6 text-[#595A54]">
                     {section.subtitle}
                   </p>
                 </div>
@@ -235,7 +235,7 @@ export default function AroundUs() {
                     key={item.text}
                     className="flex items-center gap-4 border-t border-[#eeeae1] py-4 first:border-t-0"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f5f2e9] text-[#987d49]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f5f2e9] text-[#765516]">
                       {item.icon}
                     </div>
 
@@ -245,7 +245,7 @@ export default function AroundUs() {
                       </p>
                     </div>
 
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#b29a6b] opacity-60 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#765516] opacity-70 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" />
                   </div>
                 ))}
               </div>
@@ -317,7 +317,7 @@ export default function AroundUs() {
                 Hotel Green Garden
               </h3>
 
-              <p className="mt-3 text-sm leading-7 text-white/65">
+              <p className="mt-3 text-sm leading-7 text-white/80">
                 A hotel in Ludhiana for families, couples and business
                 travellers visiting the city.
               </p>
@@ -358,7 +358,7 @@ export default function AroundUs() {
           </div>
         </div>
 
-        <p className="mx-auto mt-12 max-w-3xl text-center text-xs leading-6 text-white/45">
+        <p className="mx-auto mt-12 max-w-3xl text-center text-xs leading-6 text-white/70">
           Travel distances and journey times depend on your route and
           traffic conditions. Please check Google Maps for current
           directions and travel information.
@@ -368,7 +368,7 @@ export default function AroundUs() {
       {/* Internal Links */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="rounded-3xl border border-[#e8e2d4] bg-white p-7 shadow-sm sm:p-10">
-          <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#a4874f]">
+          <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#765516]">
             Discover More
           </span>
 
@@ -376,7 +376,7 @@ export default function AroundUs() {
             Explore Hotel Green Garden
           </h2>
 
-          <p className="mt-4 max-w-3xl text-base leading-8 text-[#68766d]">
+          <p className="mt-4 max-w-3xl text-base leading-8 text-[#595A54]">
             Find more information about our accommodation, hotel facilities,
             event spaces and contact details before planning your visit
             to Ludhiana.
@@ -433,6 +433,6 @@ export default function AroundUs() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
