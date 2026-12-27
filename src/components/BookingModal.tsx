@@ -256,7 +256,7 @@ export default function BookingModal({
         throw new Error('Invalid booking amount. Please check your dates.');
       }
 
-      // INSERT BOOKING ONCE.
+      // INSERT BOOKING ONCE AND RETURN DATABASE BOOKING ID.
       const bookingPayload = {
         hotel_id: '418d39b5-659d-4f0b-be4a-062ec24e22d9',
         room_id: roomData.id,
@@ -271,9 +271,11 @@ export default function BookingModal({
         special_requests: specialRequests.trim()
       };
 
-      const { error: bookingError } = await supabase
+      const { data: savedBooking, error: bookingError } = await supabase
         .from('bookings')
-        .insert(bookingPayload);
+        .insert(bookingPayload)
+        .select('id')
+        .single();
 
       if (bookingError) {
         console.error('BOOKING INSERT ERROR:', {
@@ -293,6 +295,12 @@ export default function BookingModal({
 
         throw new Error(
           `Database booking error: ${diagnosticMessage}`
+        );
+      }
+
+      if (!savedBooking?.id) {
+        throw new Error(
+          'Booking was saved, but its booking ID could not be retrieved. Please contact the hotel before trying again.'
         );
       }
 
@@ -318,17 +326,7 @@ export default function BookingModal({
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              customerName: customerName.trim(),
-              customerEmail: customerEmail.trim(),
-              customerPhone: customerPhone.trim(),
-              roomName: room.name,
-              roomNumber: String(roomData.room_number),
-              checkIn: bookingCheckIn,
-              checkOut: bookingCheckOut,
-              guests: bookingGuests,
-              nights: nights,
-              totalPrice: verifiedGrandTotal,
-              specialRequests: specialRequests.trim()
+              bookingId: savedBooking.id
             })
           }
         );
