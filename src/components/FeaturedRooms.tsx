@@ -240,7 +240,7 @@ export default function FeaturedRooms() {
 
         {/* Section Heading */}
         <div className="mx-auto mb-14 max-w-3xl text-center">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#c5a66b]/40 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#9a7841]">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#c5a66b]/40 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#765516]">
             <Sparkles size={15} aria-hidden="true" />
             Your Comfort, Our Priority
           </div>
@@ -250,14 +250,14 @@ export default function FeaturedRooms() {
             className="mb-5 font-serif text-3xl font-semibold leading-tight text-[#173d32] sm:text-4xl md:text-5xl"
           >
             Hotel Rooms in Ludhiana
-            <span className="block text-[#a8874f]">
+            <span className="block text-[#765516]">
               Explore Rooms at Hotel Green Garden
             </span>
           </h2>
 
           <div className="mx-auto mb-6 h-1 w-20 rounded-full bg-[#c5a66b]" />
 
-          <p className="mx-auto max-w-2xl text-base leading-8 text-[#686b63] md:text-lg">
+          <p className="mx-auto max-w-2xl text-base leading-8 text-[#595A54] md:text-lg">
             Looking for comfortable hotel rooms in Ludhiana?
             Hotel Green Garden on Tajpur Road offers 17 rooms
             across Standard, Deluxe, Luxury Suite and Premium
@@ -296,7 +296,7 @@ export default function FeaturedRooms() {
             </button>
           </div>
         ) : rooms.length === 0 ? (
-          <div className="rounded-xl border border-[#e7e0d2] bg-white p-8 text-center text-[#686b63]">
+          <div className="rounded-xl border border-[#e7e0d2] bg-white p-8 text-center text-[#595A54]">
             Room details are currently unavailable.
             Please contact Hotel Green Garden for bookings.
           </div>
@@ -365,13 +365,13 @@ export default function FeaturedRooms() {
 
                   {/* Room Information */}
                   <div className="flex flex-grow flex-col p-6">
-                    <p className="mb-5 flex-grow text-sm leading-7 text-[#70736c]">
+                    <p className="mb-5 flex-grow text-sm leading-7 text-[#595A54]">
                       {getRoomDescription(room)}
                     </p>
 
                     <div className="mb-5 flex items-center justify-between border-y border-[#eee9df] py-4">
                       <div>
-                        <p className="text-xs font-medium uppercase tracking-wider text-[#85867e]">
+                        <p className="text-xs font-medium uppercase tracking-wider text-[#595A54]">
                           Room Rate
                         </p>
 
@@ -382,12 +382,12 @@ export default function FeaturedRooms() {
                           ).toLocaleString('en-IN')}
                         </p>
 
-                        <p className="text-xs text-[#85867e]">
+                        <p className="text-xs text-[#595A54]">
                           per room per night
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-2 text-xs font-medium text-[#55765f]">
+                      <div className="flex items-center gap-2 text-xs font-medium text-[#365C40]">
                         <CheckCircle2
                           size={16}
                           aria-hidden="true"
@@ -425,7 +425,7 @@ export default function FeaturedRooms() {
                         className={`flex flex-1 items-center justify-center rounded-lg px-3 py-3 text-sm font-semibold transition-all duration-300 ${
                           isAvailable
                             ? 'bg-[#173d32] text-white shadow-md hover:bg-[#245746] hover:shadow-lg'
-                            : 'cursor-not-allowed bg-gray-300 text-gray-600'
+                            : 'cursor-not-allowed bg-gray-300 text-gray-700'
                         }`}
                       >
                         {isAvailable ? 'Book Now' : 'Sold Out'}
@@ -440,14 +440,14 @@ export default function FeaturedRooms() {
 
         {/* Breakfast Information */}
         <div className="mt-10 rounded-xl border border-[#e7e0d2] bg-white p-5 text-center shadow-sm">
-          <p className="text-sm leading-7 text-[#686b63]">
+          <p className="text-sm leading-7 text-[#595A54]">
             <strong className="text-[#173d32]">
               Optional Breakfast:
             </strong>{' '}
             Available at an additional ₹200 per room per night.
             Please confirm breakfast requirements while booking.
           </p>
-          <p className="mt-2 text-xs text-[#85867e]">
+          <p className="mt-2 text-xs text-[#595A54]">
             Swimming pool access is available at an additional charge.
             Please contact the hotel for details.
           </p>
@@ -455,7 +455,7 @@ export default function FeaturedRooms() {
 
         {/* All Rooms Internal Link */}
         <div className="mt-14 text-center">
-          <p className="mb-5 text-sm text-[#77786f]">
+          <p className="mb-5 text-sm text-[#595A54]">
             Explore all 17 rooms at Hotel Green Garden,
             Tajpur Road, Ludhiana, Punjab.
           </p>
