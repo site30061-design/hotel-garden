@@ -51,7 +51,6 @@ export default function Header({
       {/* TOP CONTACT STRIP */}
       <div className="hidden w-full bg-[#123B2D] text-white sm:block">
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6 lg:px-8">
-
           <p className="font-medium tracking-wide">
             Hotel Green Garden | Tajpur Road, Ludhiana, Punjab
           </p>
@@ -131,7 +130,8 @@ export default function Header({
                 HOTEL GREEN GARDEN
               </span>
 
-              <span className="mt-1 text-[9px] font-bold tracking-[0.15em] text-[#B38B42] sm:text-xs sm:tracking-[0.2em]">
+              {/* ACCESSIBLE DARK GOLD TEXT */}
+              <span className="mt-1 text-[9px] font-bold tracking-[0.15em] text-[#765516] sm:text-xs sm:tracking-[0.2em]">
                 LUDHIANA, PUNJAB
               </span>
 
@@ -141,7 +141,7 @@ export default function Header({
             </div>
           </a>
 
-          {/* DESKTOP NAVIGATION - LARGE SCREENS ONLY */}
+          {/* DESKTOP NAVIGATION */}
           <div className="hidden shrink-0 items-center gap-2 xl:flex xl:gap-3 2xl:gap-4">
             {navigationItems.map((item) => {
               const isActive = currentSection === item.id;
