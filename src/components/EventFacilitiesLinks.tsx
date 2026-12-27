@@ -52,7 +52,7 @@ export default function EventFacilitiesLinks() {
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="mx-auto mb-12 max-w-3xl text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#a88945]">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#765516]">
             Stay, Comfort & Celebrations
           </p>
 
@@ -63,7 +63,7 @@ export default function EventFacilitiesLinks() {
             Explore Hotel Rooms & Facilities in Ludhiana
           </h2>
 
-          <p className="text-base leading-7 text-gray-600">
+          <p className="text-base leading-7 text-[#595A54]">
             Hotel Green Garden is located opposite HDFC Bank
             on Tajpur Road, Bhamian Khurd, Ludhiana.
             Explore our 17 hotel rooms, pure vegetarian
@@ -96,14 +96,14 @@ export default function EventFacilitiesLinks() {
                   {item.title}
                 </h3>
 
-                <p className="mb-6 flex-grow text-sm leading-7 text-gray-600">
+                <p className="mb-6 flex-grow text-sm leading-7 text-[#595A54]">
                   {item.description}
                 </p>
 
                 <a
                   href={item.link}
                   aria-label={`${item.label} at Hotel Green Garden, Tajpur Road, Ludhiana`}
-                  className="inline-flex items-center gap-2 font-semibold text-[#9b7936] transition-colors hover:text-[#173d2d]"
+                  className="inline-flex items-center gap-2 font-semibold text-[#765516] transition-colors hover:text-[#173d2d]"
                 >
                   {item.label}
 
