@@ -94,55 +94,16 @@ export default function Hero({ onSearch }: HeroProps) {
 
   const today = getLocalDate(new Date());
 
-  // Preload the first hero image.
+  // Slideshow: change image every 5 seconds.
+  // The first image remains immediately available for LCP.
   useEffect(() => {
-    const firstImage = new Image();
-    firstImage.src = images[0].src;
-  }, []);
-
-  // Preload the next slideshow image before changing slides.
-  useEffect(() => {
-    let cancelled = false;
-    let imageReady = false;
-    let timerFinished = false;
-
-    const nextIndex = (currentImageIndex + 1) % images.length;
-    const nextImage = new Image();
-
-    const showNextImage = () => {
-      if (!cancelled && timerFinished && imageReady) {
-        setCurrentImageIndex(nextIndex);
-      }
-    };
-
-    nextImage.onload = () => {
-      imageReady = true;
-      showNextImage();
-    };
-
-    nextImage.onerror = () => {
-      imageReady = true;
-      showNextImage();
-    };
-
-    nextImage.src = images[nextIndex].src;
-
     const timer = window.setTimeout(() => {
-      timerFinished = true;
-
-      if (nextImage.complete) {
-        imageReady = true;
-      }
-
-      showNextImage();
+      setCurrentImageIndex((previousIndex) => {
+        return (previousIndex + 1) % images.length;
+      });
     }, 5000);
 
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-      nextImage.onload = null;
-      nextImage.onerror = null;
-    };
+    return () => window.clearTimeout(timer);
   }, [currentImageIndex]);
 
   const handleCheckInChange = (value: string) => {
@@ -282,7 +243,11 @@ export default function Hero({ onSearch }: HeroProps) {
           decoding="async"
           width="1600"
           height="900"
-          className="absolute inset-0 w-full h-full object-cover object-center animate-[fadeIn_1s_ease-in-out]"
+          className={`absolute inset-0 w-full h-full object-cover object-center ${
+            currentImageIndex === 0
+              ? ''
+              : 'animate-[fadeIn_1s_ease-in-out]'
+          }`}
         />
 
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-[#10251d]/90 pointer-events-none" />
@@ -334,7 +299,7 @@ export default function Hero({ onSearch }: HeroProps) {
           </p>
         </div>
 
-        {/* SLIDESHOW INDICATORS - ACCESSIBLE TOUCH TARGETS */}
+        {/* SLIDESHOW INDICATORS */}
         <div className="absolute bottom-5 left-0 right-0 z-10 flex justify-center items-center gap-1">
           {images.map((image, index) => (
             <button
@@ -357,7 +322,7 @@ export default function Hero({ onSearch }: HeroProps) {
         </div>
       </div>
 
-      {/* BOOKING SECTION ANCHOR FOR HEADER BOOK NOW BUTTON */}
+      {/* BOOKING SECTION ANCHOR */}
       <div id="booking" className="scroll-mt-32" />
 
       {/* DESKTOP BOOKING PANEL */}
@@ -632,7 +597,7 @@ export default function Hero({ onSearch }: HeroProps) {
         </div>
       </section>
 
-      {/* SEPARATE CONFERENCE ROOM SECTION */}
+      {/* CONFERENCE ROOM SECTION */}
       <section
         className="bg-white px-5 py-14 sm:py-16"
         aria-labelledby="conference-room-heading"
