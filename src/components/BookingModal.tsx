@@ -130,7 +130,6 @@ export default function BookingModal({
   }, [bookingCheckIn, bookingCheckOut]);
 
   // PRICE PER NIGHT
-  // Breakfast is an optional ₹200 per room per night.
   const pricePerNight = useMemo(() => {
     const base = Number(room.basePrice) || 0;
 
@@ -187,6 +186,171 @@ export default function BookingModal({
   // HANDLE CHECK-OUT CHANGE
   const handleCheckOutChange = (newDate: string) => {
     setBookingCheckOut(newDate);
+  };
+
+  // BOOKING SUBMISSION
+  const handleConfirmBooking = async () => {
+    if (isSubmitting) return;
+
+    try {
+      if (room.bookable === false) {
+        setSubmitError('This room is currently not available.');
+        return;
+      }
+
+      if (!isFormValid) {
+        setSubmitError('Please check your booking details and try again.');
+        return;
+      }
+
+      setIsSubmitting(true);
+      setSubmitError(null);
+
+      // FIND THE EXACT ROOM USING ITS ROOM NUMBER.
+      const { data: roomData, error: roomError } = await supabase
+        .from('rooms')
+        .select('id, room_number, room_type, price_per_night')
+        .eq('room_number', String(room.id))
+        .maybeSingle();
+
+      if (roomError) {
+        console.error('ROOM LOOKUP ERROR:', roomError);
+        throw new Error(
+          `Room lookup failed: ${roomError.message}`
+        );
+      }
+
+      if (!roomData) {
+        throw new Error(`Room ${room.id} was not found in the database.`);
+      }
+
+      // VERIFY DATABASE PRICE AGAINST WEBSITE PRICE.
+      const databasePrice = Number(roomData.price_per_night);
+      const websitePrice = Number(room.basePrice);
+
+      if (
+        !Number.isFinite(databasePrice) ||
+        databasePrice <= 0 ||
+        databasePrice !== websitePrice
+      ) {
+        throw new Error(
+          'Room price has changed or does not match. Please contact the hotel before booking.'
+        );
+      }
+
+      // CALCULATE TOTAL FROM VERIFIED DATABASE PRICE.
+      const amenitiesTotal = selectedAmenities.reduce(
+        (sum, amenity) => sum + (Number(amenity.price) || 0),
+        0
+      );
+
+      const verifiedPricePerNight = databasePrice + amenitiesTotal;
+      const verifiedGrandTotal = verifiedPricePerNight * nights;
+
+      if (!Number.isFinite(verifiedGrandTotal) || verifiedGrandTotal <= 0) {
+        throw new Error('Invalid booking amount. Please check your dates.');
+      }
+
+      // INSERT BOOKING ONCE.
+      const bookingPayload = {
+        hotel_id: '418d39b5-659d-4f0b-be4a-062ec24e22d9',
+        room_id: roomData.id,
+        guest_name: customerName.trim(),
+        guest_email: customerEmail.trim(),
+        guest_phone: customerPhone.trim(),
+        check_in: bookingCheckIn,
+        check_out: bookingCheckOut,
+        num_guests: bookingGuests,
+        total_price: verifiedGrandTotal,
+        status: 'pending',
+        special_requests: specialRequests.trim()
+      };
+
+      const { error: bookingError } = await supabase
+        .from('bookings')
+        .insert(bookingPayload);
+
+      if (bookingError) {
+        // LOG COMPLETE DATABASE ERROR FOR DIAGNOSIS.
+        console.error('BOOKING INSERT ERROR:', {
+          message: bookingError.message,
+          code: bookingError.code,
+          details: bookingError.details,
+          hint: bookingError.hint,
+          payload: bookingPayload
+        });
+
+        // TEMPORARY DIAGNOSTIC MESSAGE.
+        // This will help identify the actual database problem.
+        const diagnosticMessage = [
+          bookingError.message,
+          bookingError.code ? `Code: ${bookingError.code}` : '',
+          bookingError.details ? `Details: ${bookingError.details}` : '',
+          bookingError.hint ? `Hint: ${bookingError.hint}` : ''
+        ].filter(Boolean).join(' | ');
+
+        throw new Error(
+          `Database booking error: ${diagnosticMessage}`
+        );
+      }
+
+      // DATABASE BOOKING IS NOW SAVED.
+      // EMAIL FAILURE MUST NOT CAUSE ANOTHER BOOKING INSERT.
+      let emailWasSent = false;
+
+      try {
+        const response = await fetch(
+          `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-booking-email`,
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              customerName: customerName.trim(),
+              customerEmail: customerEmail.trim(),
+              roomName: room.name
+            })
+          }
+        );
+
+        let result: { success?: boolean; error?: string } | null = null;
+
+        try {
+          result = await response.json();
+        } catch {
+          console.error('Email response was not valid JSON.');
+        }
+
+        emailWasSent = response.ok && result?.success === true;
+
+        if (!emailWasSent) {
+          console.error(
+            'BOOKING EMAIL NOT SENT:',
+            result?.error || response.statusText
+          );
+        }
+      } catch (emailError) {
+        console.error('BOOKING EMAIL ERROR:', emailError);
+        emailWasSent = false;
+      }
+
+      setEmailSent(emailWasSent);
+      setSubmitSuccess(true);
+
+    } catch (err: unknown) {
+      console.error('BOOKING ERROR:', err);
+
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Something went wrong. Please try again.'
+      );
+
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   // CLOSE MODAL
@@ -298,147 +462,6 @@ export default function BookingModal({
       </div>
     );
   }
-
-  // BOOKING SUBMISSION
-  const handleConfirmBooking = async () => {
-    if (isSubmitting) return;
-
-    try {
-      if (room.bookable === false) {
-        setSubmitError('This room is currently not available.');
-        return;
-      }
-
-      if (!isFormValid) {
-        setSubmitError('Please check your booking details and try again.');
-        return;
-      }
-
-      setIsSubmitting(true);
-      setSubmitError(null);
-
-      // FIND THE EXACT ROOM USING ITS ROOM NUMBER.
-      // room.id is the room number (201 to 217).
-      const { data: roomData, error: roomError } = await supabase
-        .from('rooms')
-        .select('id, room_number, room_type, price_per_night')
-        .eq('room_number', String(room.id))
-        .maybeSingle();
-
-      if (roomError) {
-        console.error('ROOM LOOKUP ERROR:', roomError);
-        throw new Error('Unable to check this room in the database. Please try again.');
-      }
-
-      if (!roomData) {
-        throw new Error(`Room ${room.id} was not found in the database.`);
-      }
-
-      // VERIFY DATABASE PRICE AGAINST WEBSITE PRICE.
-      const databasePrice = Number(roomData.price_per_night);
-      const websitePrice = Number(room.basePrice);
-
-      if (
-        !Number.isFinite(databasePrice) ||
-        databasePrice <= 0 ||
-        databasePrice !== websitePrice
-      ) {
-        throw new Error(
-          'Room price has changed or does not match. Please contact the hotel before booking.'
-        );
-      }
-
-      // CALCULATE TOTAL FROM THE VERIFIED DATABASE ROOM PRICE.
-      const amenitiesTotal = selectedAmenities.reduce(
-        (sum, amenity) => sum + (Number(amenity.price) || 0),
-        0
-      );
-
-      const verifiedPricePerNight = databasePrice + amenitiesTotal;
-      const verifiedGrandTotal = verifiedPricePerNight * nights;
-
-      if (!Number.isFinite(verifiedGrandTotal) || verifiedGrandTotal <= 0) {
-        throw new Error('Invalid booking amount. Please check your dates.');
-      }
-
-      // INSERT BOOKING ONCE.
-      const { error: bookingError } = await supabase
-        .from('bookings')
-        .insert({
-          hotel_id: '418d39b5-659d-4f0b-be4a-062ec24e22d9',
-          room_id: roomData.id,
-          guest_name: customerName.trim(),
-          guest_email: customerEmail.trim(),
-          guest_phone: customerPhone.trim(),
-          check_in: bookingCheckIn,
-          check_out: bookingCheckOut,
-          num_guests: bookingGuests,
-          total_price: verifiedGrandTotal,
-          status: 'pending',
-          special_requests: specialRequests.trim()
-        });
-
-      if (bookingError) {
-        console.error('BOOKING INSERT ERROR:', bookingError);
-        throw new Error('Booking could not be saved. Please try again or contact the hotel.');
-      }
-
-      // DATABASE BOOKING IS NOW SAVED.
-      // EMAIL FAILURE MUST NOT CAUSE ANOTHER BOOKING INSERT.
-      let emailWasSent = false;
-
-      try {
-        const response = await fetch(
-          `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-booking-email`,
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              customerName: customerName.trim(),
-              customerEmail: customerEmail.trim(),
-              roomName: room.name
-            })
-          }
-        );
-
-        let result: { success?: boolean; error?: string } | null = null;
-
-        try {
-          result = await response.json();
-        } catch {
-          console.error('Email response was not valid JSON.');
-        }
-
-        emailWasSent = response.ok && result?.success === true;
-
-        if (!emailWasSent) {
-          console.error('BOOKING EMAIL NOT SENT:', result?.error || response.statusText);
-        }
-      } catch (emailError) {
-        console.error('BOOKING EMAIL ERROR:', emailError);
-        emailWasSent = false;
-      }
-
-      // SHOW SUCCESS BECAUSE THE DATABASE BOOKING WAS SAVED.
-      setEmailSent(emailWasSent);
-      setSubmitSuccess(true);
-
-    } catch (err: unknown) {
-      console.error('BOOKING ERROR:', err);
-
-      setSubmitError(
-        err instanceof Error
-          ? err.message
-          : 'Something went wrong. Please try again.'
-      );
-
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
 
   return (
     <div className="fixed inset-0 bg-white z-50 overflow-y-auto">
@@ -629,27 +652,22 @@ export default function BookingModal({
               {/* DURATION */}
               {bookingCheckIn && bookingCheckOut && nights > 0 && (
                 <div className="mb-6 p-4 bg-neutral-800 rounded-lg border border-neutral-700">
-
                   <div className="flex justify-between items-center text-sm">
                     <span className="text-gray-400">Duration</span>
-
                     <span className="text-white font-semibold">
                       {nights} night{nights !== 1 ? 's' : ''}
                     </span>
                   </div>
-
                 </div>
               )}
 
               {/* GUEST COUNTER */}
               <div className="mb-8">
-
                 <label className="block text-xs text-gray-400 uppercase tracking-wider mb-2">
                   Number of Guests
                 </label>
 
                 <div className="flex items-center justify-between bg-neutral-800 border border-neutral-700 rounded-lg px-6 py-4">
-
                   <button
                     type="button"
                     onClick={decrementGuests}
@@ -674,20 +692,17 @@ export default function BookingModal({
                   >
                     +
                   </button>
-
                 </div>
               </div>
 
               {/* AMENITIES */}
               {selectedAmenities.length > 0 && (
                 <div className="mb-8 pb-8 border-b border-neutral-800">
-
                   <h4 className="text-xs text-gray-400 uppercase tracking-wider mb-4">
                     Optional Services
                   </h4>
 
                   <div className="space-y-2">
-
                     {selectedAmenities.map((amenity, index) => (
                       <div
                         key={`${amenity.name}-${index}`}
@@ -702,7 +717,6 @@ export default function BookingModal({
                         </span>
                       </div>
                     ))}
-
                   </div>
                 </div>
               )}
@@ -710,10 +724,8 @@ export default function BookingModal({
               {/* PRICE DETAILS */}
               {nights > 0 && (
                 <div className="space-y-4 mb-8 pb-8 border-b border-neutral-800">
-
                   <div className="flex justify-between items-center text-sm">
                     <span className="text-gray-400">Room Rate</span>
-
                     <span className="text-white">
                       {formatCurrency(Number(room.basePrice))} / night
                     </span>
@@ -722,7 +734,6 @@ export default function BookingModal({
                   {selectedAmenities.some(a => a.price > 0) && (
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-gray-400">Breakfast / Extras</span>
-
                       <span>
                         {formatCurrency(
                           selectedAmenities.reduce(
@@ -736,7 +747,6 @@ export default function BookingModal({
 
                   <div className="flex justify-between items-center text-sm pt-2 border-t border-neutral-700">
                     <span className="text-gray-400">Price per Night</span>
-
                     <span className="text-white font-semibold">
                       {formatCurrency(pricePerNight)}
                     </span>
@@ -746,29 +756,24 @@ export default function BookingModal({
                     <span className="text-gray-400">
                       {nights} night{nights !== 1 ? 's' : ''}
                     </span>
-
                     <span className="text-white font-semibold">
                       {formatCurrency(grandTotal)}
                     </span>
                   </div>
 
                   <div className="flex justify-between items-center pt-4 border-t border-neutral-800">
-
                     <span className="text-lg font-serif uppercase tracking-wider">
                       Total Amount
                     </span>
-
                     <span className="text-3xl font-bold text-emerald-400">
                       {formatCurrency(grandTotal)}
                     </span>
-
                   </div>
                 </div>
               )}
 
               {/* GUEST INFORMATION */}
               <div className="space-y-5 mb-6">
-
                 <h4 className="text-xs text-gray-400 uppercase tracking-wider mb-4">
                   Guest Information
                 </h4>
@@ -859,15 +864,12 @@ export default function BookingModal({
                     />
                   </div>
                 </div>
-
               </div>
 
               {/* ERROR MESSAGE */}
               {submitError && (
                 <div className="mb-6 p-4 bg-red-900/30 border border-red-700/50 rounded-lg">
-
                   <div className="flex items-start gap-3">
-
                     <svg
                       className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5"
                       fill="none"
@@ -887,11 +889,10 @@ export default function BookingModal({
                         Booking Failed
                       </h4>
 
-                      <p className="text-red-200 text-xs leading-relaxed">
+                      <p className="text-red-200 text-xs leading-relaxed break-words">
                         {submitError}
                       </p>
                     </div>
-
                   </div>
                 </div>
               )}
@@ -903,10 +904,8 @@ export default function BookingModal({
                 disabled={!isFormValid || isSubmitting}
                 className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed text-white py-4 font-semibold uppercase tracking-widest transition-all text-sm rounded-lg"
               >
-
                 {isSubmitting ? (
                   <span className="flex items-center justify-center gap-2">
-
                     <svg
                       className="animate-spin h-5 w-5 text-white"
                       xmlns="http://www.w3.org/2000/svg"
@@ -930,12 +929,10 @@ export default function BookingModal({
                     </svg>
 
                     Processing Booking...
-
                   </span>
                 ) : (
                   'Submit Booking Request'
                 )}
-
               </button>
 
               {!isFormValid && !submitError && (
