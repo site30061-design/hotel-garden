@@ -48,7 +48,7 @@ const facilities = [
     subtitle: 'A Space for Business Gatherings',
     description:
       'Our conference room provides a venue for business meetings, conferences and professional gatherings at Hotel Green Garden, Tajpur Road, Ludhiana.',
-    image: '/CONFERENCE%20ROOM.jpg.PNG',
+    image: '/conference-room-ludhiana.webp',
     imageAlt:
       'Conference room facility for business meetings at Hotel Green Garden Ludhiana',
     link: '/conference-room-ludhiana/',
