@@ -1,3 +1,4 @@
+
 import {
   ChevronUp,
   ChevronDown,
@@ -22,28 +23,28 @@ export interface SearchFilters {
 
 const images = [
   {
-    src: '/banquet-hall-ludhiana.webp',
-    alt: 'Banquet hall at Hotel Green Garden Ludhiana',
-  },
-  {
     src: '/STANDARD%20ROOM%20(1).webp',
-    alt: 'Standard hotel room at Hotel Green Garden Ludhiana',
+    alt: 'Standard hotel room at Hotel Green Garden, Ludhiana',
   },
   {
     src: '/PROPERTY%20PHOTO.webp',
-    alt: 'Hotel Green Garden property in Ludhiana',
-  },
-  {
-    src: '/LAWN.webp',
-    alt: 'Garden lawn at Hotel Green Garden Ludhiana',
+    alt: 'Hotel Green Garden property on Tajpur Road, Ludhiana',
   },
   {
     src: '/360%20VIEW.webp',
-    alt: '360 degree view of Hotel Green Garden Ludhiana',
+    alt: 'Hotel Green Garden property 360 degree view, Ludhiana',
+  },
+  {
+    src: '/LAWN.webp',
+    alt: 'Garden lawn at Hotel Green Garden, Ludhiana',
+  },
+  {
+    src: '/banquet-hall-ludhiana.webp',
+    alt: 'Banquet hall at Hotel Green Garden, Ludhiana',
   },
   {
     src: '/CONFERENCE%20ROOM.jpg.PNG',
-    alt: 'Conference room at Hotel Green Garden Ludhiana',
+    alt: 'Conference room at Hotel Green Garden, Ludhiana',
   },
 ];
 
@@ -310,11 +311,12 @@ export default function Hero({ onSearch }: HeroProps) {
           <div className="w-20 h-px bg-amber-300 mt-6 mb-5" />
 
           <p className="text-white/95 text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl drop-shadow-md px-2">
-            Looking for a hotel near you in Ludhiana? Hotel Green Garden is
-            located on Tajpur Road, opposite HDFC Bank, near Bhamian Khurd.
-            Explore 17 comfortable rooms, a pure vegetarian restaurant,
-            banquet hall, conference facilities and indoor parking. Swimming
-            pool access is also available at an additional charge.
+            Hotel Green Garden offers comfortable hotel accommodation on
+            Tajpur Road, Ludhiana. Explore 17 rooms across Standard, Deluxe,
+            Luxury Suite and Premium categories, along with a pure vegetarian
+            restaurant, banquet hall and conference facilities. Indoor
+            parking is available. Swimming pool access is available at an
+            additional charge.
           </p>
 
           <div className="flex items-center justify-center gap-2 mt-5 text-amber-100 text-xs sm:text-sm tracking-wide">
@@ -325,9 +327,10 @@ export default function Hero({ onSearch }: HeroProps) {
           </div>
 
           <p className="text-white/85 text-xs sm:text-sm leading-relaxed max-w-2xl mt-4 px-2">
-            Looking for a hotel near you or comparing the best hotels in
-            Ludhiana? Explore room options, facilities and location details
-            at Hotel Green Garden before planning your stay.
+            Find your stay at Hotel Green Garden, opposite HDFC Bank,
+            Tajpur Road, Bhamian Khurd, Ludhiana, Punjab 141015. Explore
+            room photographs, rates, facilities and booking options for
+            your visit.
           </p>
         </div>
 
