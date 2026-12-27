@@ -57,6 +57,13 @@ interface BookingModalProps {
   guests?: number;
 }
 
+interface EmailFunctionResponse {
+  success?: boolean;
+  ownerEmailSent?: boolean;
+  guestEmailSent?: boolean;
+  error?: string;
+}
+
 export default function BookingModal({
   isOpen = true,
   onClose,
@@ -215,9 +222,7 @@ export default function BookingModal({
 
       if (roomError) {
         console.error('ROOM LOOKUP ERROR:', roomError);
-        throw new Error(
-          `Room lookup failed: ${roomError.message}`
-        );
+        throw new Error(`Room lookup failed: ${roomError.message}`);
       }
 
       if (!roomData) {
@@ -271,7 +276,6 @@ export default function BookingModal({
         .insert(bookingPayload);
 
       if (bookingError) {
-        // LOG COMPLETE DATABASE ERROR FOR DIAGNOSIS.
         console.error('BOOKING INSERT ERROR:', {
           message: bookingError.message,
           code: bookingError.code,
@@ -280,8 +284,6 @@ export default function BookingModal({
           payload: bookingPayload
         });
 
-        // TEMPORARY DIAGNOSTIC MESSAGE.
-        // This will help identify the actual database problem.
         const diagnosticMessage = [
           bookingError.message,
           bookingError.code ? `Code: ${bookingError.code}` : '',
@@ -294,28 +296,44 @@ export default function BookingModal({
         );
       }
 
-      // DATABASE BOOKING IS NOW SAVED.
-      // EMAIL FAILURE MUST NOT CAUSE ANOTHER BOOKING INSERT.
+      // BOOKING IS SAVED.
+      // EMAIL FAILURE MUST NOT INSERT THE BOOKING AGAIN.
       let emailWasSent = false;
 
       try {
+        const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+        const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+        if (!supabaseUrl || !supabaseAnonKey) {
+          throw new Error('Supabase environment variables are missing.');
+        }
+
         const response = await fetch(
-          `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-booking-email`,
+          `${supabaseUrl}/functions/v1/resend-email`,
           {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+              Authorization: `Bearer ${supabaseAnonKey}`,
+              apikey: supabaseAnonKey,
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
               customerName: customerName.trim(),
               customerEmail: customerEmail.trim(),
-              roomName: room.name
+              customerPhone: customerPhone.trim(),
+              roomName: room.name,
+              roomNumber: String(roomData.room_number),
+              checkIn: bookingCheckIn,
+              checkOut: bookingCheckOut,
+              guests: bookingGuests,
+              nights: nights,
+              totalPrice: verifiedGrandTotal,
+              specialRequests: specialRequests.trim()
             })
           }
         );
 
-        let result: { success?: boolean; error?: string } | null = null;
+        let result: EmailFunctionResponse | null = null;
 
         try {
           result = await response.json();
@@ -326,10 +344,10 @@ export default function BookingModal({
         emailWasSent = response.ok && result?.success === true;
 
         if (!emailWasSent) {
-          console.error(
-            'BOOKING EMAIL NOT SENT:',
-            result?.error || response.statusText
-          );
+          console.error('BOOKING EMAIL NOT SENT:', {
+            status: response.status,
+            error: result?.error || response.statusText
+          });
         }
       } catch (emailError) {
         console.error('BOOKING EMAIL ERROR:', emailError);
@@ -437,17 +455,17 @@ export default function BookingModal({
               className="text-gray-600 text-sm"
               style={{ fontFamily: "'Roboto', sans-serif" }}
             >
-              A booking email has been sent to{' '}
-              <span className="font-medium">{customerEmail}</span>.
+              Booking notification and guest email have been sent successfully.
+              Please also check your inbox and spam folder.
             </p>
           ) : (
             <p
               className="text-amber-800 text-sm"
               style={{ fontFamily: "'Roboto', sans-serif" }}
             >
-              Your booking request has been saved, but the automatic email
-              could not be sent. Please contact Hotel Green Garden to
-              confirm your booking.
+              Your booking request has been saved, but one or more automatic
+              emails could not be sent. Please contact Hotel Green Garden
+              at 78143-91779 to confirm your booking.
             </p>
           )}
 
