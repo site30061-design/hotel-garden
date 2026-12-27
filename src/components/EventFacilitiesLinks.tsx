@@ -10,18 +10,26 @@ import {
 
 const eventLinks = [
   {
+    title: 'Hotel Rooms in Ludhiana',
+    description:
+      'Looking for a comfortable hotel in Ludhiana? Explore 17 rooms at Hotel Green Garden, Tajpur Road, including Standard, Deluxe, Luxury Suite and Premium categories. View room photographs, prices and booking options.',
+    link: '/rooms/',
+    label: 'Explore Hotel Rooms',
+    icon: BedDouble,
+    featured: true,
+  },
+  {
     title: 'Banquet Hall in Ludhiana',
     description:
-      'Looking for a banquet hall in Ludhiana? Explore Hotel Green Garden on Tajpur Road for weddings, marriage functions, receptions, birthdays, Haldi, Mehndi and family celebrations.',
+      'Explore Hotel Green Garden banquet hall on Tajpur Road for weddings, marriage functions, receptions, birthdays, Haldi, Mehndi and family celebrations.',
     link: '/banquet-hall-ludhiana/',
-    label: 'Explore Banquet Hall in Ludhiana',
+    label: 'Explore Banquet Hall',
     icon: CalendarDays,
-    featured: true,
   },
   {
     title: 'Wedding & Events Venue in Ludhiana',
     description:
-      'Explore Hotel Green Garden for wedding events and family celebrations, including receptions, Haldi, Mehndi, ring ceremonies and other special occasions.',
+      'Host wedding events and family celebrations, including receptions, Haldi, Mehndi, ring ceremonies and other special occasions at Hotel Green Garden.',
     link: '/wedding-and-events/',
     label: 'Explore Wedding & Events',
     icon: Heart,
@@ -29,18 +37,10 @@ const eventLinks = [
   {
     title: 'Conference Room in Ludhiana',
     description:
-      'Discover conference room facilities for business meetings, corporate gatherings, professional discussions and presentations at Hotel Green Garden.',
+      'Discover conference facilities at Hotel Green Garden for business meetings, corporate gatherings, professional discussions and presentations.',
     link: '/conference-room-ludhiana/',
     label: 'Explore Conference Room',
     icon: Briefcase,
-  },
-  {
-    title: 'Hotel Rooms in Ludhiana',
-    description:
-      'Explore Standard, Deluxe, Luxury Suite and Premium rooms at Hotel Green Garden, Tajpur Road, Ludhiana. View room options and booking details.',
-    link: '/rooms/',
-    label: 'Explore Hotel Rooms',
-    icon: BedDouble,
   },
 ];
 
@@ -51,25 +51,24 @@ export default function EventFacilitiesLinks() {
       aria-labelledby="event-facilities-heading"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-
         <div className="mx-auto mb-12 max-w-3xl text-center">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#a88945]">
-            Weddings, Functions & Celebrations
+            Stay, Comfort & Celebrations
           </p>
 
           <h2
             id="event-facilities-heading"
             className="mb-4 text-3xl font-bold text-[#173d2d] md:text-4xl"
           >
-            Banquet Hall in Ludhiana for Weddings & Family Functions
+            Explore Hotel Rooms & Facilities in Ludhiana
           </h2>
 
           <p className="text-base leading-7 text-gray-600">
-            Celebrate special occasions at Hotel Green Garden,
-            Opp. HDFC Bank, Tajpur Road, Ludhiana. Explore our
-            banquet hall for weddings, marriage functions,
-            receptions, birthdays and family celebrations.
-            We also offer hotel rooms and conference facilities.
+            Hotel Green Garden is located opposite HDFC Bank
+            on Tajpur Road, Bhamian Khurd, Ludhiana.
+            Explore our 17 hotel rooms, pure vegetarian
+            restaurant, banquet hall and conference facilities.
+            Find accommodation and event options at one location.
           </p>
         </div>
 
@@ -80,7 +79,7 @@ export default function EventFacilitiesLinks() {
             return (
               <article
                 key={item.link}
-                className={`group rounded-2xl border bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
+                className={`group flex flex-col rounded-2xl border bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
                   item.featured
                     ? 'border-[#c9a85f] ring-1 ring-[#e8d8b2]'
                     : 'border-[#e8e0ce]'
@@ -97,7 +96,7 @@ export default function EventFacilitiesLinks() {
                   {item.title}
                 </h3>
 
-                <p className="mb-6 min-h-[140px] text-sm leading-7 text-gray-600">
+                <p className="mb-6 flex-grow text-sm leading-7 text-gray-600">
                   {item.description}
                 </p>
 
@@ -128,7 +127,6 @@ export default function EventFacilitiesLinks() {
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
-
       </div>
     </section>
   );
