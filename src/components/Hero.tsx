@@ -43,7 +43,7 @@ const images = [
     alt: 'Banquet hall at Hotel Green Garden, Ludhiana',
   },
   {
-    src: '/CONFERENCE%20ROOM.jpg.PNG',
+    src: '/conference-room-ludhiana.webp',
     alt: 'Conference room at Hotel Green Garden, Ludhiana',
   },
 ];
@@ -662,12 +662,12 @@ export default function Hero({ onSearch }: HeroProps) {
 
           <div className="mt-9 overflow-hidden rounded-2xl border border-amber-200 shadow-xl">
             <img
-              src="/CONFERENCE%20ROOM.jpg.PNG"
+              src="/conference-room-ludhiana.webp"
               alt="Conference room at Hotel Green Garden, Tajpur Road, Ludhiana"
               loading="lazy"
               decoding="async"
-              width="1200"
-              height="700"
+              width="1086"
+              height="1448"
               className="w-full h-[250px] sm:h-[380px] md:h-[480px] object-cover object-center"
             />
 
