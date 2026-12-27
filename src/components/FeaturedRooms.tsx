@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BedDouble,
@@ -26,6 +26,8 @@ interface FeaturedRoom {
 const FALLBACK_ROOM_IMAGE = '/room-view-2.png';
 
 export default function FeaturedRooms() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+
   const [rooms, setRooms] = useState<FeaturedRoom[]>([]);
   const [selectedRoom, setSelectedRoom] =
     useState<FeaturedRoom | null>(null);
@@ -164,7 +166,7 @@ export default function FeaturedRooms() {
     return `Explore accommodation at Hotel Green Garden, Tajpur Road, Ludhiana. Contact our team for ${getRoomTitle(room)} details and availability.`;
   };
 
-  // Fetch room information from Supabase.
+  // Fetch rooms only when required.
   const fetchRooms = async () => {
     setLoading(true);
     setError('');
@@ -204,8 +206,42 @@ export default function FeaturedRooms() {
     }
   };
 
+  // Delay the Supabase request until the section approaches the viewport.
   useEffect(() => {
-    fetchRooms();
+    const section = sectionRef.current;
+
+    if (!section) {
+      void fetchRooms();
+      return;
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      void fetchRooms();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const sectionIsNearViewport = entries.some(
+          (entry) => entry.isIntersecting
+        );
+
+        if (sectionIsNearViewport) {
+          observer.disconnect();
+          void fetchRooms();
+        }
+      },
+      {
+        rootMargin: '200px 0px',
+        threshold: 0,
+      }
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   // Always pass the selected image to the details modal.
@@ -229,6 +265,7 @@ export default function FeaturedRooms() {
 
   return (
     <section
+      ref={sectionRef}
       className="relative overflow-hidden bg-[#f7f5ef] py-20 md:py-28"
       aria-labelledby="featured-rooms-heading"
     >
@@ -289,7 +326,7 @@ export default function FeaturedRooms() {
 
             <button
               type="button"
-              onClick={fetchRooms}
+              onClick={() => void fetchRooms()}
               className="mt-4 rounded-lg bg-[#173d32] px-6 py-3 text-white"
             >
               Try Again
