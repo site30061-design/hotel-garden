@@ -24,6 +24,8 @@ const whatsappLink =
 
 const phoneNumber = '7814391779';
 
+const conferenceImage = '/conference-room-ludhiana.webp';
+
 const facilities = [
   {
     icon: <Presentation className="h-7 w-7" />,
@@ -104,7 +106,10 @@ export default function ConferenceRoomPage() {
             </a>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="font-semibold text-[#193729]" aria-current="page">
+          <li
+            className="font-semibold text-[#193729]"
+            aria-current="page"
+          >
             Conference Room in Ludhiana
           </li>
         </ol>
@@ -113,11 +118,11 @@ export default function ConferenceRoomPage() {
       {/* Hero Section */}
       <section className="relative min-h-[520px] overflow-hidden bg-[#173b2b]">
         <img
-          src="/CONFERENCE%20ROOM.jpg.PNG"
+          src={conferenceImage}
           alt="Conference room at Hotel Green Garden, Tajpur Road, Ludhiana"
           className="absolute inset-0 h-full w-full object-cover"
-          width={1920}
-          height={1080}
+          width={1086}
+          height={1448}
           loading="eager"
           fetchPriority="high"
           decoding="async"
@@ -215,11 +220,11 @@ export default function ConferenceRoomPage() {
 
         <div className="overflow-hidden rounded-3xl border border-[#DCC99F] bg-white p-3 shadow-xl">
           <img
-            src="/CONFERENCE%20ROOM.jpg.PNG"
+            src={conferenceImage}
             alt="Conference room facilities at Hotel Green Garden in Ludhiana"
             className="h-[350px] w-full rounded-2xl object-cover md:h-[430px]"
-            width={1200}
-            height={800}
+            width={1086}
+            height={1448}
             loading="lazy"
             decoding="async"
             onError={handleImageError}
@@ -278,11 +283,11 @@ export default function ConferenceRoomPage() {
 
           <div className="overflow-hidden rounded-3xl border border-[#DCC99F] bg-white p-3 shadow-xl">
             <img
-              src="/CONFERENCE%20ROOM.jpg.PNG"
+              src={conferenceImage}
               alt="Hotel Green Garden conference room on Tajpur Road, Ludhiana"
               className="h-[320px] w-full rounded-2xl object-cover md:h-[400px]"
-              width={1200}
-              height={800}
+              width={1086}
+              height={1448}
               loading="lazy"
               decoding="async"
               onError={handleImageError}
