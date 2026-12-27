@@ -334,8 +334,8 @@ export default function Hero({ onSearch }: HeroProps) {
           </p>
         </div>
 
-        {/* SLIDESHOW INDICATORS */}
-        <div className="absolute bottom-5 left-0 right-0 z-10 flex justify-center gap-2">
+        {/* SLIDESHOW INDICATORS - ACCESSIBLE TOUCH TARGETS */}
+        <div className="absolute bottom-5 left-0 right-0 z-10 flex justify-center items-center gap-1">
           {images.map((image, index) => (
             <button
               key={image.src}
@@ -343,12 +343,16 @@ export default function Hero({ onSearch }: HeroProps) {
               aria-label={`Show hotel image ${index + 1}`}
               aria-pressed={currentImageIndex === index}
               onClick={() => setCurrentImageIndex(index)}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                currentImageIndex === index
-                  ? 'w-9 bg-amber-300'
-                  : 'w-3 bg-white/60 hover:bg-white'
-              }`}
-            />
+              className="w-11 h-11 min-w-11 min-h-11 flex items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 focus-visible:outline-offset-2"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-300 ${
+                  currentImageIndex === index
+                    ? 'w-9 bg-amber-300'
+                    : 'w-3 bg-white/60'
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>
