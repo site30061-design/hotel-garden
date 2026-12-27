@@ -482,7 +482,7 @@ function App() {
             <section className="bg-[#faf9f5] px-4 py-8 sm:py-10">
               <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 rounded-2xl border border-[#D8BD83] bg-white px-6 py-7 shadow-sm sm:flex-row sm:px-10">
                 <div className="text-center sm:text-left">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B38B42]">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#765516]">
                     Visit Hotel Green Garden
                   </p>
 
@@ -569,7 +569,7 @@ function App() {
         rel="noopener noreferrer"
         aria-label="Chat with Hotel Green Garden on WhatsApp"
         title="Chat with us on WhatsApp"
-        className="fixed bottom-6 right-6 z-50 flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-4 text-white shadow-xl transition-all duration-300 hover:scale-105 hover:bg-[#1ebe5d]"
+        className="fixed bottom-6 right-6 z-50 flex items-center justify-center gap-2 rounded-full bg-[#147A3C] px-5 py-4 text-white shadow-xl transition-all duration-300 hover:scale-105 hover:bg-[#0F6330]"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
