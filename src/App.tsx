@@ -120,7 +120,6 @@ function updateSEO(
 
     canonicalElement.setAttribute('href', url);
 
-    // Remove any accidental duplicate canonical elements.
     canonicalElements.forEach((element, index) => {
       if (index > 0) {
         element.remove();
@@ -192,7 +191,7 @@ function PageLoading() {
 
 function NotFoundPage() {
   return (
-    <main className="flex min-h-[60vh] items-center justify-center bg-[#faf9f5] px-4 py-16">
+    <div className="flex min-h-[60vh] items-center justify-center bg-[#faf9f5] px-4 py-16">
       <div className="max-w-xl text-center">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#B38B42]">
           Error 404
@@ -215,7 +214,7 @@ function NotFoundPage() {
           Back to Homepage
         </a>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -426,11 +425,16 @@ function App() {
             ? 'hotels'
             : currentView;
 
+  // Room details page: one main landmark.
   if (isRoomDetailsPage) {
     return (
-      <Suspense fallback={<PageLoading />}>
-        <RoomDetailsPage />
-      </Suspense>
+      <div className="min-h-screen bg-white">
+        <main id="main-content">
+          <Suspense fallback={<PageLoading />}>
+            <RoomDetailsPage />
+          </Suspense>
+        </main>
+      </div>
     );
   }
 
@@ -468,89 +472,94 @@ function App() {
         currentSection={headerSection}
       />
 
-      {currentView === 'home' && (
-        <>
-          <Hero onSearch={handleSearch} />
+      {/* SINGLE MAIN LANDMARK FOR PAGE CONTENT */}
+      <main id="main-content">
 
-          <section className="bg-[#faf9f5] px-4 py-8 sm:py-10">
-            <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 rounded-2xl border border-[#D8BD83] bg-white px-6 py-7 shadow-sm sm:flex-row sm:px-10">
-              <div className="text-center sm:text-left">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B38B42]">
-                  Visit Hotel Green Garden
-                </p>
+        {currentView === 'home' && (
+          <>
+            <Hero onSearch={handleSearch} />
 
-                <h2 className="mt-2 text-xl font-bold text-[#123B2D] sm:text-2xl">
-                  Find Us on Google Maps
-                </h2>
+            <section className="bg-[#faf9f5] px-4 py-8 sm:py-10">
+              <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 rounded-2xl border border-[#D8BD83] bg-white px-6 py-7 shadow-sm sm:flex-row sm:px-10">
+                <div className="text-center sm:text-left">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B38B42]">
+                    Visit Hotel Green Garden
+                  </p>
 
-                <p className="mt-2 text-sm leading-6 text-gray-600">
-                  Opp. HDFC Bank, Tajpur Road, Bhamian Khurd,
-                  Ludhiana, Punjab 141015.
-                </p>
-              </div>
+                  <h2 className="mt-2 text-xl font-bold text-[#123B2D] sm:text-2xl">
+                    Find Us on Google Maps
+                  </h2>
 
-              <a
-                href={directionsLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Get directions to Hotel Green Garden on Google Maps"
-                className="inline-flex shrink-0 items-center justify-center gap-3 rounded-lg bg-[#123B2D] px-7 py-4 font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1D5943] hover:shadow-lg"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-5 w-5"
-                  aria-hidden="true"
+                  <p className="mt-2 text-sm leading-6 text-gray-600">
+                    Opp. HDFC Bank, Tajpur Road, Bhamian Khurd,
+                    Ludhiana, Punjab 141015.
+                  </p>
+                </div>
+
+                <a
+                  href={directionsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Get directions to Hotel Green Garden on Google Maps"
+                  className="inline-flex shrink-0 items-center justify-center gap-3 rounded-lg bg-[#123B2D] px-7 py-4 font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1D5943] hover:shadow-lg"
                 >
-                  <path d="M3 11l19-9-9 19-2-8-8-2z" />
-                  <path d="M11 13l5-5" />
-                </svg>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-5 w-5"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 11l19-9-9 19-2-8-8-2z" />
+                    <path d="M11 13l5-5" />
+                  </svg>
 
-                Get Directions
-              </a>
+                  Get Directions
+                </a>
+              </div>
+            </section>
+
+            <FeaturedRooms />
+            <EventFacilitiesLinks />
+            <FAQ />
+          </>
+        )}
+
+        <Suspense fallback={<PageLoading />}>
+
+          {(currentView === 'search' || currentView === 'hotels') && (
+            <RoomsPage />
+          )}
+
+          {currentView === 'details' && selectedHotel && (
+            <div>
+              {/* Existing hotel details view */}
             </div>
-          </section>
+          )}
 
-          <FeaturedRooms />
-          <EventFacilitiesLinks />
-          <FAQ />
-        </>
-      )}
+          {currentView === 'about' && <About />}
 
-      <Suspense fallback={<PageLoading />}>
+          {currentView === 'facilities' && <Facilities />}
 
-        {(currentView === 'search' || currentView === 'hotels') && (
-          <RoomsPage />
-        )}
+          {currentView === 'around' && <AroundUs />}
 
-        {currentView === 'details' && selectedHotel && (
-          <div>
-            {/* Existing hotel details view */}
-          </div>
-        )}
+          {currentView === 'contact' && <ContactForm />}
 
-        {currentView === 'about' && <About />}
+          {currentView === 'wedding-events' && <WeddingEvents />}
 
-        {currentView === 'facilities' && <Facilities />}
+          {currentView === 'banquet-hall' && <BanquetHallPage />}
 
-        {currentView === 'around' && <AroundUs />}
+          {currentView === 'conference-room' && <ConferenceRoomPage />}
 
-        {currentView === 'contact' && <ContactForm />}
+          {currentView === 'not-found' && <NotFoundPage />}
 
-        {currentView === 'wedding-events' && <WeddingEvents />}
+        </Suspense>
 
-        {currentView === 'banquet-hall' && <BanquetHallPage />}
-
-        {currentView === 'conference-room' && <ConferenceRoomPage />}
-
-        {currentView === 'not-found' && <NotFoundPage />}
-
-      </Suspense>
+      </main>
 
       <Footer onNavigate={handleNavigate} />
 
