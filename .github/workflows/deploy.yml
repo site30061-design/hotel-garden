@@ -281,6 +281,29 @@ jobs:
 
           node generate-seo.mjs
 
+      - name: Verify Sitemap XML
+        shell: bash
+        run: |
+          echo "Checking sitemap in dist..."
+
+          if [ ! -f dist/sitemap.xml ]; then
+            echo "ERROR: dist/sitemap.xml missing"
+            exit 1
+          fi
+
+          echo "First bytes of sitemap:"
+          head -c 100 dist/sitemap.xml | od -An -tx1c
+
+          echo "Checking XML declaration..."
+          head -n 1 dist/sitemap.xml
+
+          if ! grep -q '^<?xml version="1.0" encoding="UTF-8"?>' dist/sitemap.xml; then
+            echo "ERROR: XML declaration is not at the beginning"
+            exit 1
+          fi
+
+          echo "Sitemap file exists and declaration check passed."
+
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
