@@ -256,34 +256,30 @@ export default function BookingModal({
         throw new Error('Invalid booking amount. Please check your dates.');
       }
 
-      // INSERT BOOKING ONCE AND RETURN DATABASE BOOKING ID.
-      const bookingPayload = {
-        hotel_id: '418d39b5-659d-4f0b-be4a-062ec24e22d9',
-        room_id: roomData.id,
-        guest_name: customerName.trim(),
-        guest_email: customerEmail.trim(),
-        guest_phone: customerPhone.trim(),
-        check_in: bookingCheckIn,
-        check_out: bookingCheckOut,
-        num_guests: bookingGuests,
-        total_price: verifiedGrandTotal,
-        status: 'pending',
-        special_requests: specialRequests.trim()
-      };
-
-      const { data: savedBooking, error: bookingError } = await supabase
-        .from('bookings')
-        .insert(bookingPayload)
-        .select('id')
-        .single();
+      // CREATE BOOKING THROUGH THE SECURE RPC FUNCTION.
+      // The function inserts the booking and returns only its ID.
+      const { data: bookingId, error: bookingError } = await supabase.rpc(
+        'create_booking_and_get_id',
+        {
+          p_hotel_id: '418d39b5-659d-4f0b-be4a-062ec24e22d9',
+          p_room_id: roomData.id,
+          p_guest_name: customerName.trim(),
+          p_guest_email: customerEmail.trim(),
+          p_guest_phone: customerPhone.trim(),
+          p_check_in: bookingCheckIn,
+          p_check_out: bookingCheckOut,
+          p_num_guests: bookingGuests,
+          p_total_price: verifiedGrandTotal,
+          p_special_requests: specialRequests.trim()
+        }
+      );
 
       if (bookingError) {
-        console.error('BOOKING INSERT ERROR:', {
+        console.error('BOOKING RPC ERROR:', {
           message: bookingError.message,
           code: bookingError.code,
           details: bookingError.details,
-          hint: bookingError.hint,
-          payload: bookingPayload
+          hint: bookingError.hint
         });
 
         const diagnosticMessage = [
@@ -293,14 +289,12 @@ export default function BookingModal({
           bookingError.hint ? `Hint: ${bookingError.hint}` : ''
         ].filter(Boolean).join(' | ');
 
-        throw new Error(
-          `Database booking error: ${diagnosticMessage}`
-        );
+        throw new Error(`Database booking error: ${diagnosticMessage}`);
       }
 
-      if (!savedBooking?.id) {
+      if (!bookingId) {
         throw new Error(
-          'Booking was saved, but its booking ID could not be retrieved. Please contact the hotel before trying again.'
+          'Booking ID was not returned. Please contact the hotel before trying again.'
         );
       }
 
@@ -326,7 +320,7 @@ export default function BookingModal({
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              bookingId: savedBooking.id
+              bookingId: bookingId
             })
           }
         );
