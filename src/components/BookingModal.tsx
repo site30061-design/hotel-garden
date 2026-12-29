@@ -61,6 +61,8 @@ interface EmailFunctionResponse {
   success?: boolean;
   ownerEmailSent?: boolean;
   guestEmailSent?: boolean;
+  bookingId?: number;
+  message?: string;
   error?: string;
 }
 
@@ -91,6 +93,11 @@ export default function BookingModal({
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+
+  // EMAIL RETRY STATES
+  const [bookingId, setBookingId] = useState<number | null>(null);
+  const [isRetryingEmail, setIsRetryingEmail] = useState(false);
+  const [retryError, setRetryError] = useState<string | null>(null);
 
   const today = getLocalDate(new Date());
 
@@ -195,6 +202,92 @@ export default function BookingModal({
     setBookingCheckOut(newDate);
   };
 
+  // SEND OR RETRY BOOKING EMAILS
+  const sendBookingEmails = async (
+    existingBookingId: number
+  ): Promise<EmailFunctionResponse> => {
+
+    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+    const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+    if (!supabaseUrl || !supabaseAnonKey) {
+      throw new Error('Supabase environment variables are missing.');
+    }
+
+    const response = await fetch(
+      `${supabaseUrl}/functions/v1/resend-email`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${supabaseAnonKey}`,
+          apikey: supabaseAnonKey,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          bookingId: existingBookingId
+        })
+      }
+    );
+
+    let result: EmailFunctionResponse | null = null;
+
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error('Invalid email server response.');
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        result?.error ||
+        result?.message ||
+        `Email request failed with status ${response.status}.`
+      );
+    }
+
+    return result || {};
+  };
+
+  // RETRY FAILED EMAILS WITHOUT CREATING ANOTHER BOOKING
+  const handleRetryEmails = async () => {
+    if (!bookingId || isRetryingEmail || emailSent) return;
+
+    try {
+      setIsRetryingEmail(true);
+      setRetryError(null);
+
+      const result = await sendBookingEmails(bookingId);
+
+      const bothEmailsSent =
+        result.success === true &&
+        result.ownerEmailSent === true &&
+        result.guestEmailSent === true;
+
+      if (!bothEmailsSent) {
+        throw new Error(
+          result.error ||
+          result.message ||
+          'One or more emails are still pending. Please try again shortly.'
+        );
+      }
+
+      setEmailSent(true);
+      setRetryError(null);
+
+    } catch (error) {
+      console.error('BOOKING EMAIL RETRY ERROR:', error);
+
+      setRetryError(
+        error instanceof Error
+          ? error.message
+          : 'Email retry failed. Please try again.'
+      );
+
+    } finally {
+      setIsRetryingEmail(false);
+    }
+  };
+
   // BOOKING SUBMISSION
   const handleConfirmBooking = async () => {
     if (isSubmitting) return;
@@ -256,9 +349,8 @@ export default function BookingModal({
         throw new Error('Invalid booking amount. Please check your dates.');
       }
 
-      // CREATE BOOKING THROUGH THE SECURE RPC FUNCTION.
-      // The function inserts the booking and returns only its ID.
-      const { data: bookingId, error: bookingError } = await supabase.rpc(
+      // CREATE BOOKING THROUGH SECURE RPC.
+      const { data: newBookingId, error: bookingError } = await supabase.rpc(
         'create_booking_and_get_id',
         {
           p_hotel_id: '418d39b5-659d-4f0b-be4a-062ec24e22d9',
@@ -292,55 +384,38 @@ export default function BookingModal({
         throw new Error(`Database booking error: ${diagnosticMessage}`);
       }
 
-      if (!bookingId) {
+      if (!newBookingId) {
         throw new Error(
           'Booking ID was not returned. Please contact the hotel before trying again.'
         );
       }
 
-      // BOOKING IS SAVED.
+      // BOOKING IS SAVED. RETAIN ID FOR FUTURE EMAIL RETRIES.
+      const savedBookingId = Number(newBookingId);
+
+      if (!Number.isSafeInteger(savedBookingId) || savedBookingId <= 0) {
+        throw new Error(
+          'Invalid booking ID returned. Please contact the hotel.'
+        );
+      }
+
+      setBookingId(savedBookingId);
+
       // EMAIL FAILURE MUST NOT INSERT THE BOOKING AGAIN.
       let emailWasSent = false;
 
       try {
-        const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-        const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+        const result = await sendBookingEmails(savedBookingId);
 
-        if (!supabaseUrl || !supabaseAnonKey) {
-          throw new Error('Supabase environment variables are missing.');
-        }
-
-        const response = await fetch(
-          `${supabaseUrl}/functions/v1/resend-email`,
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${supabaseAnonKey}`,
-              apikey: supabaseAnonKey,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              bookingId: bookingId
-            })
-          }
-        );
-
-        let result: EmailFunctionResponse | null = null;
-
-        try {
-          result = await response.json();
-        } catch {
-          console.error('Email response was not valid JSON.');
-        }
-
-        emailWasSent = response.ok && result?.success === true;
+        emailWasSent =
+          result.success === true &&
+          result.ownerEmailSent === true &&
+          result.guestEmailSent === true;
 
         if (!emailWasSent) {
-          console.error('BOOKING EMAIL NOT SENT:', {
-            status: response.status,
-            error: result?.error || response.statusText
-          });
+          console.error('BOOKING EMAIL NOT SENT:', result);
         }
+
       } catch (emailError) {
         console.error('BOOKING EMAIL ERROR:', emailError);
         emailWasSent = false;
@@ -407,6 +482,8 @@ export default function BookingModal({
             </p>
 
             <div className="border-t border-gray-200 pt-4 mt-4 space-y-2 text-sm text-gray-600">
+              <p><strong>Booking ID:</strong> {bookingId}</p>
+
               <p><strong>Room:</strong> {room.name}</p>
 
               <p>
@@ -443,22 +520,55 @@ export default function BookingModal({
           </div>
 
           {emailSent ? (
-            <p
-              className="text-gray-600 text-sm"
-              style={{ fontFamily: "'Roboto', sans-serif" }}
-            >
-              Booking notification and guest email have been sent successfully.
-              Please also check your inbox and spam folder.
-            </p>
+            <div className="bg-white rounded-xl p-4 shadow-sm">
+              <p
+                className="text-emerald-700 text-sm font-medium"
+                style={{ fontFamily: "'Roboto', sans-serif" }}
+              >
+                <span className="inline-flex items-center gap-2">
+                  <span>✓</span>
+                  Both booking emails have been sent successfully.
+                </span>
+              </p>
+
+              <p className="text-gray-500 text-xs mt-2">
+                Please also check your inbox and spam folder.
+              </p>
+            </div>
           ) : (
-            <p
-              className="text-amber-800 text-sm"
-              style={{ fontFamily: "'Roboto', sans-serif" }}
-            >
-              Your booking request has been saved, but one or more automatic
-              emails could not be sent. Please contact Hotel Green Garden
-              at 78143-91779 to confirm your booking.
-            </p>
+            <div className="bg-white rounded-xl p-4 shadow-sm">
+              <p
+                className="text-amber-800 text-sm"
+                style={{ fontFamily: "'Roboto', sans-serif" }}
+              >
+                Your booking request has been saved, but one or more automatic
+                emails could not be sent. You can retry below without submitting
+                another booking.
+              </p>
+
+              {retryError && (
+                <div className="mt-3 p-3 bg-red-50 border border-red-200 rounded-lg text-left">
+                  <p className="text-red-700 text-xs break-words">
+                    {retryError}
+                  </p>
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={handleRetryEmails}
+                disabled={isRetryingEmail || !bookingId}
+                className="w-full mt-4 px-6 py-3 bg-amber-600 hover:bg-amber-700 disabled:bg-gray-400 text-white rounded-lg font-semibold transition-all"
+              >
+                {isRetryingEmail
+                  ? 'Retrying Emails...'
+                  : 'Retry Failed Emails'}
+              </button>
+
+              <p className="text-gray-500 text-xs mt-3">
+                Your existing booking will be used. No duplicate booking will be created.
+              </p>
+            </div>
           )}
 
           <button
@@ -934,7 +1044,7 @@ export default function BookingModal({
                       <path
                         className="opacity-75"
                         fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l2-2.647z"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l-2.647z"
                       />
                     </svg>
 
