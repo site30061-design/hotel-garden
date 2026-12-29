@@ -1,10 +1,13 @@
 
 import { useEffect, useRef, useState } from 'react';
+import type { SyntheticEvent } from 'react';
+
 import {
   ArrowRight,
   BedDouble,
   CheckCircle2,
   Sparkles,
+  Users,
 } from 'lucide-react';
 
 import { supabase } from '../lib/supabase';
@@ -25,6 +28,26 @@ interface FeaturedRoom {
 
 const FALLBACK_ROOM_IMAGE = '/room-view-2.png';
 
+const ROOM_DESCRIPTIONS: Record<number, string> = {
+  201: 'Explore Standard Room 201 at Hotel Green Garden, Tajpur Road, Ludhiana. This room is part of our Standard category, with a published rate of ₹1,500 per night.',
+  202: 'Standard Room 202 offers another accommodation option at Hotel Green Garden in Ludhiana. Check the room details and send a booking request for your preferred dates.',
+  203: 'Looking for a Standard Room in Ludhiana? Room 203 at Hotel Green Garden is available in our Standard category. Contact the hotel to confirm your stay.',
+  204: 'Room 204 is part of the Standard Room collection at Hotel Green Garden, Tajpur Road. Explore its photographs and check booking availability online.',
+  205: 'Discover Deluxe Room 205 at Hotel Green Garden, Ludhiana. This room belongs to our Deluxe category, with a published rate of ₹1,700 per night.',
+  206: 'Deluxe Room 206 is one of the room options at Hotel Green Garden on Tajpur Road, Ludhiana. View the room details before sending your booking request.',
+  207: 'Explore Deluxe Room 207 at Hotel Green Garden. Guests visiting Ludhiana can check the room photographs, nightly rate and booking availability.',
+  208: 'Room 208 belongs to the Deluxe category at Hotel Green Garden, Tajpur Road, Ludhiana. Contact our team for booking confirmation and stay details.',
+  209: 'Choose Deluxe Room 209 at Hotel Green Garden for your visit to Ludhiana. Review the room information and submit an online booking request.',
+  210: 'Deluxe Room 210 completes our collection of Deluxe accommodation options at Hotel Green Garden, Ludhiana. Check availability for your travel dates.',
+  211: 'Explore Luxury Suite 211 at Hotel Green Garden, Tajpur Road, Ludhiana. This category accommodates up to 2 guests and is priced at ₹2,500 per night.',
+  212: 'Luxury Suite 212 is part of our Luxury category at Hotel Green Garden. It accommodates up to 2 guests. Contact us to confirm availability.',
+  213: 'Discover Luxury Suite 213 at Hotel Green Garden, Ludhiana. Compare its room details and published nightly rate before making a booking request.',
+  214: 'Room 214 is one of the Luxury Suites at Hotel Green Garden on Tajpur Road. The published rate is ₹2,500 per night for up to 2 guests.',
+  215: 'Explore Luxury Suite 215, the final room in our Luxury category at Hotel Green Garden, Ludhiana. Send a booking request to check your dates.',
+  216: 'Premium Room 216 at Hotel Green Garden, Ludhiana accommodates up to 4 guests. Explore this room option at a published rate of ₹3,000 per night.',
+  217: 'Premium Room 217 offers accommodation for up to 4 guests at Hotel Green Garden, Tajpur Road, Ludhiana. Check availability and submit your booking request.',
+};
+
 export default function FeaturedRooms() {
   const sectionRef = useRef<HTMLElement | null>(null);
 
@@ -37,9 +60,7 @@ export default function FeaturedRooms() {
   const [error, setError] = useState('');
 
   // Official room categories and prices.
-  const getUpdatedRoom = (
-    room: FeaturedRoom
-  ): FeaturedRoom => {
+  const getUpdatedRoom = (room: FeaturedRoom): FeaturedRoom => {
     const number = Number(room.room_number);
 
     if (number >= 201 && number <= 204) {
@@ -81,7 +102,7 @@ export default function FeaturedRooms() {
     return room;
   };
 
-  // Official room photo mapping.
+  // Official room photograph mapping.
   const getBestImage = (room: FeaturedRoom): string => {
     const roomNumber = Number(room.room_number);
 
@@ -108,65 +129,61 @@ export default function FeaturedRooms() {
           typeof image === 'string' && image.trim().length > 0
       );
 
-      if (firstGalleryImage) return firstGalleryImage;
+      if (firstGalleryImage) {
+        return firstGalleryImage;
+      }
     }
 
-    if (
-      room.image_url &&
-      room.image_url.trim().length > 0
-    ) {
+    if (room.image_url && room.image_url.trim().length > 0) {
       return room.image_url;
     }
 
     return FALLBACK_ROOM_IMAGE;
   };
 
-  const getRoomTitle = (room: FeaturedRoom) => {
+  const getRoomTitle = (room: FeaturedRoom): string => {
     return (
       room.room_name ||
       room.room_type ||
-      'Comfortable Hotel Room'
+      'Hotel Room'
     );
   };
 
-  const getRoomAlt = (room: FeaturedRoom) => {
+  // Descriptive image alt text for each room.
+  const getRoomAlt = (room: FeaturedRoom): string => {
     const title = getRoomTitle(room);
-
-    const roomNumber = room.room_number
+    const number = room.room_number
       ? `Room ${room.room_number}`
-      : '';
+      : 'Hotel accommodation';
 
-    return `${title} ${roomNumber} at Hotel Green Garden, Tajpur Road, Ludhiana, Punjab`;
+    return `${title}, ${number}, Hotel Green Garden, Tajpur Road, Ludhiana, Punjab`;
   };
 
-  // Category-wise descriptions.
-  const getRoomDescription = (room: FeaturedRoom) => {
+  // Guest capacity based on official room category.
+  const getRoomCapacity = (room: FeaturedRoom): number => {
     const number = Number(room.room_number);
 
-    if (number >= 201 && number <= 204) {
-      return 'Choose a Standard Room at Hotel Green Garden, Ludhiana for a comfortable hotel stay. Suitable for guests looking for a practical accommodation option on Tajpur Road.';
-    }
+    if (number >= 216 && number <= 217) return 4;
 
-    if (number >= 205 && number <= 210) {
-      return 'Enjoy a comfortable stay in a Deluxe Room at Hotel Green Garden, Tajpur Road, Ludhiana. Contact our team for room details and booking availability.';
-    }
+    return 2;
+  };
 
-    if (number >= 211 && number <= 215) {
-      return 'Explore our Luxury Suite at Hotel Green Garden, Ludhiana. This room category accommodates up to 2 guests. Contact us to check availability and booking details.';
-    }
+  // Unique room-wise descriptions.
+  const getRoomDescription = (room: FeaturedRoom): string => {
+    const number = Number(room.room_number);
 
-    if (number >= 216 && number <= 217) {
-      return 'Explore our Premium Room at Hotel Green Garden, Tajpur Road, Ludhiana. These rooms accommodate up to 4 guests and are suitable for families or small groups.';
+    if (ROOM_DESCRIPTIONS[number]) {
+      return ROOM_DESCRIPTIONS[number];
     }
 
     if (room.description?.trim()) {
       return room.description;
     }
 
-    return `Explore accommodation at Hotel Green Garden, Tajpur Road, Ludhiana. Contact our team for ${getRoomTitle(room)} details and availability.`;
+    return `Explore ${getRoomTitle(room)} at Hotel Green Garden, Tajpur Road, Ludhiana. Contact our team for room details and booking availability.`;
   };
 
-  // Fetch rooms only when required.
+  // Fetch rooms from Supabase.
   const fetchRooms = async () => {
     setLoading(true);
     setError('');
@@ -206,7 +223,7 @@ export default function FeaturedRooms() {
     }
   };
 
-  // Delay the Supabase request until the section approaches the viewport.
+  // Load rooms when the section approaches the viewport.
   useEffect(() => {
     const section = sectionRef.current;
 
@@ -244,7 +261,7 @@ export default function FeaturedRooms() {
     };
   }, []);
 
-  // Always pass the selected image to the details modal.
+  // Open room details with the selected image.
   const openRoomDetails = (room: FeaturedRoom) => {
     setSelectedRoom({
       ...room,
@@ -252,8 +269,9 @@ export default function FeaturedRooms() {
     });
   };
 
+  // Fallback image if the selected room photograph fails.
   const handleCardImageError = (
-    e: React.SyntheticEvent<HTMLImageElement>
+    e: SyntheticEvent<HTMLImageElement>
   ) => {
     const image = e.currentTarget;
 
@@ -295,11 +313,12 @@ export default function FeaturedRooms() {
           <div className="mx-auto mb-6 h-1 w-20 rounded-full bg-[#c5a66b]" />
 
           <p className="mx-auto max-w-2xl text-base leading-8 text-[#595A54] md:text-lg">
-            Looking for comfortable hotel rooms in Ludhiana?
-            Hotel Green Garden on Tajpur Road offers 17 rooms
-            across Standard, Deluxe, Luxury Suite and Premium
-            categories. Explore room photographs, nightly
-            rates and booking options for your stay.
+            Explore 17 hotel rooms at Hotel Green Garden,
+            opposite HDFC Bank on Tajpur Road, Ludhiana.
+            Choose from Standard, Deluxe, Luxury Suite and
+            Premium categories. Compare room photographs,
+            nightly prices and guest capacity before sending
+            your online booking request.
           </p>
         </div>
 
@@ -347,12 +366,13 @@ export default function FeaturedRooms() {
               const roomTitle = getRoomTitle(room);
               const roomImage = getBestImage(room);
               const roomAlt = getRoomAlt(room);
+              const capacity = getRoomCapacity(room);
 
               return (
                 <article
                   key={room.id}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e7e0d2] bg-white shadow-[0_12px_40px_rgba(23,61,50,0.07)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_22px_55px_rgba(23,61,50,0.15)]"
-                  aria-label={`${roomTitle} at Hotel Green Garden`}
+                  aria-label={`${roomTitle}, Room ${room.room_number || ''}, Hotel Green Garden, Ludhiana`}
                 >
                   {/* Room Image */}
                   <div className="relative h-64 overflow-hidden bg-[#e9e5dc]">
@@ -406,6 +426,19 @@ export default function FeaturedRooms() {
                       {getRoomDescription(room)}
                     </p>
 
+                    {/* Guest Capacity */}
+                    <div className="mb-5 flex items-center gap-2 text-sm text-[#595A54]">
+                      <Users
+                        size={17}
+                        className="text-[#765516]"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        Up to {capacity} guests
+                      </span>
+                    </div>
+
+                    {/* Price */}
                     <div className="mb-5 flex items-center justify-between border-y border-[#eee9df] py-4">
                       <div>
                         <p className="text-xs font-medium uppercase tracking-wider text-[#595A54]">
@@ -438,7 +471,7 @@ export default function FeaturedRooms() {
                       <button
                         type="button"
                         onClick={() => openRoomDetails(room)}
-                        aria-label={`View details of ${roomTitle}`}
+                        aria-label={`View details of ${roomTitle}, Room ${room.room_number}`}
                         className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#173d32] bg-white px-3 py-3 text-sm font-semibold text-[#173d32] transition-all duration-300 hover:bg-[#173d32] hover:text-white"
                       >
                         View More
@@ -456,8 +489,8 @@ export default function FeaturedRooms() {
                         disabled={!isAvailable}
                         aria-label={
                           isAvailable
-                            ? `Book ${roomTitle}`
-                            : `${roomTitle} is sold out`
+                            ? `Book ${roomTitle}, Room ${room.room_number}`
+                            : `${roomTitle}, Room ${room.room_number} is sold out`
                         }
                         className={`flex flex-1 items-center justify-center rounded-lg px-3 py-3 text-sm font-semibold transition-all duration-300 ${
                           isAvailable
@@ -475,7 +508,7 @@ export default function FeaturedRooms() {
           </div>
         )}
 
-        {/* Breakfast Information */}
+        {/* Breakfast and Pool Information */}
         <div className="mt-10 rounded-xl border border-[#e7e0d2] bg-white p-5 text-center shadow-sm">
           <p className="text-sm leading-7 text-[#595A54]">
             <strong className="text-[#173d32]">
@@ -484,9 +517,10 @@ export default function FeaturedRooms() {
             Available at an additional ₹200 per room per night.
             Please confirm breakfast requirements while booking.
           </p>
+
           <p className="mt-2 text-xs text-[#595A54]">
-            Swimming pool access is available at an additional charge.
-            Please contact the hotel for details.
+            Swimming pool access is available at an additional
+            charge. Please contact the hotel for details.
           </p>
         </div>
 
