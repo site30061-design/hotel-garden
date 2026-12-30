@@ -350,9 +350,9 @@ function App() {
       },
 
       '/banquet-hall-ludhiana': {
-        title: 'Banquet Hall in Ludhiana | Wedding & Marriage Venue – Hotel Green Garden',
+        title: 'Banquet Hall in Ludhiana | Hotel Green Garden',
         description:
-          'Looking for a banquet hall in Ludhiana? Enquire about weddings, marriage functions, Haldi, Mehndi, engagements, receptions, birthdays and family celebrations at Hotel Green Garden, Tajpur Road, Ludhiana.',
+          'Looking for a banquet hall in Ludhiana? Enquire about wedding functions, marriage ceremonies, Haldi, Mehndi, receptions and family events at Hotel Green Garden, Tajpur Road. Call 78143-91779.',
         canonical: '/banquet-hall-ludhiana/',
       },
 
