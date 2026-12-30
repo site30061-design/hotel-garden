@@ -1,4 +1,3 @@
-
 import {
   lazy,
   Suspense,
@@ -301,9 +300,9 @@ function App() {
       }
     > = {
       '/': {
-        title: 'Hotel in Ludhiana | Hotel Green Garden, Tajpur Road',
+        title: 'Hotel Green Garden Ludhiana | Hotel on Tajpur Road',
         description:
-          'Looking for a hotel in Ludhiana? Hotel Green Garden on Tajpur Road offers 17 rooms, a pure vegetarian restaurant, banquet hall, conference facilities, swimming pool and garden area.',
+          'Stay at Hotel Green Garden, Tajpur Road, Ludhiana. Explore 17 rooms, a pure vegetarian restaurant, swimming pool, banquet hall and conference facilities. Call 78143-91779.',
         canonical: '/',
       },
 
