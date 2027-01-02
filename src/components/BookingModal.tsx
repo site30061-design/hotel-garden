@@ -772,8 +772,8 @@ export default function BookingModal({
               {/* DURATION */}
               {bookingCheckIn && bookingCheckOut && nights > 0 && (
                 <div className="mb-6 p-4 bg-neutral-800 rounded-lg border border-neutral-700">
-                  <div className="flex justify-between items-center text-sm">
-                    <span className="text-gray-400">Duration</span>
+                  <div className="flex items-center justify-center relative text-sm">
+                    <span className="absolute left-0 text-gray-400">Duration</span>
                     <span className="text-white font-semibold">
                       {nights} night{nights !== 1 ? 's' : ''}
                     </span>
@@ -914,7 +914,7 @@ export default function BookingModal({
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Enter your full name"
-                      className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-10 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
+                      className="w-full min-w-0 bg-neutral-800 border border-neutral-700 rounded-lg pl-9 pr-3 py-3 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                       required
                     />
                   </div>
@@ -936,7 +936,7 @@ export default function BookingModal({
                       value={customerEmail}
                       onChange={(e) => setCustomerEmail(e.target.value)}
                       placeholder="your@email.com"
-                      className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-10 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
+                      className="w-full min-w-0 bg-neutral-800 border border-neutral-700 rounded-lg pl-9 pr-3 py-3 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                       required
                     />
                   </div>
@@ -958,7 +958,7 @@ export default function BookingModal({
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
                       placeholder="+91 XXXXX XXXXX"
-                      className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-10 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
+                      className="w-full min-w-0 bg-neutral-800 border border-neutral-700 rounded-lg pl-9 pr-3 py-3 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                       required
                     />
                   </div>
@@ -980,7 +980,7 @@ export default function BookingModal({
                       onChange={(e) => setSpecialRequests(e.target.value)}
                       placeholder="Any special requirements..."
                       rows={3}
-                      className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-10 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all resize-none"
+                      className="w-full min-w-0 bg-neutral-800 border border-neutral-700 rounded-lg pl-9 pr-3 py-3 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all resize-none"
                     />
                   </div>
                 </div>
